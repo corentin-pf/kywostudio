@@ -1274,12 +1274,16 @@ a.count:active{transform:scale(.98)}
 .auth-back{align-self:center;font-size:14px;font-weight:700}
 .auth-info{font-size:15px;line-height:1.45;color:var(--mute)}
 .auth-info b{color:var(--fg)}
-.rv-f{display:flex;flex-direction:column;gap:12px}
 .tv-pw{display:flex;flex-direction:column;align-items:flex-end;gap:10px;padding:18px 8px}
 .tv-pw-f{position:relative;width:100%;box-sizing:border-box;border:2px solid var(--fg);border-radius:14px;padding:12px 48px 12px 14px;font-size:20px;letter-spacing:3px;color:var(--fg)}
 .tv-pw-f i{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;color:var(--mute)}
 .tv-pw-f svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tv-pw b{font-size:14px;text-decoration:underline}
+.adm-wrap{display:flex;flex-direction:column;gap:12px}
+#acc-pw .adm-row{flex-wrap:wrap;align-items:flex-start}
+#acc-pw .adm-row>div:first-child{flex:1 1 100%;min-width:0}
+#acc-pw .adm-row span b{word-break:break-all}
+#acc-pw .adm-b{width:100%;justify-content:flex-start}
 /* ===================================================================
    GWENA · direction artistique n° 2 (test sur /gwena-da2/)
    Noir permanent, gros titres très gras, blocs pleins de couleur vive,
@@ -9608,7 +9612,7 @@ function sbReq(path, opt) {
   return fetch(SB_URL + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, keepalive: !!opt.keepalive })
     .then(function (r) { return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} if (!r.ok) { var err = new Error((j && (j.msg || j.message || j.error_description || j.error)) || ("HTTP " + r.status)); err.status = r.status; err.code = j && (j.error_code || j.code); throw err; } return j; }); });
 }
-/* ---------- mot de passe : bouton œil + e-mail de récupération (gardé dans le compte, user_metadata.recovery) ---------- */
+/* ---------- mot de passe : bouton œil (et « Mot de passe oublié ? » plus bas, validé par l'admin) ---------- */
 var EYE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 var EYE_OFF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4.5 19.5 19.5 4.5"/></svg>';
 function pwField(id, label, ac, name) {
@@ -9624,7 +9628,6 @@ document.addEventListener("click", function (e) {
   if (document.activeElement === inp && pos != null) try { inp.setSelectionRange(pos, pos); } catch (er) {}
 });
 function okMail(m) { return m.length <= 120 && /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m); }
-function maskMail(m) { var p = String(m).split("@"); return p.length === 2 ? p[0].slice(0, 2) + "•••@" + p[1] : ""; }
 function emailOf(name) {
   var n = norm(name).replace(/[^a-z0-9]+/g, ".").replace(/^\.+|\.+$/g, "");
   if (!n) n = "x" + Array.prototype.map.call(name, function (c) { return c.charCodeAt(0).toString(36); }).join("");
@@ -10383,7 +10386,31 @@ function showWaiting(state) {
   if (state === "pending") waitT = setInterval(function () { if (document.visibilityState === "visible") checkAccess().then(function (v) { if (v && v.s === "ok") location.reload(); }); }, 30000);
 }
 /* liste des demandes, visible seulement par l’admin */
-function adminBlock() { return ADMIN ? '<div class="acc-adm" id="acc-adm"><b>🔐 Demandes d’accès</b><div class="adm-list"><p class="mute">Chargement…</p></div></div>' : ""; }
+function adminBlock() { return ADMIN ? '<div class="adm-wrap"><div class="acc-adm" id="acc-adm"><b>🔐 Demandes d’accès</b><div class="adm-list"><p class="mute">Chargement…</p></div></div>' +
+  '<div class="acc-adm" id="acc-pw"><b>🔑 Mots de passe oubliés</b><div class="adm-list"><p class="mute">Chargement…</p></div></div></div>' : ""; }
+/* demandes de nouveau mot de passe : l'admin vérifie, puis le code part à l'adresse donnée (fonction rappels, mode reset-send) */
+function loadPwResets() {
+  var box = document.getElementById("acc-pw"); if (!box) return;
+  var list = box.querySelector(".adm-list");
+  var d = function (s) { try { return new Date(s).toLocaleString("fr-FR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
+  getToken().then(function (t) { return sbReq("/rest/v1/pw_resets?select=*&status=eq.pending&order=created_at.desc", { token: t }); }).then(function (rows) {
+    rows = rows || [];
+    list.innerHTML = '<p class="adm-n">' + (rows.length ? plural(rows.length, "demande") + " en attente" : "Aucune demande en attente") + '</p>' + rows.map(function (r) {
+      return '<div class="adm-row is-pending"><div><b>' + esc(r.name || "?") + '</b><span>Code à envoyer à <b>' + esc(r.email) + '</b> · ' + d(r.created_at) + '</span></div><div class="adm-b">' +
+        '<button type="button" class="btn btn-fill" data-pw="send" data-id="' + r.id + '">Envoyer le code</button><button type="button" class="btn" data-pw="refused" data-id="' + r.id + '">Refuser</button></div></div>';
+    }).join("");
+  }).catch(function (e) { list.innerHTML = '<p class="mute">' + (e && e.status === 404 ? "Pas encore activé (le SQL « mot-de-passe.sql » n’a pas été lancé)." : "Impossible de charger les demandes. Vérifie ta connexion.") + '</p>'; });
+  box.onclick = function (e) {
+    var b = e.target.closest("[data-pw]"); if (!b) return;
+    if (b.dataset.pw === "refused" && !confirm("Refuser cette demande ? Aucun code ne sera envoyé.")) return;
+    b.disabled = true; var lab = b.textContent; b.textContent = "…";
+    getToken().then(function (t) {
+      if (b.dataset.pw === "refused") return sbReq("/rest/v1/pw_resets?id=eq." + b.dataset.id, { method: "PATCH", token: t, prefer: "return=minimal", body: { status: "refused", decided_at: new Date().toISOString() } });
+      return fetch(SB_URL + "/functions/v1/rappels", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + t }, body: JSON.stringify({ mode: "reset-send", id: b.dataset.id }) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j || !j.sent) throw new Error((j && j.error) || "envoi"); }); });
+    }).then(function () { loadPwResets(); }, function (err) { b.disabled = false; b.textContent = lab; alert("Le code n’a pas pu être envoyé (" + esc(String(err && err.message || "")) + ")."); });
+  };
+}
 function loadAdmin(focus) {
   var box = document.getElementById("acc-adm"); if (!box) return;
   if (focus) box.scrollIntoView({ block: "start" });
@@ -10635,7 +10662,7 @@ function parentSteps() {
       v: '<div class="tv-cz">' + PAL.map(function (p) { return '<i style="background:' + p[2] + '"></i>'; }).join("") + '</div>' },
 { s: 14, t: "Ta photo de profil", d: "Facultatif : dans ton menu, touche le petit <b>+</b> sur le rond avec ton initiale, choisis une photo et ajuste-la dans le rond. Pour la changer ensuite, touche simplement ta photo.",
       v: '<div class="tv-av"><span class="tv-av-c">' + (USER ? esc(USER.name.charAt(0).toUpperCase()) : "G") + '<i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9"/></svg></i></span></div>' },
-    { s: 15, t: "Mot de passe oublié ?", d: "Ajoute ton e-mail dans ton menu, ligne <b>E-mail de récupération</b>. Si tu oublies ton mot de passe, « Mot de passe oublié ? » sur l’écran de connexion t’envoie un code pour en choisir un nouveau, sans perdre " + (PARENT ? "ton compte" : "ta progression") + ". L’œil à côté du mot de passe permet de le voir en clair.",
+    { s: 16, t: "Mot de passe oublié ?", d: "Sur l’écran de connexion, touche « Mot de passe oublié ? », indique ton prénom et l’adresse e-mail où recevoir un code. Une fois ta demande vérifiée, entre le code et choisis un nouveau mot de passe : tu gardes " + (PARENT ? "ton compte" : "ton compte et ta progression") + ". L’œil à côté du mot de passe permet de le voir en clair.",
       v: '<div class="tv-pw"><span class="tv-pw-f">••••••••<i>' + EYE + '</i></span><b>Mot de passe oublié ?</b></div>' },
     { s: 10, t: "Installe GWENA comme une vraie appli", d: "Sur iPhone comme sur Android : GWENA s’ouvre alors en plein écran avec son icône. <b>Indispensable sur iPhone</b> pour recevoir les notifications.", v: installHtml() }
   ];
@@ -10647,25 +10674,28 @@ function showLogin() {
   box.className = "auth"; document.body.appendChild(box);
   var olds = rawGet("brevet:users", []).filter(function (u) { return !u.moved; }), mode = olds.length ? "new" : "login", busy = false, role = "eleve", mailV = "";
   var forgotName = "", fstep = 1, fv = null;
+  function pending() { var r = rawGet("brevet:reset", null); return r && Date.now() - r.t < 7 * 864e5 ? r : null; }
   function drawForgot(msg) {
+    var pr = pending();
     box.innerHTML = '<div class="auth-card">' +
       '<div class="auth-logo">' + GLOGO + 'GWENA</div>' +
       '<h1>Mot de passe oublié</h1>' +
       (fstep === 1
-        ? '<p class="auth-info">Indique le prénom de ton compte. Un code à 6 chiffres sera envoyé à l’adresse e-mail que tu as donnée.</p>' +
-          '<form id="auth-form" novalidate><label class="field" for="fg-name">Prénom<input id="fg-name" autocomplete="username" autocapitalize="words" maxlength="40" required></label>' +
+        ? '<p class="auth-info">Indique le prénom de ton compte et l’adresse e-mail où tu veux recevoir un code. Pour protéger ton compte, chaque demande est vérifiée avant l’envoi du code.</p>' +
+          '<form id="auth-form" novalidate><label class="field" for="fg-name">Prénom du compte<input id="fg-name" autocomplete="username" autocapitalize="words" maxlength="40" required></label>' +
+          '<label class="field" for="fg-mail">Sur quelle adresse e-mail veux-tu recevoir le code ?<input id="fg-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>' +
           '<p class="auth-err"' + (msg ? "" : " hidden") + '>' + (msg || "") + '</p>' +
-          '<button class="btn btn-fill auth-go"' + (busy ? " disabled" : "") + '>' + (busy ? "Un instant…" : "Recevoir un code") + '</button></form>'
-        : '<p class="auth-info">Si une adresse e-mail est liée au compte <b>' + esc(forgotName) + '</b>, un code vient d’y être envoyé. Pense à regarder dans les courriers indésirables.</p>' +
+          '<button class="btn btn-fill auth-go"' + (busy ? " disabled" : "") + '>' + (busy ? "Un instant…" : "Envoyer la demande") + '</button></form>'
+        : '<p class="auth-info"><b>Demande envoyée.</b> Dès qu’elle est validée, tu recevras un code à <b>' + esc(pr ? pr.m : "") + '</b> (pense à regarder dans les courriers indésirables). Tu peux fermer l’appli : reviens ici avec « Mot de passe oublié ? » pour entrer ton code.</p>' +
           '<form id="auth-form" novalidate><label class="field" for="fg-code">Code reçu par e-mail<input id="fg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required></label>' +
           pwField("fg-pass", "Nouveau mot de passe", "new-password") + pwField("fg-pass2", "Confirme le mot de passe", "new-password") +
           '<p class="auth-err"' + (msg ? "" : " hidden") + '>' + (msg || "") + '</p>' +
           '<button class="btn btn-fill auth-go"' + (busy ? " disabled" : "") + '>' + (busy ? "Un instant…" : "Changer mon mot de passe") + '</button>' +
-          '<button type="button" class="link auth-forgot" data-again>Renvoyer un code</button></form>') +
+          '<button type="button" class="link auth-forgot" data-again>Faire une nouvelle demande</button></form>') +
       '<button type="button" class="link auth-back" data-back>← Retour à la connexion</button>' +
     '</div>';
     box.querySelector("[data-back]").onclick = function () { if (busy) return; mode = "login"; draw(); var n = box.querySelector("#auth-name"); if (n) n.value = forgotName; };
-    var ag = box.querySelector("[data-again]"); if (ag) ag.onclick = function () { if (busy) return; fstep = 1; fv = null; draw(); };
+    var ag = box.querySelector("[data-again]"); if (ag) ag.onclick = function () { if (busy) return; rawSet("brevet:reset", null); fstep = 1; fv = null; draw(); };
     var fn = box.querySelector("#fg-name"); if (fn) { fn.value = forgotName; if (!matchMedia("(hover:none)").matches) fn.focus(); }
     if (fstep === 2 && fv) { box.querySelector("#fg-code").value = fv.c; box.querySelector("#fg-pass").value = fv.p1; box.querySelector("#fg-pass2").value = fv.p2; }
     box.querySelector("#auth-form").onsubmit = function (e) {
@@ -10673,10 +10703,13 @@ function showLogin() {
       if (navigator.onLine === false) return drawForgot("Pas de connexion internet. Connecte-toi au réseau puis réessaie.");
       if (fstep === 1) {
         forgotName = box.querySelector("#fg-name").value.trim().replace(/\s+/g, " ");
+        var mail = box.querySelector("#fg-mail").value.trim().toLowerCase();
         if (!forgotName) return drawForgot("Indique le prénom de ton compte.");
+        if (!okMail(mail)) { drawForgot("Cette adresse e-mail n’a pas l’air valide."); box.querySelector("#fg-mail").value = mail; return; }
         busy = true; drawForgot();
-        fetch(SB_URL + "/functions/v1/rappels", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY }, body: JSON.stringify({ mode: "reset", email: emailOf(forgotName) }) })
-          .then(function () { busy = false; fstep = 2; drawForgot(); }, function () { busy = false; drawForgot("Impossible de joindre le serveur. Vérifie ta connexion internet."); });
+        fetch(SB_URL + "/functions/v1/rappels", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY }, body: JSON.stringify({ mode: "reset-ask", email: emailOf(forgotName), to: mail }) })
+          .then(function (r) { if (!r.ok) throw new Error("http"); busy = false; rawSet("brevet:reset", { n: forgotName, m: mail, t: Date.now() }); fstep = 2; drawForgot(); },
+            function () { busy = false; drawForgot("Impossible de joindre le serveur. Vérifie ta connexion internet."); box.querySelector("#fg-mail").value = mail; });
         return;
       }
       var code = box.querySelector("#fg-code").value.replace(/\D/g, ""), p1 = box.querySelector("#fg-pass").value, p2 = box.querySelector("#fg-pass2").value;
@@ -10688,7 +10721,7 @@ function showLogin() {
       var sess = null;
       sbReq("/auth/v1/verify", { method: "POST", body: { type: "recovery", email: emailOf(forgotName), token: code } })
         .then(function (j) { if (!j || !j.access_token) throw new Error("no-token"); sess = j; return sbReq("/auth/v1/user", { method: "PUT", token: j.access_token, body: { password: p1 } }); })
-        .then(function () { return startSession(sess, null, true); })
+        .then(function () { rawSet("brevet:reset", null); return startSession(sess, null, true); })
         .catch(function (err) {
           busy = false;
           var m = String(err && err.message || ""), c = err && err.code;
@@ -10696,7 +10729,7 @@ function showLogin() {
             : c === "weak_password" || /weak|short|6/i.test(m) && sess ? "Mot de passe trop simple : au moins 6 caractères."
             : err instanceof TypeError ? "Impossible de joindre le serveur. Vérifie ta connexion internet."
             : err && err.status === 429 ? "Trop de tentatives. Patiente une minute puis réessaie."
-            : "Code incorrect ou expiré. Vérifie le code, ou demande-en un nouveau.");
+            : "Code incorrect ou expiré. Si ta demande n’a pas encore été validée, patiente un peu, ou fais une nouvelle demande.");
         });
     };
   }
@@ -10713,19 +10746,18 @@ function showLogin() {
         (isNew ? '<div class="seg auth-role" role="radiogroup" aria-label="Type de compte"><button type="button" data-role="eleve" class="' + (role === "eleve" ? "on" : "") + '">🎒&nbsp; Je suis élève</button><button type="button" data-role="parent" class="' + (role === "parent" ? "on" : "") + '">👨‍👩‍👧&nbsp; Je suis parent</button></div>' : "") +
         '<label class="field" for="auth-name">' + (isNew && role === "parent" ? "Prénom et nom" : "Prénom") + '<input id="auth-name" autocomplete="username" autocapitalize="words" maxlength="40" required></label>' +
 
-        (isNew ? '<label class="field" for="auth-mail">E-mail <span class="field-sub">(pour récupérer ton mot de passe)</span><input id="auth-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>' : "") +
         pwField("auth-pass", "Mot de passe", isNew ? "new-password" : "current-password") +
         (isNew ? pwField("auth-pass2", "Confirme le mot de passe", "new-password") : '<button type="button" class="link auth-forgot" data-forgot>Mot de passe oublié ?</button>') +
         '<label class="toggle" for="auth-keep"><input type="checkbox" id="auth-keep" checked> Rester connecté pendant 5 jours</label>' +
         '<p class="auth-err"' + (msg ? "" : " hidden") + '>' + (msg || "") + '</p>' +
         '<button class="btn btn-fill auth-go"' + (busy ? " disabled" : "") + '>' + (busy ? "Un instant…" : isNew ? "Créer mon compte" : "Se connecter") + '</button>' +
       '</form>' +
-      '<p class="auth-note">Ta progression est enregistrée en ligne et sur ton appareil : tu la retrouves partout avec ton prénom et ton mot de passe. Si tu oublies ton mot de passe, « Mot de passe oublié ? » t’envoie un code à ton adresse e-mail.</p>' +
+      '<p class="auth-note">Ta progression est enregistrée en ligne et sur ton appareil : tu la retrouves partout avec ton prénom et ton mot de passe. Si tu l’oublies, « Mot de passe oublié ? » te permet d’en choisir un nouveau grâce à un code reçu par e-mail.</p>' +
     '</div>';
     box.querySelector(".auth-seg").onclick = function (e) { var b = e.target.closest("[data-mode]"); if (b && !busy) { mode = b.dataset.mode; draw(); } };
     var rs = box.querySelector(".auth-role"); if (rs) rs.onclick = function (e) { var b = e.target.closest("[data-role]"); if (!b || busy) return; var nm = box.querySelector("#auth-name").value; role = b.dataset.role; draw(); box.querySelector("#auth-name").value = nm; };
     var me = box.querySelector("#auth-mail"); if (me) me.value = mailV;
-    var fg = box.querySelector("[data-forgot]"); if (fg) fg.onclick = function () { if (busy) return; forgotName = box.querySelector("#auth-name").value.trim(); mode = "forgot"; fstep = 1; draw(); };
+    var fg = box.querySelector("[data-forgot]"); if (fg) fg.onclick = function () { if (busy) return; var pr = pending(); forgotName = pr ? pr.n : box.querySelector("#auth-name").value.trim(); mode = "forgot"; fstep = pr ? 2 : 1; draw(); };
     box.querySelector("#auth-form").onsubmit = function (e) {
       e.preventDefault();
       if (busy) return;
@@ -10733,14 +10765,13 @@ function showLogin() {
       var nameEl = box.querySelector("#auth-name"), name = nameEl.value.trim().replace(/\s+/g, " "), pass = box.querySelector("#auth-pass").value, keep = box.querySelector("#auth-keep").checked;
       var mailEl = box.querySelector("#auth-mail"); mailV = mailEl ? mailEl.value.trim() : "";
       if (!name) return draw(role === "parent" && mode === "new" ? "Indique ton prénom et ton nom." : "Indique ton prénom.");
-      if (mode === "new" && !okMail(mailV)) { draw("Indique une adresse e-mail valide : elle sert seulement à récupérer ton mot de passe si tu l’oublies."); box.querySelector("#auth-name").value = name; return; }
 
       if (pass.length < 6) return draw("Le mot de passe doit contenir au moins 6 caractères.");
       if (mode === "new" && pass !== box.querySelector("#auth-pass2").value) return draw("Les deux mots de passe ne sont pas identiques.");
       if (navigator.onLine === false) return draw("Pas de connexion internet. Connecte-toi au réseau pour " + (mode === "new" ? "créer ton compte." : "te connecter la première fois."));
       busy = true; draw(); box.querySelector("#auth-name").value = name;
       var req = mode === "new"
-        ? sbReq("/auth/v1/signup", { method: "POST", body: { email: emailOf(name), password: pass, data: { name: name, role: role === "parent" ? "parent" : "eleve", recovery: mailV.toLowerCase() } } })
+        ? sbReq("/auth/v1/signup", { method: "POST", body: { email: emailOf(name), password: pass, data: { name: name, role: role === "parent" ? "parent" : "eleve" } } })
         : sbReq("/auth/v1/token?grant_type=password", { method: "POST", body: { email: emailOf(name), password: pass } });
       req.then(function (j) {
         if (!j || !j.access_token) throw new Error("no-token");
@@ -10987,50 +11018,8 @@ var ARI = {
   sound: '<svg viewBox="0 0 24 24"><path d="M4.5 9.5h3l4-3.5v12l-4-3.5h-3z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
   carnet: '<svg viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-11a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M8.5 8h6M8.5 11.5h6"/></svg>',
   colors: '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.3 0 1.9-.8 1.9-1.7 0-1.3-1.2-1.6-1.2-2.8 0-1 .8-1.6 1.8-1.6h2.1a3.9 3.9 0 0 0 3.9-3.9c0-4-3.8-7-8.5-7z"/><circle cx="7.8" cy="11" r="1.1" fill="currentColor"/><circle cx="10.3" cy="7.4" r="1.1" fill="currentColor"/><circle cx="14.6" cy="7.4" r="1.1" fill="currentColor"/></svg>',
-  key: '<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.8"/><path d="M11.8 12h8.7M17.5 12v3M20.2 12v2.2"/></svg>',
   tuto: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>'
 };
-function recovGet() { return USER ? rawGet("brevet:recov:" + USER.id, null) : null; }
-function recovLoad() {
-  return getToken().then(function (t) { return sbReq("/auth/v1/user", { token: t }); })
-    .then(function (u) { var m = (u && u.user_metadata && u.user_metadata.recovery) || ""; rawSet("brevet:recov:" + USER.id, { m: m, t: Date.now() }); return m; });
-}
-function recovSave(m) {
-  return getToken().then(function (t) { return sbReq("/auth/v1/user", { method: "PUT", token: t, body: { data: { recovery: m } } }); })
-    .then(function () { rawSet("brevet:recov:" + USER.id, { m: m, t: Date.now() }); return m; });
-}
-function showRecovSheet(ask) {
-  if (!USER || document.querySelector(".rv-ov")) return;
-  var cur = (recovGet() || {}).m || "";
-  var ov = document.createElement("div"); ov.className = "rc-ov rv-ov"; document.body.appendChild(ov); document.body.classList.add("wk-open");
-  var close = function () { ov.remove(); document.body.classList.remove("wk-open"); if (ask) rawSet("brevet:recov-ask:" + USER.id, Date.now()); };
-  ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="E-mail de récupération">' +
-    '<div class="rc-top"><span class="rc-k">🔑 Mot de passe oublié ?</span><button type="button" class="rc-x" data-rv="close" aria-label="Fermer">✕</button></div>' +
-    '<h2>' + (ask ? "Ajoute ton e-mail de récupération" : "E-mail de récupération") + '</h2>' +
-    '<p class="nt-lead">Si tu oublies ton mot de passe, tu recevras à cette adresse un code pour en choisir un nouveau, sans perdre ' + (PARENT ? "ton compte" : "ta progression") + '. Elle ne sert à rien d’autre.</p>' +
-    '<form class="rv-f" novalidate><label class="field" for="rv-mail">Adresse e-mail<input id="rv-mail" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>' +
-    '<p class="auth-err" hidden></p><div class="rc-nav"><button type="button" class="btn" data-rv="close">' + (ask ? "Plus tard" : "Annuler") + '</button><button class="btn btn-fill">Enregistrer</button></div></form></div>';
-  var f = ov.querySelector("form"), er = ov.querySelector(".auth-err"), inp = f.querySelector("input"); inp.value = cur;
-  ov.onclick = function (e) { if (e.target.closest("[data-rv]") || e.target === ov) close(); };
-  f.onsubmit = function (e) {
-    e.preventDefault();
-    var m = inp.value.trim().toLowerCase(), b = f.querySelector(".btn-fill");
-    if (!okMail(m)) { er.hidden = false; er.textContent = "Cette adresse e-mail n’a pas l’air valide."; return; }
-    b.disabled = true; b.textContent = "Enregistrement…";
-    recovSave(m).then(function () { rawSet("brevet:recov-ask:" + USER.id, Date.now()); close(); },
-      function () { b.disabled = false; b.textContent = "Enregistrer"; er.hidden = false; er.textContent = "Enregistrement impossible pour l’instant. Vérifie ta connexion."; });
-  };
-}
-/* une seule fois par appareil : proposer d'ajouter l'e-mail de récupération aux comptes qui n'en ont pas */
-function maybeAskRecov() {
-  if (!USER || !ACC || ACC.s !== "ok" || navigator.onLine === false || rawGet("brevet:recov-ask:" + USER.id, 0)) return;
-  var r = recovGet(); if (r && r.m) return;
-  recovLoad().then(function (m) {
-    if (m) return;
-    var tryShow = function () { if (document.querySelector(".tuto, .rc-ov, .wk-sheet:not([hidden])")) { setTimeout(tryShow, 2000); return; } showRecovSheet(true); };
-    setTimeout(tryShow, 2500);
-  }, function () {});
-}
 function accRow(id, ic, t, v, href) {
   var inner = '<span class="ar-ic">' + ARI[ic] + '</span><span class="ar-t">' + t + '</span>' + (v ? '<span class="ar-v">' + v + '</span>' : "") + '<span class="ar-go" aria-hidden="true">›</span>';
   return href ? '<a class="acc-row" href="' + href + '" data-close>' + inner + '</a>' : '<button type="button" class="acc-row"' + (id ? ' id="' + id + '"' : "") + '>' + inner + '</button>';
@@ -11042,7 +11031,6 @@ function openAccount(focusAdmin) {
     (PARENT ? kidsBlock() : '<div class="acc-streak"><span class="flame' + (streakInfo().today ? "" : " off") + '">' + FLAME + '</span><div><b>' + plural(streakInfo().n, "jour") + ' de suite</b><span>Record : ' + plural(streakInfo().best, "jour") + '</span></div></div>' + defiCal(5) + parentsBlock()) + pushBlock() +
     '<p class="acc-lab">Réglages</p><div class="acc-list">' +
       accRow("btn-design", "design", "Design", DA2 ? "Noir" : "Clair") +
-      accRow("btn-recov", "key", "E-mail de récupération", recovGet() && recovGet().m ? maskMail(recovGet().m) : "À ajouter") +
       (PARENT ? "" : accRow("btn-colors", "colors", "Couleurs des matières", colDots())) +
       '<button type="button" class="acc-row" id="btn-sound" role="switch" aria-checked="' + soundOn() + '"><span class="ar-ic">' + ARI.sound + '</span><span class="ar-t">Sons</span><span class="ar-sw"><i></i></span></button>' +
       (PARENT ? "" : accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet")) +
@@ -11054,11 +11042,9 @@ function openAccount(focusAdmin) {
   document.getElementById("btn-tuto").onclick = function () { closeWk(); showTuto(false); };
   if (PARENT) loadKidsBlock(); else loadParentsBlock();
   document.getElementById("btn-design").onclick = function () { closeWk(); showDesignPicker(false); };
-  document.getElementById("btn-recov").onclick = function () { closeWk(); showRecovSheet(false); };
-  recovLoad().then(function (m) { var v = document.querySelector("#btn-recov .ar-v"); if (v) v.textContent = m ? maskMail(m) : "À ajouter"; }, function () {});
   if (!PARENT) document.getElementById("btn-colors").onclick = function () { closeWk(); showColorPicker(false); };
   loadSw();
-  if (ADMIN) { var ab = document.createElement("div"); ab.innerHTML = adminBlock(); var acc = sheet.querySelector(".wk-body .acc-push") || sheet.querySelector(".wk-body #btn-sound"); acc.parentNode.insertBefore(ab.firstChild, acc); loadAdmin(focusAdmin); }
+  if (ADMIN) { var ab = document.createElement("div"); ab.innerHTML = adminBlock(); var acc = sheet.querySelector(".wk-body .acc-push") || sheet.querySelector(".wk-body #btn-sound"); acc.parentNode.insertBefore(ab.firstChild, acc); loadAdmin(focusAdmin); loadPwResets(); }
   document.getElementById("btn-sound").onclick = function () { var on = !soundOn(); rawSet("brevet:sound", on ? 1 : 0); this.setAttribute("aria-checked", on); if (on) softTap(); };
 }
 
@@ -11612,7 +11598,7 @@ function mountMap(root, c) {
    TUTO_V : à augmenter à chaque nouvelle fonctionnalité importante.
    Chaque étape porte « s » = version où elle est apparue (1 par défaut) :
    les comptes qui ont vu une version plus ancienne voient seulement les nouveautés. */
-var TUTO_V = 15;
+var TUTO_V = 16;
 function tutoSteps() {
   if (PARENT) return parentSteps();
   var tiles = '<div class="tv-tiles">' + SUBJECTS.map(function (s) { return '<span style="background:' + col(s.id) + '"><b>' + s.code + '</b><i>' + s.name.split(" ")[0] + '</i></span>'; }).join("") + '</div>';
@@ -11648,7 +11634,7 @@ function tutoSteps() {
       v: '<div class="tv-cz">' + PAL.map(function (p) { return '<i style="background:' + p[2] + '"></i>'; }).join("") + '</div>' },
 { s: 14, t: "Ta photo de profil", d: "Facultatif : dans ton menu, touche le petit <b>+</b> sur le rond avec ton initiale, choisis une photo et ajuste-la dans le rond. Pour la changer ensuite, touche simplement ta photo.",
       v: '<div class="tv-av"><span class="tv-av-c">' + (USER ? esc(USER.name.charAt(0).toUpperCase()) : "G") + '<i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9"/></svg></i></span></div>' },
-    { s: 15, t: "Mot de passe oublié ?", d: "Ajoute ton e-mail dans ton menu, ligne <b>E-mail de récupération</b>. Si tu oublies ton mot de passe, « Mot de passe oublié ? » sur l’écran de connexion t’envoie un code pour en choisir un nouveau, sans perdre " + (PARENT ? "ton compte" : "ta progression") + ". L’œil à côté du mot de passe permet de le voir en clair.",
+    { s: 16, t: "Mot de passe oublié ?", d: "Sur l’écran de connexion, touche « Mot de passe oublié ? », indique ton prénom et l’adresse e-mail où recevoir un code. Une fois ta demande vérifiée, entre le code et choisis un nouveau mot de passe : tu gardes " + (PARENT ? "ton compte" : "ton compte et ta progression") + ". L’œil à côté du mot de passe permet de le voir en clair.",
       v: '<div class="tv-pw"><span class="tv-pw-f">••••••••<i>' + EYE + '</i></span><b>Mot de passe oublié ?</b></div>' },
     { s: 10, t: "Installe GWENA comme une vraie appli", d: "Sur iPhone comme sur Android : GWENA s’ouvre alors en plein écran avec son icône. <b>Indispensable sur iPhone</b> pour recevoir tes rappels.",
       v: installHtml() },
@@ -12108,7 +12094,7 @@ function startApp() {
   window.addEventListener("online", function () { pushNow(); });
   setTimeout(refreshPush, 2500);
   window.addEventListener("pagehide", function () { pushNow(true); });
-  paintAvatars(); route(); var tv = +store.get("tutoDone") || 0; setTimeout(maybeAskRecov, 4000);
+  paintAvatars(); route(); var tv = +store.get("tutoDone") || 0;
   /* première ouverture : design, puis couleurs des matières, puis tutoriel (le choix du design peut recharger la page) */
   var firstRun = function () {
     if (!designPref() && window.GWENA_DA !== 2) showDesignPicker(true, firstRun);
