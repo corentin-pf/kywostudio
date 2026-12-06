@@ -10701,7 +10701,7 @@ function showLogin() {
       '<h1>Mot de passe oublié</h1>' +
       (fstep === 1
         ? '<p class="auth-info">Indique le prénom de ton compte et l’adresse e-mail où tu veux recevoir un code. Pour protéger ton compte, chaque demande est vérifiée avant l’envoi du code.</p>' +
-          '<form id="auth-form" novalidate><label class="field" for="fg-name">Prénom du compte<input id="fg-name" autocomplete="username" autocapitalize="words" maxlength="40" required></label>' +
+          '<form id="auth-form" novalidate><label class="field" for="fg-name"><span>Prénom du compte <span class="field-sub">(prénom et nom pour un compte parent)</span></span><input id="fg-name" autocomplete="username" autocapitalize="words" maxlength="40" required></label>' +
           '<label class="field" for="fg-mail">Sur quelle adresse e-mail veux-tu recevoir le code ?<input id="fg-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" required></label>' +
           '<p class="auth-err"' + (msg ? "" : " hidden") + '>' + (msg || "") + '</p>' +
           '<button class="btn btn-fill auth-go"' + (busy ? " disabled" : "") + '>' + (busy ? "Un instant…" : "Envoyer la demande") + '</button></form>'
@@ -10763,7 +10763,7 @@ function showLogin() {
       '<div class="seg auth-seg"><button type="button" data-mode="login" class="' + (isNew ? "" : "on") + '">Se connecter</button><button type="button" data-mode="new" class="' + (isNew ? "on" : "") + '">Créer un compte</button></div>' +
       '<form id="auth-form" novalidate>' +
         (isNew ? '<div class="seg auth-role" role="radiogroup" aria-label="Type de compte"><button type="button" data-role="eleve" class="' + (role === "eleve" ? "on" : "") + '">🎒&nbsp; Je suis élève</button><button type="button" data-role="parent" class="' + (role === "parent" ? "on" : "") + '">👨‍👩‍👧&nbsp; Je suis parent</button></div>' : "") +
-        '<label class="field" for="auth-name">' + (isNew && role === "parent" ? "Prénom et nom" : "Prénom") + '<input id="auth-name" autocomplete="username" autocapitalize="words" maxlength="40" required></label>' +
+        '<label class="field" for="auth-name">' + (isNew ? (role === "parent" ? "Prénom et nom" : "Prénom") : '<span>Prénom <span class="field-sub">(prénom et nom pour un compte parent)</span></span>') + '<input id="auth-name" autocomplete="username" autocapitalize="words" maxlength="40" required></label>' +
 
         pwField("auth-pass", "Mot de passe", isNew ? "new-password" : "current-password") +
         (isNew ? pwField("auth-pass2", "Confirme le mot de passe", "new-password") : '<button type="button" class="link auth-forgot" data-forgot>Mot de passe oublié ?</button>') +
