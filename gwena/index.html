@@ -1301,8 +1301,10 @@ a.count:active{transform:scale(.98)}
 .off-bar.is-small{top:calc(env(safe-area-inset-top,0px) + 13px)}
 .tv-off .off-bar{width:auto;max-width:280px;left:auto}
 
-.logo-dots.is-spin{animation:logospin .7s cubic-bezier(.3,0,.25,1)}
-@keyframes logospin{to{transform:rotate(720deg)}}
+.logo-dots.is-spin{animation:logospin1 .5s cubic-bezier(.3,0,.25,1)}
+.logo-dots.is-spin2{animation:logospin2 .7s cubic-bezier(.3,0,.25,1)}
+@keyframes logospin1{to{transform:rotate(360deg)}}
+@keyframes logospin2{to{transform:rotate(720deg)}}
 /* ===================================================================
    GWENA · direction artistique n° 2 (test sur /gwena-da2/)
    Noir permanent, gros titres très gras, blocs pleins de couleur vive,
@@ -12120,14 +12122,16 @@ function route() {
 }
 
 document.getElementById("logo-dots").innerHTML = GLOGO;
-/* le logo tourne sur lui-même à chaque toucher, comme une roue de chargement */
+/* le logo tourne sur lui-même à chaque toucher d’un bouton (2 tours pour le logo, qui ramène à l’accueil, 1 tour ailleurs) */
 (function () {
-  var d = document.getElementById("logo-dots");
-  document.querySelector(".logo").addEventListener("click", function () {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    d.classList.remove("is-spin"); void d.offsetWidth; d.classList.add("is-spin");
-  });
-  d.addEventListener("animationend", function () { d.classList.remove("is-spin"); });
+  var d = document.getElementById("logo-dots"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  document.addEventListener("click", function (e) {
+    if (calm.matches || !e.target.closest) return;
+    var logo = e.target.closest(".logo");
+    if (!logo && !e.target.closest('a,button,label,input,select,summary,[role="button"],[role="tab"],[data-act],[data-tab],.fc,.opt,.chip,.wk,.dk')) return;
+    d.classList.remove("is-spin", "is-spin2"); void d.offsetWidth; d.classList.add(logo ? "is-spin2" : "is-spin");
+  }, true);
+  d.addEventListener("animationend", function () { d.classList.remove("is-spin", "is-spin2"); });
 })();
 window.addEventListener("hashchange", route);
 function reloadState() { applyColors(); paintAvatars(); known = store.get("known", {}); scores = store.get("scores", {}); missed = store.get("missed", {}); qmode = store.get("qmode", "10"); }
