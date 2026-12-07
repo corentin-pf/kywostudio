@@ -1300,6 +1300,9 @@ a.count:active{transform:scale(.98)}
 .off-bar.is-small b{font-size:12px}
 .off-bar.is-small{top:calc(env(safe-area-inset-top,0px) + 13px)}
 .tv-off .off-bar{width:auto;max-width:280px;left:auto}
+
+.logo-dots.is-spin{animation:logospin .7s cubic-bezier(.3,0,.25,1)}
+@keyframes logospin{to{transform:rotate(720deg)}}
 /* ===================================================================
    GWENA · direction artistique n° 2 (test sur /gwena-da2/)
    Noir permanent, gros titres très gras, blocs pleins de couleur vive,
@@ -12117,6 +12120,15 @@ function route() {
 }
 
 document.getElementById("logo-dots").innerHTML = GLOGO;
+/* le logo tourne sur lui-même à chaque toucher, comme une roue de chargement */
+(function () {
+  var d = document.getElementById("logo-dots");
+  document.querySelector(".logo").addEventListener("click", function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    d.classList.remove("is-spin"); void d.offsetWidth; d.classList.add("is-spin");
+  });
+  d.addEventListener("animationend", function () { d.classList.remove("is-spin"); });
+})();
 window.addEventListener("hashchange", route);
 function reloadState() { applyColors(); paintAvatars(); known = store.get("known", {}); scores = store.get("scores", {}); missed = store.get("missed", {}); qmode = store.get("qmode", "10"); }
 function startApp() {
