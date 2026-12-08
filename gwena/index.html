@@ -10575,7 +10575,7 @@ function loadKid(root) {
     root.__last = key;
     var y = window.scrollY;
     setKidCols(id, r && r.data ? r.data.colors : null);
-    root.innerHTML = viewSuivi(r ? r.data || {} : {}, r ? r.updated_at : null);
+    root.innerHTML = viewSuivi(cleanKid(r && r.data), r ? r.updated_at : null);
     window.scrollTo(0, y);
     var rb = root.querySelector("[data-recap]"); if (rb) rb.onclick = function () { showRecap(true); };
     root.querySelector(".sv-kids") && (root.querySelector(".sv-kids").onclick = function (e) { var b = e.target.closest("[data-k]"); if (!b) return; KID = b.dataset.k; rawSet("brevet:kid:" + USER.id, KID); applyColors(); root.__last = ""; loadKid(root); });
@@ -10586,6 +10586,13 @@ function loadKid(root) {
     cur.innerHTML = '<div class="empty"><b>Impossible de charger le suivi.</b><p class="mute">Vérifie ta connexion internet, puis réessaie.</p><button type="button" class="btn" data-retry>Réessayer</button></div>';
     cur.querySelector("[data-retry]").onclick = mountSuivi;
   });
+}
+/* parent : la progression d’un enfant est relue avant affichage (nombres seulement là où on attend des nombres) */
+function numMap(o) { var r = {}; if (isObj(o)) Object.keys(o).forEach(function (k) { var v = +o[k]; if (isFinite(v)) r[k] = v; }); return r; }
+function cleanKid(d) {
+  d = isObj(d) ? d : {};
+  return { defiDays: numMap(d.defiDays), scores: numMap(d.scores), known: numMap(d.known), missed: isObj(d.missed) ? d.missed : {}, defiBest: isFinite(+d.defiBest) ? +d.defiBest : 0,
+    words: Array.isArray(d.words) ? d.words.filter(isObj) : [], last: typeof d.last === "string" ? d.last : "", colors: isObj(d.colors) ? d.colors : null };
 }
 /* parent : les couleurs des matières sont celles de l’enfant regardé */
 function setKidCols(id, c) { if (c && typeof c === "object") rawSet(kidColsKey(id), c); if (id === KID) applyColors(); }
@@ -10658,7 +10665,7 @@ function showRecap(manual) {
   if (!manual && rawGet(seenKey, "") >= wk) return;
   rpc("mes_enfants").then(function (kids) {
     KIDS = kids || []; if (!KIDS.length) return;
-    return getToken().then(function (t) { return Promise.all(KIDS.map(function (k) { return sbReq("/rest/v1/progress?select=data&user_id=eq." + k.child_id, { token: t }).then(function (r) { return { k: k, d: r && r[0] ? r[0].data || {} : {} }; }); })); }).then(function (res) {
+    return getToken().then(function (t) { return Promise.all(KIDS.map(function (k) { return sbReq("/rest/v1/progress?select=data&user_id=eq." + k.child_id, { token: t }).then(function (r) { return { k: k, d: cleanKid(r && r[0] && r[0].data) }; }); })); }).then(function (res) {
       var p = wk.split("-"), dsun = new Date(+p[0], +p[1] - 1, +p[2]), dmon = addDays(dsun, -6), fmt = function (d) { return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); };
       var ov = document.createElement("div"); ov.className = "rc-ov";
       ov.innerHTML = '<div class="rc-card" role="dialog" aria-modal="true" aria-label="Récap de la semaine"><div class="rc-top"><span class="rc-k">📊 Récap de la semaine</span><button type="button" class="rc-x" data-rc="close" aria-label="Fermer">✕</button></div>' +
@@ -11129,7 +11136,7 @@ function disablePush() {
 function testPush() {
   return currentSub().then(function (sub) {
     if (!sub) throw new Error("nosub");
-    return fetch(SB_URL + "/functions/v1/rappels", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY }, body: JSON.stringify({ test: true, kind: PARENT ? "parent" : "eleve", kids: (KIDS || []).map(function (k) { return k.name; }), sub: sub.toJSON(), name: USER ? USER.name : "", days: store.get("defiDays", {}), slot: Math.random() < 0.5 ? 15 : 19 }) }).then(function (r) { return r.json(); });
+    return getToken().then(function (t) { return fetch(SB_URL + "/functions/v1/rappels", { method: "POST", headers: { "Content-Type": "application/json", apikey: SB_KEY, Authorization: "Bearer " + t }, body: JSON.stringify({ test: true, kind: PARENT ? "parent" : "eleve", kids: (KIDS || []).map(function (k) { return k.name; }), sub: sub.toJSON(), name: USER ? USER.name : "", days: store.get("defiDays", {}), slot: Math.random() < 0.5 ? 15 : 19 }) }); }).then(function (r) { return r.json(); });
   });
 }
 function refreshPush() {
@@ -12086,6 +12093,8 @@ function route() {
     if (fq !== "all") { app.style.setProperty("--sub", col(fq)); app.style.setProperty("--ink", ink(fq)); }
     app.innerHTML = viewQuiz(fq, qch && qch.id); setNav("quiz"); document.title = "Quiz · GWENA";
     var qpool = qch ? quizOf(qch) : flat(fq === "all" ? CH : B[fq], quizOf);
+    /* le mode « Mes erreurs » choisi une fois ne doit pas cacher les questions d’un autre quiz où il n’y a aucune erreur */
+    if (qmode === "err" && parts[1] !== "erreurs" && !qpool.some(function (q) { return missed[q.id]; })) { qmode = "10"; store.set("qmode", qmode); }
     var seg = document.getElementById("qmodes");
     var run = function () {
       Array.prototype.forEach.call(seg.children, function (b) { var on = b.dataset.mode === qmode; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
@@ -12134,6 +12143,12 @@ document.getElementById("logo-dots").innerHTML = GLOGO;
   d.addEventListener("animationend", function () { d.classList.remove("is-spin", "is-spin2"); });
 })();
 window.addEventListener("hashchange", route);
+/* ouverture directe sur #defi, #suivi… (une notification ouvre « ./#defi ») : le navigateur fait défiler jusqu’à la section du même nom,
+   ce qui cachait le haut de la page (✕ et barre de progression du défi) sous l’en-tête */
+window.addEventListener("load", function () {
+  var top = function () { var h = location.hash.slice(1); if (h && document.getElementById(h)) window.scrollTo(0, 0); };
+  top(); setTimeout(top, 0); setTimeout(top, 250);
+});
 function reloadState() { applyColors(); paintAvatars(); known = store.get("known", {}); scores = store.get("scores", {}); missed = store.get("missed", {}); qmode = store.get("qmode", "10"); }
 function startApp() {
   if (window.GWENA_DA !== 2) { var dp = designPref() || 1; if ((dp === 2) !== DA2) { rawSet("brevet:da", dp); location.reload(); return; } }
