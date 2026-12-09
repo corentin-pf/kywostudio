@@ -1338,13 +1338,9 @@ a.count:active{transform:scale(.98)}
 .promo-end .btn{width:100%;min-height:52px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
 .promo-end .btn-fill{background:#fff;color:#000;border-color:#fff}
 
-/* partager GWENA */
-.share-l{display:flex;flex-direction:column;gap:10px}
-button.aide-c{width:100%;background:none;font:inherit;text-align:left;cursor:pointer}
-button.aide-c:disabled{opacity:.55;cursor:default}
-.aide-c .ar-ic{font-size:14px}
-.share-msg{margin:0;font-size:15px;font-weight:700;color:var(--fg);text-align:center;overflow-wrap:anywhere}
-.share-msg[hidden]{display:none}
+/* partager GWENA : message de confirmation (ordinateur) */
+.flash-msg{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:1100;max-width:calc(100% - 32px);padding:12px 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-size:15px;font-weight:700;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25);transition:opacity .35s,transform .35s;overflow-wrap:anywhere}
+.flash-msg.out{opacity:0;transform:translate(-50%,8px)}
 /* ===================================================================
    GWENA · direction artistique n° 2 (test sur /gwena-da2/)
    Noir permanent, gros titres très gras, blocs pleins de couleur vive,
@@ -11164,7 +11160,7 @@ function openAccount(focusAdmin) {
       '<button type="button" class="acc-row" id="btn-sound" role="switch" aria-checked="' + soundOn() + '"><span class="ar-ic">' + ARI.sound + '</span><span class="ar-t">Sons</span><span class="ar-sw"><i></i></span></button>' +
     '</div>' +
     (PARENT ? "" : '<p class="acc-lab">Mes révisions</p><div class="acc-list">' + accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet") + '</div>') +
-    '<p class="acc-lab">Faire découvrir</p><div class="acc-list">' + accRow("btn-share", "share", "Partager GWENA", "Vidéo et lien") + '</div>' +
+    '<p class="acc-lab">Faire découvrir</p><div class="acc-list">' + accRow("btn-share", "share", "Partager GWENA", "") + '</div>' +
     '<p class="acc-lab">Compte et aide</p><div class="acc-list">' +
       accRow("btn-secours", "mail", "Adresse de secours", '<span id="sec-v">' + secoursLabel() + '</span>') +
       accRow("btn-tuto", "tuto", "Revoir le tutoriel", "") +
@@ -11179,7 +11175,8 @@ function openAccount(focusAdmin) {
   if (!PARENT) document.getElementById("btn-colors").onclick = function () { closeWk(); showColorPicker(false); };
   document.getElementById("btn-secours").onclick = function () { showSecours(); };
   document.getElementById("btn-aide").onclick = function () { showAide(); };
-  document.getElementById("btn-share").onclick = function () { showShare(); };
+  document.getElementById("btn-share").onclick = function () { shareApp(); };
+  prepShareFile();
   loadSecours();
   loadSw();
   if (ADMIN) { var ab = document.createElement("div"); ab.innerHTML = adminBlock(); var acc = sheet.querySelector(".wk-body .acc-push") || sheet.querySelector(".wk-body #btn-sound"); acc.parentNode.insertBefore(ab.firstChild, acc); loadAdmin(focusAdmin); loadPwResets(); }
@@ -11187,44 +11184,40 @@ function openAccount(focusAdmin) {
 }
 
 
-/* ---------- partager GWENA : la vidéo de présentation et le lien, par le menu « Partager » du téléphone ---------- */
-var SHARE_URL = "https://kywostudio.com/gwena/", SHARE_TXT = "Je révise le brevet avec GWENA : cours, flashcards, quiz et un défi par jour. Essaie, c’est gratuit 👉";
-function showShare() {
-  if (document.querySelector(".share-ov")) return;
-  var file = null, canFiles = !!(navigator.share && navigator.canShare && window.File);
-  var ov = document.createElement("div"); ov.className = "rc-ov share-ov"; document.body.appendChild(ov); document.body.classList.add("wk-open");
-  var close = function () { ov.remove(); if (!sheet || sheet.hidden) document.body.classList.remove("wk-open"); };
-  ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Partager GWENA">' +
-    '<div class="rc-top"><span class="rc-k">📣 Partager GWENA</span><button type="button" class="rc-x" data-sh="close" aria-label="Fermer">✕</button></div>' +
-    '<h2>' + (PARENT ? "Fais découvrir GWENA à d’autres parents" : "Fais découvrir GWENA à tes amis") + '</h2>' +
-    '<p class="nt-lead">Envoie la vidéo de présentation et le lien de l’appli sur WhatsApp, ' + (PARENT ? "par SMS ou par e-mail" : "Snap, Insta ou par SMS") + '. Ils pourront créer leur compte en un instant.</p>' +
-    '<div class="share-l">' +
-      (canFiles ? '<button type="button" class="aide-c" data-sh="video" disabled><span class="ar-ic">▶</span><span><small>La vidéo (30 s) et le lien</small><b>Préparation de la vidéo…</b></span></button>' : "") +
-      (navigator.share ? '<button type="button" class="aide-c" data-sh="link"><span class="ar-ic">' + ARI.share + '</span><span><small>Juste le lien</small><b>Envoyer le lien</b></span></button>' : "") +
-      '<button type="button" class="aide-c" data-sh="copy"><span class="ar-ic">' + ARI.link + '</span><span><small>' + SHARE_URL.replace(/^https:\/\//, "") + '</small><b>Copier le lien</b></span></button>' +
-      (canFiles ? "" : '<a class="aide-c" href="promo-v.mp4" download="GWENA.mp4"><span class="ar-ic">▶</span><span><small>Pour l’envoyer toi-même</small><b>Télécharger la vidéo</b></span></a>') +
-    '</div><p class="share-msg" role="status" hidden></p></div>';
-  var msg = ov.querySelector(".share-msg"), say = function (t) { msg.textContent = t; msg.hidden = false; };
-  var vb = ov.querySelector("[data-sh=video]");
-  if (vb) fetch("promo-v.mp4").then(function (r) { if (!r.ok) throw new Error("http"); return r.blob(); }).then(function (b) {
-    var f = new File([b], "GWENA.mp4", { type: "video/mp4" });
-    if (!navigator.canShare({ files: [f] })) throw new Error("files");
-    file = f; vb.disabled = false; vb.querySelector("b").textContent = "Envoyer la vidéo";
-  }).catch(function () { vb.remove(); });
-  var share = function (data) { return navigator.share(data).catch(function (e) { if (!e || e.name !== "AbortError") say("Le partage n’a pas marché. Essaie « Copier le lien »."); }); };
-  ov.onclick = function (e) {
-    if (e.target === ov) return close();
-    var b = e.target.closest("[data-sh]"); if (!b) return;
-    var a = b.dataset.sh;
-    if (a === "close") return close();
-    if (a === "video" && file) return share({ files: [file], text: SHARE_TXT + " " + SHARE_URL });
-    if (a === "link") return share({ title: "GWENA", text: SHARE_TXT, url: SHARE_URL });
-    if (a === "copy") {
-      var ok = function () { say("Lien copié ✓ Colle-le dans ton message."); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SHARE_URL).then(ok, function () { say(SHARE_URL); });
-      else say(SHARE_URL);
-    }
-  };
+/* ---------- partager GWENA : un seul bouton → menu « Partager » du téléphone avec un message, le lien et la vidéo ---------- */
+var SHARE_URL = "https://kywostudio.com/gwena/";
+function shareText() {
+  return PARENT
+    ? "Bonjour ! 👋 Je vous partage GWENA, une appli gratuite qui aide nos ados à réviser le brevet : cours, flashcards, quiz et un défi de 5 minutes par jour 🔥 Et un suivi parent pour voir leurs progrès sans être sur leur dos 😉 Rejoignez-nous ! 👉 " + SHARE_URL
+    : "🚨 Alerte brevet ! J’ai trouvé l’appli qui rend les révisions (presque) fun : GWENA 🔥 Cours, flashcards, quiz et un défi de 5 min par jour pour garder ta flamme allumée. Rejoins-moi, on se motive à plusieurs (et je te bats au défi 😏) C’est gratuit 👉 " + SHARE_URL;
+}
+/* la vidéo est préparée dès l'ouverture du menu (gardée sur l'appareil après la 1re fois), pour que le partage parte dès le toucher */
+var shareFile = null, shareLoading = null;
+function prepShareFile() {
+  if (shareFile || shareLoading || !(navigator.share && navigator.canShare && window.File)) return;
+  var get = function () { return fetch("promo-v.mp4").then(function (r) { if (!r.ok) throw new Error("http"); return r; }); };
+  shareLoading = (window.caches ? caches.open("gwena-v1-promo").then(function (c) { return c.match("promo-v.mp4").then(function (m) { return m || get().then(function (r) { c.put("promo-v.mp4", r.clone()).catch(function () {}); return r; }); }); }).catch(get) : get())
+    .then(function (r) { return r.blob(); })
+    .then(function (b) { var f = new File([b], "GWENA.mp4", { type: "video/mp4" }); if (navigator.canShare({ files: [f] })) shareFile = f; })
+    .catch(function () {}).then(function () { shareLoading = null; });
+}
+function flashMsg(t) {
+  var el = document.createElement("div"); el.className = "flash-msg"; el.setAttribute("role", "status"); el.textContent = t; document.body.appendChild(el);
+  setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 400); }, 2600);
+}
+function shareApp() {
+  var txt = shareText();
+  if (navigator.share) {
+    var data = shareFile ? { files: [shareFile], text: txt } : { title: "GWENA", text: txt };
+    navigator.share(data).catch(function (e) {
+      if (e && e.name === "AbortError") return;
+      if (data.files) return navigator.share({ title: "GWENA", text: txt }).catch(function () {}); // si l'appli choisie refuse la vidéo : le message et le lien seuls
+    });
+    return;
+  }
+  // ordinateur sans menu « Partager » : le message et le lien sont copiés
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { flashMsg("Message et lien copiés ✓ Colle-les dans ta conversation."); }, function () { flashMsg(SHARE_URL); });
+  else flashMsg(SHARE_URL);
 }
 
 /* ---------- aide et questions : comment joindre Corentin (créateur de GWENA) ---------- */
