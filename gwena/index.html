@@ -10784,7 +10784,7 @@ function showLogin() {
         '<p class="auth-err"' + (msg ? "" : " hidden") + '>' + (msg || "") + '</p>' +
         '<button class="btn btn-fill auth-go"' + (busy ? " disabled" : "") + '>' + (busy ? "Un instant…" : isNew ? "Créer mon compte" : "Se connecter") + '</button>' +
       '</form>' +
-      (isNew ? '<p class="auth-legal">Ce que GWENA enregistre et pourquoi : <a href="/politique-de-confidentialite/#gwena" target="_blank" rel="noopener">confidentialité</a>. Si tu as moins de 15 ans, montre cette page à un parent.</p>' : "") +
+      (isNew ? '<p class="auth-legal">Ce que GWENA enregistre et pourquoi : <a href="./confidentialite.html" target="_blank" rel="noopener">confidentialité</a>. Si tu as moins de 15 ans, montre cette page à un parent.</p>' : "") +
       '<p class="auth-note">Ta progression est enregistrée en ligne et sur ton appareil : tu la retrouves partout avec ton prénom et ton mot de passe. Si tu l’oublies, « Mot de passe oublié ? » te permet d’en choisir un nouveau grâce à un code reçu par e-mail.</p>' +
     '</div>';
     box.querySelector(".auth-seg").onclick = function (e) { var b = e.target.closest("[data-mode]"); if (b && !busy) { mode = b.dataset.mode; draw(); } };
