@@ -1320,6 +1320,23 @@ a.count:active{transform:scale(.98)}
 .aide-sig{margin:0;font-size:14px;color:var(--mute);font-weight:600;text-align:right}
 .da2 .aide-c{border:0;background:#151517}
 .da2 .aide-c .ar-ic{background:#fff;color:#000;border-radius:50%}
+
+/* vidéo de présentation (écran de connexion) */
+.auth-promo{display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px 10px 10px;border:1.5px solid var(--hair);border-radius:var(--r);background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
+.auth-promo:active{background:var(--soft)}
+.ap-thumb{position:relative;flex:none;width:58px;height:78px;border-radius:12px;background:#111 url(promo.jpg) center 30%/cover;display:grid;place-items:center;overflow:hidden}
+.ap-thumb i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);color:#000;font-style:normal;font-size:12px;display:grid;place-items:center;padding-left:2px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.ap-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ap-t b{font-size:16px;font-weight:800;line-height:1.2}
+.ap-t small{font-size:13px;color:var(--mute);font-weight:600}
+.da2 .auth-promo{border:0;background:#151517;color:#fff}
+.promo-ov{position:fixed;inset:0;z-index:1000;background:#000;display:flex;align-items:center;justify-content:center}
+.promo-v{width:100%;height:100%;object-fit:contain;background:#000}
+.promo-x{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:18px;font-weight:700;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.promo-end{position:absolute;left:16px;right:16px;bottom:calc(28px + env(safe-area-inset-bottom,0px));max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.promo-end[hidden]{display:none}
+.promo-end .btn{width:100%;min-height:52px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.promo-end .btn-fill{background:#fff;color:#000;border-color:#fff}
 /* ===================================================================
    GWENA · direction artistique n° 2 (test sur /gwena-da2/)
    Noir permanent, gros titres très gras, blocs pleins de couleur vive,
@@ -10730,6 +10747,29 @@ function parentSteps() {
   ];
 }
 window.addEventListener("hashchange", function () { if (location.hash === "#acces" && ADMIN) { history.replaceState(null, "", location.pathname); openAccount(true); } });
+/* vidéo de présentation (écran de connexion) : plein écran, avec le son ; verticale sur téléphone, horizontale sur grand écran */
+function showPromo(onSignup) {
+  if (document.querySelector(".promo-ov")) return;
+  var wide = innerWidth > innerHeight && innerWidth >= 700;
+  var ov = document.createElement("div"); ov.className = "promo-ov" + (wide ? " wide" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Vidéo de présentation de GWENA");
+  ov.innerHTML = '<video class="promo-v" src="' + (wide ? "promo-h.mp4" : "promo-v.mp4") + '" poster="promo.jpg" playsinline controls autoplay preload="auto"></video>' +
+    '<button type="button" class="promo-x" data-pv="close" aria-label="Fermer la vidéo">✕</button>' +
+    '<div class="promo-end" hidden><button type="button" class="btn btn-fill" data-pv="signup">Créer mon compte</button><button type="button" class="btn" data-pv="again">Revoir la vidéo</button></div>';
+  document.body.appendChild(ov); document.body.classList.add("wk-open");
+  var v = ov.querySelector("video"), end = ov.querySelector(".promo-end");
+  var close = function () { try { v.pause(); } catch (e) {} v.removeAttribute("src"); try { v.load(); } catch (e) {} ov.remove(); document.removeEventListener("keydown", key); document.body.classList.remove("wk-open"); };
+  var key = function (e) { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", key);
+  v.addEventListener("ended", function () { end.hidden = false; v.controls = false; });
+  v.addEventListener("play", function () { end.hidden = true; v.controls = true; });
+  var p = v.play(); if (p && p.catch) p.catch(function () {}); // si le navigateur bloque la lecture auto, les commandes restent là
+  ov.onclick = function (e) {
+    var b = e.target.closest("[data-pv]"); if (!b) return;
+    if (b.dataset.pv === "close") return close();
+    if (b.dataset.pv === "again") { v.currentTime = 0; v.play(); return; }
+    close(); if (onSignup) onSignup();
+  };
+}
 function showLogin() {
   document.body.classList.add("locked");
   var box = document.createElement("div");
@@ -10813,6 +10853,7 @@ function showLogin() {
       '<div class="auth-logo">' + GLOGO + 'GWENA</div>' +
       '<h1>' + (isNew ? "Créer ton compte" : "Bon retour !") + '</h1>' +
       '<p class="auth-lead">' + (!isNew ? "Connecte-toi pour retrouver ta progression, sur n’importe quel appareil." : role === "parent" ? "Suis les révisions de ton enfant : séries, flashcards, quiz et erreurs, en lecture seule." : "Un prénom et un mot de passe suffisent. Ton compte marche sur tous tes appareils.") + '</p>' +
+      '<button type="button" class="auth-promo" data-promo><span class="ap-thumb"><i aria-hidden="true">▶</i></span><span class="ap-t"><b>Découvrir GWENA en vidéo</b><small>30 secondes · avec le son 🔊</small></span></button>' +
       (olds.length ? '<p class="auth-new"><b>Nouveau : les comptes sont en ligne.</b> Crée ton compte avec le même prénom (' + olds.map(function (u) { return esc(u.name); }).join(", ") + ') : ta progression de cet appareil sera reprise automatiquement.</p>' : "") +
       '<div class="seg auth-seg"><button type="button" data-mode="login" class="' + (isNew ? "" : "on") + '">Se connecter</button><button type="button" data-mode="new" class="' + (isNew ? "on" : "") + '">Créer un compte</button></div>' +
       '<form id="auth-form" novalidate>' +
@@ -10829,6 +10870,7 @@ function showLogin() {
       '<p class="auth-note">Ta progression est enregistrée en ligne et sur ton appareil : tu la retrouves partout avec ton prénom et ton mot de passe. Si tu l’oublies, « Mot de passe oublié ? » te permet d’en choisir un nouveau grâce à un code reçu par e-mail.</p>' +
     '</div>';
     box.querySelector(".auth-seg").onclick = function (e) { var b = e.target.closest("[data-mode]"); if (b && !busy) { mode = b.dataset.mode; draw(); } };
+    box.querySelector("[data-promo]").onclick = function () { showPromo(function () { if (busy) return; mode = "new"; draw(); var n = box.querySelector("#auth-name"); if (n && !matchMedia("(hover:none)").matches) n.focus(); }); };
     var rs = box.querySelector(".auth-role"); if (rs) rs.onclick = function (e) { var b = e.target.closest("[data-role]"); if (!b || busy) return; var nm = box.querySelector("#auth-name").value; role = b.dataset.role; draw(); box.querySelector("#auth-name").value = nm; };
     var me = box.querySelector("#auth-mail"); if (me) me.value = mailV;
     var fg = box.querySelector("[data-forgot]"); if (fg) fg.onclick = function () { if (busy) return; var pr = pending(); forgotName = pr ? pr.n : box.querySelector("#auth-name").value.trim(); mode = "forgot"; fstep = pr ? 2 : 1; draw(); };

@@ -24,6 +24,7 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   var url = new URL(req.url);
   if (url.hostname.indexOf("supabase.co") > -1) return; // comptes et progression : toujours en direct
+  if (/\.mp4$/i.test(url.pathname)) return; // vidéo de présentation : en direct (lue par morceaux, pas gardée)
 
   // La page de l'appli : le réseau d'abord (pour recevoir les mises à jour), la copie gardée sinon.
   if (req.mode === "navigate" && url.origin === self.location.origin) {
