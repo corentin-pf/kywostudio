@@ -1200,8 +1200,9 @@ main#app{overflow-x:clip}
 .acc-row:active{background:var(--soft)}
 .ar-ic{width:34px;height:34px;flex:none;border-radius:10px;background:var(--soft);display:grid;place-items:center}
 .ar-ic svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ar-t{flex:1;min-width:0}
-.ar-v{color:var(--mute);font-weight:600;font-size:15px}
+.ar-t{flex:1 0 auto;white-space:nowrap}
+.ar-v{flex:0 1 auto;min-width:0;color:var(--mute);font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acc-list+.acc-lab{margin-top:14px}
 .sec-add{color:var(--fg);font-weight:700}.sec-add::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:1px}
 .ar-go{color:var(--mute);font-size:22px;line-height:1;margin-left:2px}
 .ar-sw{width:48px;height:28px;border-radius:999px;background:var(--hair);position:relative;flex:none;transition:background .2s}
@@ -9761,7 +9762,21 @@ function flat(arr, fn) { return arr.reduce(function (a, x) { return a.concat(fn(
 function col(id) { return "var(--" + id + ")"; }
 function ink(id) { return "var(--" + id + "-ink)"; }
 function pad(n) { return (n < 10 ? "0" : "") + n; }
-function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function shuffle(a, rnd) { rnd = rnd || Math.random; a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* place la bonne réponse de façon équilibrée dans une série : chaque position (A, B, C, D) revient autant de fois, jamais deux fois de suite au même endroit */
+function balanceAnswers(lists, rnd) {
+  var bag = [];
+  while (bag.length < lists.length) {
+    var blk = shuffle([0, 1, 2, 3], rnd);
+    if (bag.length && blk[0] === bag[bag.length - 1]) { var t = blk[0]; blk[0] = blk[1]; blk[1] = t; }
+    bag = bag.concat(blk);
+  }
+  lists.forEach(function (o, i) {
+    var k = -1; o.forEach(function (x, n) { if (x.ok && k < 0) k = n; });
+    if (k < 0) return;
+    var to = bag[i] % o.length, good = o.splice(k, 1)[0]; o.splice(to, 0, good);
+  });
+}
 function strip(h) { return String(h).replace(/<\/?[a-zA-Z][^>]*>/g, ""); }
 function plural(n, w) { return n + " " + w + (n > 1 ? "s" : ""); }
 
@@ -9968,6 +9983,7 @@ function mountQuiz(root, list, opt) {
     o = tf ? o.sort(function (a, b) { return (a.t === "Vrai" ? 0 : 1) - (b.t === "Vrai" ? 0 : 1); }) : shuffle(o);
     return { id: q.id, q: q.q, opts: q.opts, ex: q.ex, sub: q.sub, chap: q.chap, o: o, tf: tf };
   });
+  balanceAnswers(items.filter(function (q) { return !q.tf; }).map(function (q) { return q.o; }));
   var i = 0, score = 0, done = false, wrong = [], bySub = {};
   if (!items.length) {
     root.innerHTML = '<div class="empty"><b>' + (opt.emptyTitle || "Aucune question ici.") + '</b><p class="mute">' + (opt.empty || "Change de sélection.") + '</p></div>';
@@ -11076,12 +11092,14 @@ function openAccount(focusAdmin) {
   sheet.querySelector(".wk-body").innerHTML = '<div class="acc"><button type="button" class="acc-av-btn" id="acc-av" aria-label="' + (avatarUrl() ? "Modifier ma photo de profil" : "Ajouter une photo de profil") + '"><b class="acc-av' + (avatarUrl() ? " has-img" : "") + '">' + avHtml() + '</b>' + (avatarUrl() ? "" : '<span class="av-plus" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9"/></svg></span>') + '</button><div><h3>' + esc(USER.name) + '</h3><p class="wk-d">Compte en ligne · tous tes appareils</p></div></div>' +
     '<p class="wk-e acc-sync" id="acc-sync"></p>' + swBlock() +
     (PARENT ? kidsBlock() : '<div class="acc-streak"><span class="flame' + (streakInfo().today ? "" : " off") + '">' + FLAME + '</span><div><b>' + plural(streakInfo().n, "jour") + ' de suite</b><span>Record : ' + plural(streakInfo().best, "jour") + '</span></div></div>' + defiCal(5) + parentsBlock()) + pushBlock() +
-    '<p class="acc-lab">Réglages</p><div class="acc-list">' +
+    '<p class="acc-lab">Personnalisation</p><div class="acc-list">' +
       accRow("btn-design", "design", "Design", DA2 ? "Noir" : "Clair") +
       (PARENT ? "" : accRow("btn-colors", "colors", "Couleurs des matières", colDots())) +
-      accRow("btn-secours", "mail", "Adresse de secours", '<span id="sec-v">' + secoursLabel() + '</span>') +
       '<button type="button" class="acc-row" id="btn-sound" role="switch" aria-checked="' + soundOn() + '"><span class="ar-ic">' + ARI.sound + '</span><span class="ar-t">Sons</span><span class="ar-sw"><i></i></span></button>' +
-      (PARENT ? "" : accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet")) +
+    '</div>' +
+    (PARENT ? "" : '<p class="acc-lab">Mes révisions</p><div class="acc-list">' + accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet") + '</div>') +
+    '<p class="acc-lab">Compte et aide</p><div class="acc-list">' +
+      accRow("btn-secours", "mail", "Adresse de secours", '<span id="sec-v">' + secoursLabel() + '</span>') +
       accRow("btn-tuto", "tuto", "Revoir le tutoriel", "") +
     '</div><button type="button" class="acc-out" id="btn-logout">Se déconnecter</button>';
   document.getElementById("acc-av").onclick = showAvatarMenu;
@@ -11879,7 +11897,9 @@ function buildDefi(seed) {
     pairs: function () { var l = rs(P.dico).slice(0, 4); return { k: "pairs", q: "Associe chaque mot à sa définition", pairs: l, right: rs(l.map(function (x, i) { return i; })) }; }
   };
   var plan = ["qcm"].concat(rs(["photo", "write", "map", "vf", "pairs", "qcm", "multi", "photo", "write"]));
-  return plan.map(function (k) { return G[k](); });
+  var out = plan.map(function (k) { return G[k](); });
+  balanceAnswers(out.filter(function (x) { return x.k === "qcm" || x.k === "photo" || x.k === "map"; }).map(function (x) { return x.opts; }), R);
+  return out;
 }
 
 /* vérification d’une réponse écrite, avec un peu de tolérance */
