@@ -10955,7 +10955,7 @@ var DEF_COLS = { fr: "rouge", ma: "bleu", hg: "orange", svt: "vert", pc: "violet
 function kidColsKey(id) { return "brevet:kidcols:" + USER.id + ":" + id; }
 function subCols() { var c = !USER ? null : PARENT ? (KID ? rawGet(kidColsKey(KID), null) : null) : store.get("colors", null), out = {}; SUBJECTS.forEach(function (s) { out[s.id] = c && PALI[c[s.id]] ? c[s.id] : DEF_COLS[s.id]; }); return out; }
 function applyColors(m) { m = m || subCols(); var r = document.documentElement.style; SUBJECTS.forEach(function (s) { var p = PALI[m[s.id]]; r.setProperty("--" + s.id, p[2]); r.setProperty("--" + s.id + "-ink", p[3]); }); }
-function colDots(m) { m = m || subCols(); return '<span class="cz-dots">' + SUBJECTS.map(function (s) { return '<i style="background:' + PALI[m[s.id]][2] + '"></i>'; }).join("") + '</span>'; }
+function colDots(m, n) { m = m || subCols(); return '<span class="cz-dots">' + SUBJECTS.slice(0, n || SUBJECTS.length).map(function (s) { return '<i style="background:' + PALI[m[s.id]][2] + '"></i>'; }).join("") + '</span>'; }
 function showColorPicker(force, done) {
   if (PARENT) { if (done) done(); return; }
   if (document.querySelector(".cz-ov")) return;
@@ -11107,7 +11107,7 @@ function openAccount(focusAdmin) {
     (PARENT ? kidsBlock() : '<div class="acc-streak"><span class="flame' + (streakInfo().today ? "" : " off") + '">' + FLAME + '</span><div><b>' + plural(streakInfo().n, "jour") + ' de suite</b><span>Record : ' + plural(streakInfo().best, "jour") + '</span></div></div>' + defiCal(5) + parentsBlock()) + pushBlock() +
     '<p class="acc-lab">Personnalisation</p><div class="acc-list">' +
       accRow("btn-design", "design", "Design", DA2 ? "Noir" : "Clair") +
-      (PARENT ? "" : accRow("btn-colors", "colors", "Couleurs des matières", colDots())) +
+      (PARENT ? "" : accRow("btn-colors", "colors", "Couleurs des matières", colDots(null, 3))) +
       '<button type="button" class="acc-row" id="btn-sound" role="switch" aria-checked="' + soundOn() + '"><span class="ar-ic">' + ARI.sound + '</span><span class="ar-t">Sons</span><span class="ar-sw"><i></i></span></button>' +
     '</div>' +
     (PARENT ? "" : '<p class="acc-lab">Mes révisions</p><div class="acc-list">' + accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet") + '</div>') +
