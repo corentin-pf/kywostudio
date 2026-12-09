@@ -573,6 +573,7 @@ body.locked{padding-bottom:0}
 .auth-err{background:color-mix(in srgb, var(--ko) 12%, transparent);color:var(--ko);border-radius:var(--r-sm);padding:10px 12px;font-size:14px;font-weight:700}
 .auth-go{min-height:54px;font-size:17px;border-radius:var(--r)}
 .auth-note{font-size:12px;color:var(--mute)}
+.auth-legal{font-size:12px;color:var(--mute);margin:12px 0 0;text-align:center}.auth-legal a{color:inherit;text-decoration:underline}
 .acc{display:flex;gap:14px;align-items:center}
 .acc-av{width:52px;height:52px;font-size:24px;font-weight:800}
 .acc h3{padding-right:0}
@@ -10783,6 +10784,7 @@ function showLogin() {
         '<p class="auth-err"' + (msg ? "" : " hidden") + '>' + (msg || "") + '</p>' +
         '<button class="btn btn-fill auth-go"' + (busy ? " disabled" : "") + '>' + (busy ? "Un instant…" : isNew ? "Créer mon compte" : "Se connecter") + '</button>' +
       '</form>' +
+      (isNew ? '<p class="auth-legal">Ce que GWENA enregistre et pourquoi : <a href="/politique-de-confidentialite/#gwena" target="_blank" rel="noopener">confidentialité</a>. Si tu as moins de 15 ans, montre cette page à un parent.</p>' : "") +
       '<p class="auth-note">Ta progression est enregistrée en ligne et sur ton appareil : tu la retrouves partout avec ton prénom et ton mot de passe. Si tu l’oublies, « Mot de passe oublié ? » te permet d’en choisir un nouveau grâce à un code reçu par e-mail.</p>' +
     '</div>';
     box.querySelector(".auth-seg").onclick = function (e) { var b = e.target.closest("[data-mode]"); if (b && !busy) { mode = b.dataset.mode; draw(); } };
