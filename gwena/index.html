@@ -10748,13 +10748,9 @@ function parentSteps() {
       v: '<div class="tv-dz"><img src="/gwena/design-1.jpg" alt=""><img src="/gwena/design-2.jpg" alt=""></div>' },
 { s: 13, t: "Les couleurs de ton enfant", d: "Chaque élève choisit la couleur de ses matières. Ton appli prend automatiquement <b>les couleurs de l’enfant que tu regardes</b> : elles changent quand tu passes d’un enfant à l’autre.",
       v: '<div class="tv-cz">' + PAL.map(function (p) { return '<i style="background:' + p[2] + '"></i>'; }).join("") + '</div>' },
-{ s: 14, t: "Ta photo de profil", d: "Facultatif : dans ton menu, touche le petit <b>+</b> sur le rond avec ton initiale, choisis une photo et ajuste-la dans le rond. Pour la changer ensuite, touche simplement ta photo.",
-      v: '<div class="tv-av"><span class="tv-av-c">' + (USER ? esc(USER.name.charAt(0).toUpperCase()) : "G") + '<i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9"/></svg></i></span></div>' },
-    { s: 18, t: "Mot de passe oublié ?", d: "Ajoute une <b>adresse de secours</b> dans ton menu" + (PARENT ? "" : " (la tienne ou celle d’un parent)") + ". En cas d’oubli, touche « Mot de passe oublié ? » sur l’écran de connexion : un code y arrive tout de suite, puis tu choisis un nouveau mot de passe et tu gardes " + (PARENT ? "ton compte" : "ton compte et ta progression") + ". L’œil à côté du mot de passe permet de le voir en clair.",
-      v: '<div class="tv-pw"><span class="tv-pw-f">••••••••<i>' + EYE + '</i></span><b>Mot de passe oublié ?</b></div>' },
     { s: 19, t: "Une question ? 💬", d: "Une question, une idée, un souci avec l’appli ? Dans ton menu → <b>Aide et questions</b> : tu y trouves comment joindre Corentin, le créateur de GWENA, par e-mail.", v: '<div class="tv-go">💬</div>' },
-    { s: 21, t: "Partage GWENA 📣", d: "Touche le bouton <b>Partager</b> " + (DA2 ? "en bas à droite du menu (les 3 traits)" : "en haut de l’écran, à côté de la loupe") + " : la vidéo de présentation, le lien et un petit message partent à d’autres parents, sur WhatsApp, par SMS ou par e-mail.", v: '<div class="tv-go">📣</div>' },
-    { s: 10, t: "Installe GWENA comme une vraie appli", d: "Sur iPhone comme sur Android : GWENA s’ouvre alors en plein écran avec son icône. <b>Indispensable sur iPhone</b> pour recevoir les notifications.", v: installHtml() }
+    { s: 10, t: "Installe GWENA comme une vraie appli", d: "Sur iPhone comme sur Android : GWENA s’ouvre alors en plein écran avec son icône. <b>Indispensable sur iPhone</b> pour recevoir les notifications.", v: installHtml() },
+    tutoEnd()
   ];
 }
 window.addEventListener("hashchange", function () { if (location.hash === "#acces" && ADMIN) { history.replaceState(null, "", location.pathname); openAccount(true); } });
@@ -10873,6 +10869,7 @@ function showLogin() {
 
         pwField("auth-pass", "Mot de passe", isNew ? "new-password" : "current-password") +
         (isNew ? pwField("auth-pass2", "Confirme le mot de passe", "new-password") : '<button type="button" class="link auth-forgot" data-forgot>Mot de passe oublié ?</button>') +
+        (isNew ? '<label class="field" for="auth-mail"><span>Adresse e-mail de secours <span class="field-sub">' + (role === "parent" ? "(en cas d’oubli du mot de passe)" : "(la tienne ou celle d’un parent, en cas d’oubli du mot de passe)") + '</span></span><input id="auth-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="exemple@gmail.com" required></label>' : "") +
         '<label class="toggle" for="auth-keep"><input type="checkbox" id="auth-keep" checked> Rester connecté pendant 5 jours</label>' +
         '<p class="auth-err"' + (msg ? "" : " hidden") + '>' + (msg || "") + '</p>' +
         '<button class="btn btn-fill auth-go"' + (busy ? " disabled" : "") + '>' + (busy ? "Un instant…" : isNew ? "Créer mon compte" : "Se connecter") + '</button>' +
@@ -10882,7 +10879,7 @@ function showLogin() {
     '</div>';
     box.querySelector(".auth-seg").onclick = function (e) { var b = e.target.closest("[data-mode]"); if (b && !busy) { mode = b.dataset.mode; draw(); } };
     box.querySelector("[data-promo]").onclick = function () { showPromo(function () { if (busy) return; mode = "new"; draw(); var n = box.querySelector("#auth-name"); if (n && !matchMedia("(hover:none)").matches) n.focus(); }); };
-    var rs = box.querySelector(".auth-role"); if (rs) rs.onclick = function (e) { var b = e.target.closest("[data-role]"); if (!b || busy) return; var nm = box.querySelector("#auth-name").value; role = b.dataset.role; draw(); box.querySelector("#auth-name").value = nm; };
+    var rs = box.querySelector(".auth-role"); if (rs) rs.onclick = function (e) { var b = e.target.closest("[data-role]"); if (!b || busy) return; var nm = box.querySelector("#auth-name").value, ml = box.querySelector("#auth-mail"); if (ml) mailV = ml.value; role = b.dataset.role; draw(); box.querySelector("#auth-name").value = nm; };
     var me = box.querySelector("#auth-mail"); if (me) me.value = mailV;
     var fg = box.querySelector("[data-forgot]"); if (fg) fg.onclick = function () { if (busy) return; var pr = pending(); forgotName = pr ? pr.n : box.querySelector("#auth-name").value.trim(); mode = "forgot"; fstep = pr ? 2 : 1; draw(); };
     box.querySelector("#auth-form").onsubmit = function (e) {
@@ -10895,6 +10892,7 @@ function showLogin() {
 
       if (pass.length < 6) return draw("Le mot de passe doit contenir au moins 6 caractères.");
       if (mode === "new" && pass !== box.querySelector("#auth-pass2").value) return draw("Les deux mots de passe ne sont pas identiques.");
+      if (mode === "new") { mailV = mailV.toLowerCase(); if (!okMail(mailV)) { draw(mailV ? "Cette adresse e-mail n’a pas l’air valide." : "Indique une adresse e-mail de secours : c’est là que partira le code si tu oublies ton mot de passe."); box.querySelector("#auth-name").value = name; return; } }
       if (navigator.onLine === false) return draw("Pas de connexion internet. Connecte-toi au réseau pour " + (mode === "new" ? "créer ton compte." : "te connecter la première fois."));
       busy = true; draw(); box.querySelector("#auth-name").value = name;
       var req = mode === "new"
@@ -10902,7 +10900,12 @@ function showLogin() {
         : sbReq("/auth/v1/token?grant_type=password", { method: "POST", body: { email: emailOf(name), password: pass } });
       req.then(function (j) {
         if (!j || !j.access_token) throw new Error("no-token");
-        return startSession(j, mode === "new" ? name : null, keep);
+        if (mode !== "new" || !j.user || !j.user.id) return startSession(j, mode === "new" ? name : null, keep);
+        /* adresse de secours enregistrée tout de suite ; si ça échoue, elle sera redemandée à l'ouverture (ensureSecours) */
+        var uid = j.user.id, mail = mailV;
+        return sbReq("/rest/v1/recovery", { method: "POST", token: j.access_token, prefer: "resolution=merge-duplicates,return=minimal", body: { user_id: uid, email: mail, updated_at: new Date().toISOString() } })
+          .then(function () { rawSet("brevet:secours:" + uid, mail); }, function () {})
+          .then(function () { return startSession(j, name, keep); });
       }).catch(function (err) {
         busy = false;
         var m = String(err && err.message || ""), c = err && err.code;
@@ -11253,41 +11256,50 @@ function loadSecours() {
   getToken().then(function (t) { return sbReq("/rest/v1/recovery?select=email", { token: t }); })
     .then(function (rows) { rawSet(secoursKey(), rows && rows[0] ? String(rows[0].email) : ""); paintSecours(); }, function () { paintSecours(); });
 }
-function showSecours() {
+/* obligatoire : must = true (compte sans adresse), la fenêtre ne se ferme qu'une fois l'adresse enregistrée */
+function showSecours(must, done) {
   if (document.querySelector(".sec-ov")) return;
   var cur = rawGet(secoursKey(), "") || "";
   var ov = document.createElement("div"); ov.className = "rc-ov sec-ov"; document.body.appendChild(ov); document.body.classList.add("wk-open");
-  var close = function () { ov.remove(); if (!sheet || sheet.hidden) document.body.classList.remove("wk-open"); };
+  var close = function () { ov.remove(); if (!sheet || sheet.hidden) document.body.classList.remove("wk-open"); if (done) done(); };
   function draw(err, val) {
     ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Adresse de secours">' +
-      '<div class="rc-top"><span class="rc-k">✉️ Adresse de secours</span><button type="button" class="rc-x" data-sc="close" aria-label="Fermer">✕</button></div>' +
-      '<h2>Si tu oublies ton mot de passe</h2>' +
-      '<p class="nt-lead">Le code pour en choisir un nouveau sera envoyé à cette adresse, <b>et à aucune autre</b>.' + (PARENT ? "" : " Ça peut être la tienne ou celle d’un parent.") + ' Elle ne sert qu’à ça, et personne d’autre que toi ne la voit dans l’appli.</p>' +
+      '<div class="rc-top"><span class="rc-k">✉️ Adresse de secours</span>' + (must ? "" : '<button type="button" class="rc-x" data-sc="close" aria-label="Fermer">✕</button>') + '</div>' +
+      '<h2>' + (must ? "Une adresse e-mail de secours" : "Si tu oublies ton mot de passe") + '</h2>' +
+      '<p class="nt-lead">' + (must ? "Pour protéger ton compte, ajoute une adresse e-mail. Si tu oublies ton mot de passe, le code pour en choisir un nouveau y sera envoyé, <b>et à aucune autre adresse</b>." : "Le code pour en choisir un nouveau sera envoyé à cette adresse, <b>et à aucune autre</b>.") + (PARENT ? "" : " Ça peut être la tienne ou celle d’un parent.") + ' Elle ne sert qu’à ça, et personne d’autre que toi ne la voit dans l’appli.</p>' +
       '<label class="field" for="sc-mail">Adresse e-mail<input id="sc-mail" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="exemple@gmail.com"></label>' +
       '<p class="auth-err"' + (err ? "" : " hidden") + '>' + (err || "") + '</p>' +
-      '<div class="rc-nav' + (cur ? " nt-two" : "") + '">' + (cur ? '<button type="button" class="link" data-sc="del">Retirer</button>' : "") + '<button type="button" class="btn btn-fill" data-sc="save">Enregistrer</button></div></div>';
+      '<div class="rc-nav"><button type="button" class="btn btn-fill" data-sc="save">Enregistrer</button></div></div>';
     ov.querySelector("#sc-mail").value = val != null ? val : cur;
   }
   function save(m) {
-    var bs = ov.querySelectorAll("[data-sc=save],[data-sc=del]"); bs.forEach(function (b) { b.disabled = true; });
+    ov.querySelector("[data-sc=save]").disabled = true;
     return getToken().then(function (t) {
-      return m ? sbReq("/rest/v1/recovery", { method: "POST", token: t, prefer: "resolution=merge-duplicates,return=minimal", body: { user_id: USER.id, email: m, updated_at: new Date().toISOString() } })
-        : sbReq("/rest/v1/recovery?user_id=eq." + USER.id, { method: "DELETE", token: t, prefer: "return=minimal" });
+      return sbReq("/rest/v1/recovery", { method: "POST", token: t, prefer: "resolution=merge-duplicates,return=minimal", body: { user_id: USER.id, email: m, updated_at: new Date().toISOString() } });
     }).then(function () { rawSet(secoursKey(), m); paintSecours(); close(); },
       function (e) { draw(navigator.onLine === false ? "Pas de connexion internet. Réessaie une fois connecté." : e && e.status === 404 ? "Ce réglage n’est pas encore activé. Réessaie plus tard." : "Impossible d’enregistrer pour l’instant. Réessaie.", m); });
   }
   ov.onclick = function (e) {
-    if (e.target === ov) return close();
+    if (e.target === ov) { if (!must) close(); return; }
     var b = e.target.closest("[data-sc]"); if (!b) return;
     var a = b.dataset.sc;
     if (a === "close") return close();
-    if (a === "del") { if (confirm("Retirer ton adresse de secours ? Sans elle, un oubli de mot de passe devra être vérifié à la main.")) save(""); return; }
     var m = ov.querySelector("#sc-mail").value.trim().toLowerCase();
-    if (!okMail(m)) return draw("Cette adresse e-mail n’a pas l’air valide.", m);
+    if (!okMail(m)) return draw(m ? "Cette adresse e-mail n’a pas l’air valide." : "Indique une adresse e-mail.", m);
     if (m === cur) return close();
     save(m);
   };
   draw();
+}
+/* comptes créés avant que l'adresse soit obligatoire : on la demande à l'ouverture (seulement si le serveur confirme qu'il n'y en a pas) */
+function ensureSecours(done) {
+  done = done || function () {};
+  if (!USER || navigator.onLine === false) return done();
+  getToken().then(function (t) { return sbReq("/rest/v1/recovery?select=email", { token: t }); }).then(function (rows) {
+    var m = rows && rows[0] ? String(rows[0].email) : ""; rawSet(secoursKey(), m);
+    if (m) return done();
+    (function wait() { if (document.querySelector(".tuto, .rc-ov")) setTimeout(wait, 1500); else showSecours(true, done); })();
+  }, function () { done(); });
 }
 
 /* ---------- rappels (notifications) ---------- */
@@ -11412,6 +11424,8 @@ function showNotifSetup(mandatory, done) {
   };
   step1();
 }
+/* à l'ouverture : adresse de secours (obligatoire), puis horaires de notification */
+function ensureSetup() { ensureSecours(ensureNotif); }
 function ensureNotif() {
   if (!USER || notifPrefs()) return;
   if (document.querySelector(".tuto, .rc-ov")) { setTimeout(ensureNotif, 1500); return; }
@@ -11866,42 +11880,36 @@ function tutoSteps() {
       v: '<div class="tv-list"><span style="--sub:var(--hg)"><b>01</b> La Première Guerre mondiale<i></i></span><span style="--sub:var(--hg)"><b>02</b> Démocraties et totalitarismes<i style="width:40%"></i></span><span style="--sub:var(--hg)"><b>03</b> La Seconde Guerre mondiale<i style="width:15%"></i></span></div>' },
     { k: "📚 Réviser un chapitre", t: "Les 6 onglets d’un chapitre", d: "",
       v: '<div class="tv-tabs">' + [["Résumé", "L’essentiel en quelques points"], ["Cours", "Le cours complet, avec exemples corrigés et pièges"], ["Carte", "La carte mentale du chapitre, et son jeu"], ["Schémas", "Photos et schémas, à agrandir d’un toucher"], ["Flash", "Les flashcards du chapitre"], ["Quiz", "Une série de 15 questions corrigées"]].map(function (x, i) { return '<div class="tv-tab' + (i === 1 ? " on" : "") + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("") + '</div>' },
-    { k: "📚 Réviser un chapitre", t: "Les mots qui s’ouvrent", d: "Dans les cours, certains mots sont spéciaux. Touche-les pour en savoir plus.",
+    { k: "📚 Réviser un chapitre", t: "Les mots qui s’ouvrent", d: "Dans les cours, certains mots sont spéciaux : touche-les pour en savoir plus. Chaque définition que tu regardes s’ajoute à ton <b>carnet de mots</b> (dans ton menu), à réviser comme des flashcards.",
       v: '<div class="tv-words"><p>En 1916, la bataille de <span class="wk">Verdun</span> devient le symbole de la guerre d’<span class="dk">usure</span>.</p><ul><li><span class="wk">Bleu</span> : une photo ou une illustration</li><li><span class="dk">Pointillés</span> : la définition du mot</li><li><b>Appui long</b> sur n’importe quel mot (double-clic sur ordinateur) : le dictionnaire</li></ul></div>' },
-    { k: "📚 Réviser un chapitre", s: 5, t: "Ton carnet de mots", d: "Chaque mot dont tu regardes la définition s’ajoute à ton carnet. Tu peux ensuite les réviser comme des flashcards. Tu le trouves dans le rond avec ton initiale, en haut à droite.",
-      v: '<div class="tv-carnet"><div><b>usure</b><span>Fait d’épuiser l’ennemi lentement.</span></div><div><b>propagande</b><span>Moyens pour imposer des idées à la population.</span></div><div><b>fatalité</b><span>Destin auquel on ne peut pas échapper.</span></div></div>' },
-    { k: "📚 Réviser un chapitre", t: "La carte mentale et son jeu", d: "Chaque chapitre a sa carte mentale : tout le chapitre en un seul dessin. Zoome en pinçant avec deux doigts (ou avec + et −), touche une branche pour la replier, et enregistre-la dans tes photos avec le bouton ↓. Puis joue à <b>« Complète la carte »</b> : retrouve les cases cachées.",
-      v: '<svg class="tv-mm" viewBox="0 0 320 150"><path d="M160 75 C120 75 110 35 70 35" stroke="#00C04B" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M160 75 C120 75 110 115 70 115" stroke="#0057FF" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M160 75 C200 75 210 35 250 35" stroke="#FF1F3D" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M160 75 C200 75 210 115 250 115" stroke="#A600FF" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="160" cy="75" r="26" fill="#fff" stroke="#FF7A00" stroke-width="5"/><text x="160" y="81" text-anchor="middle" font-size="18">🌍</text><text x="20" y="28" font-size="11" font-weight="800" fill="#00C04B">Causes</text><text x="20" y="108" font-size="11" font-weight="800" fill="#0057FF">Fin</text><text x="256" y="28" font-size="11" font-weight="800" fill="#FF1F3D">Crises</text><rect x="252" y="98" width="46" height="24" rx="7" fill="#fff" stroke="#A600FF" stroke-dasharray="4 3" stroke-width="2"/><text x="275" y="115" text-anchor="middle" font-size="14" font-weight="800" fill="#A600FF">?</text></svg>' },
     { k: "📚 Réviser un chapitre", t: "Les flashcards", d: "Lis la question, réponds dans ta tête, puis <b>touche la carte</b> pour la retourner. <b>Glisse-la à droite</b> si tu savais, <b>à gauche</b> pour la revoir plus tard. Dans l’onglet Flashcards, choisis une matière puis un chapitre, ou tout à la fois.",
       v: '<div class="tv-fc"><span class="tv-arrow tv-l">← À revoir</span><div class="tv-card"><small>QUESTION</small><b>Quelle est la date de l’armistice de 1918 ?</b></div><span class="tv-arrow tv-r">Je sais →</span></div>' },
     { k: "📚 Réviser un chapitre", t: "Les quiz", d: "Dans un chapitre, une série de 15 questions. Dans l’onglet Quiz : séries de 10 ou 20, mode <b>Vrai ou faux</b>, et <b>Mes erreurs</b> pour retravailler ce que tu as raté. Chaque réponse est corrigée et expliquée, et les questions que tu n’as jamais vues passent en priorité.",
       v: '<div class="tv-quiz"><b>Qui commet le génocide des Arméniens ?</b><span class="ok"><i>A</i> L’Empire ottoman</span><span><i>B</i> L’Allemagne</span><span><i>C</i> La Russie</span></div>' },
-    { k: "📚 Réviser un chapitre", t: "La recherche", d: "La <b>loupe</b> en haut de l’écran cherche dans tous les cours et toutes les flashcards. Tape un mot, une date ou une notion, puis touche un résultat pour aller directement à la bonne partie du cours.",
-      v: '<div class="tv-search"><div class="tv-bar">🔍 pythagore</div><div class="tv-res"><small>Mathématiques · Pythagore</small><b>Le théorème de <mark>Pythagore</mark></b></div></div>' },
     { k: "🔥 Chaque jour", s: 2, t: "Le défi du jour", d: "Chaque jour, <b>10 exercices variés</b> sur tout le programme : QCM, vrai ou faux, réponses à écrire, cartes mentales à compléter, photos à reconnaître, paires à associer. Fais-le tous les jours pour garder ta <b>flamme</b> allumée et allonger ta série. Ton historique est dans le rond avec ton initiale.",
       v: '<div class="tv-defi"><div class="tv-defi-top"><span class="tv-fl">🔥</span><b>3</b><span>jours de suite</span></div><div class="tv-defi-wk">' + WD.map(function (l, k) { return '<span><small>' + l + '</small><i>' + (k < 3 ? "🔥" : "") + '</i></span>'; }).join("") + '</div><span class="tv-defi-btn">Commencer le défi du jour</span></div>' },
     { k: "🔥 Chaque jour", s: 9, t: "Tes rappels 🔔", d: "Choisis <b>l’heure de tes 2 rappels</b> (par exemple 8 h et 18 h) : tu reçois une notification à ces heures-là, seulement si ton défi du jour n’est pas fait. Tu peux les changer à tout moment dans le rond avec ton initiale. Sur iPhone, installe d’abord l’appli sur l’écran d’accueil (voir plus loin).",
       v: '<div class="tv-notif"><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>🔥 12 jours de suite !</b><span>C’est l’heure du défi du jour pour garder ta flamme allumée.</span></div><small>15:00</small></div><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>⏰ Plus que quelques heures !</b><span>Ta série de 12 jours s’éteint à minuit.</span></div><small>19:00</small></div></div>' },
-    { k: "👤 Ton compte", s: 6, t: "Ta progression, ton compte", d: "Ton compte est <b>en ligne</b> : connecte-toi avec ton prénom et ton mot de passe sur n’importe quel téléphone ou ordinateur, tu retrouves tout (flammes, cartes maîtrisées, scores, erreurs, carnet). Le rond avec ton initiale, en haut à droite, permet de <b>couper ou remettre les sons</b>, de te déconnecter ou de revoir ce tutoriel. La page <b>Examen</b> donne le calendrier et un plan de révision.",
-      v: '<div class="tv-prog"><span class="avatar tv-av">' + esc(USER ? USER.name.charAt(0).toUpperCase() : "L") + '</span><div><b>Mathématiques</b><i><em style="width:62%"></em></i></div><div><b>Histoire-Géo</b><i><em style="width:35%;background:var(--hg)"></em></i></div></div>' },
     { k: "👤 Ton compte", s: 7, t: "Un parent peut te suivre 👨‍👩‍👧", d: "Dans le rond avec ton initiale, touche <b>« Inviter un parent »</b> : un code s’affiche. Ton parent le tape dans son compte GWENA pour voir tes séries et tes progrès, <b>sans rien pouvoir modifier</b>. Tu peux le retirer quand tu veux.",
       v: '<div class="tv-code"><small>Code à donner à ton parent</small><b>K7P 2QX</b><span>Valable 24 h, une seule fois</span></div>' },
     { k: "👤 Ton compte", s: 11, t: "Choisis ton design 🎨", d: "Deux designs au choix, avec exactement les mêmes fonctions : <b>clair et classique</b> ou <b>noir et couleurs vives</b>. Change quand tu veux dans ton menu (rond avec ton initiale) → <b>Design</b>.",
       v: '<div class="tv-dz"><img src="/gwena/design-1.jpg" alt=""><img src="/gwena/design-2.jpg" alt=""></div>' },
     { k: "👤 Ton compte", s: 12, t: "Les couleurs de tes matières", d: "Choisis une couleur par matière parmi dix. Elle change partout : accueil, cours, flashcards, quiz. Dans ton menu → <b>Couleurs des matières</b>.",
       v: '<div class="tv-cz">' + PAL.map(function (p) { return '<i style="background:' + p[2] + '"></i>'; }).join("") + '</div>' },
-    { k: "👤 Ton compte", s: 14, t: "Ta photo de profil", d: "Facultatif : dans ton menu, touche le petit <b>+</b> sur le rond avec ton initiale, choisis une photo et ajuste-la dans le rond. Pour la changer ensuite, touche simplement ta photo.",
-      v: '<div class="tv-av"><span class="tv-av-c">' + (USER ? esc(USER.name.charAt(0).toUpperCase()) : "G") + '<i><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9"/></svg></i></span></div>' },
-    { k: "👤 Ton compte", s: 18, t: "Mot de passe oublié ?", d: "Ajoute une <b>adresse de secours</b> dans ton menu" + (PARENT ? "" : " (la tienne ou celle d’un parent)") + ". En cas d’oubli, touche « Mot de passe oublié ? » sur l’écran de connexion : un code y arrive tout de suite, puis tu choisis un nouveau mot de passe et tu gardes " + (PARENT ? "ton compte" : "ton compte et ta progression") + ". L’œil à côté du mot de passe permet de le voir en clair.",
-      v: '<div class="tv-pw"><span class="tv-pw-f">••••••••<i>' + EYE + '</i></span><b>Mot de passe oublié ?</b></div>' },
     { k: "👤 Ton compte", s: 19, t: "Une question ? 💬", d: "Une question, une idée, un souci avec l’appli ? Dans ton menu → <b>Aide et questions</b> : tu y trouves comment joindre Corentin, le créateur de GWENA, par e-mail.", v: '<div class="tv-go">💬</div>' },
-    { k: "👤 Ton compte", s: 21, t: "Partage GWENA 📣", d: "Touche le bouton <b>Partager</b> " + (DA2 ? "en bas à droite du menu (les 3 traits)" : "en haut de l’écran, à côté de la loupe") + " : la vidéo de présentation, le lien et un petit message partent à tes amis, sur WhatsApp, Snap, Insta ou par SMS. Réviser à plusieurs, c’est plus motivant !", v: '<div class="tv-go">📣</div>' },
     { k: "📱 Sur ton téléphone", s: 10, t: "Installe GWENA comme une vraie appli", d: "Sur iPhone comme sur Android : GWENA s’ouvre alors en plein écran avec son icône. <b>Indispensable sur iPhone</b> pour recevoir tes rappels.",
       v: installHtml() },
     { k: "📱 Sur ton téléphone", s: 17, t: "Même sans réseau", d: "Une fois ouverte avec internet, GWENA marche aussi <b>hors connexion</b> : cours, flashcards, quiz et défi du jour. Ta progression est gardée sur ton téléphone et envoyée dès que le réseau revient.",
       v: '<div class="tv-off"><span class="off-bar is-off"><b>Hors connexion</b><span>Tu peux réviser : ta progression sera envoyée au retour du réseau.</span></span></div>' },
-    { t: "C’est parti !", d: "Conseil : commence par le <b>Résumé</b> d’un chapitre, lis le <b>Cours</b>, puis vérifie avec les <b>Flashcards</b> et le <b>Quiz</b>. Bonnes révisions !", v: '<div class="tv-go">🎯</div>' }
+    tutoEnd()
   ];
+}
+/* dernière étape du tutoriel : mot de bienvenue signé, avec les confettis du défi du jour */
+function tutoEnd() {
+  return { fx: "confetti", t: "Bienvenue sur GWENA ! 🎉",
+    d: PARENT ? "J’espère que l’appli te plaira et qu’elle aidera ton enfant. Si c’est le cas, n’hésite pas à en parler autour de toi, ça m’aiderait beaucoup 🙏 Bon courage pour les révisions !"
+      : "J’espère que l’appli te plaira ! Si c’est le cas, n’hésite pas à en parler autour de toi, ça m’aiderait beaucoup 🙏 Bon courage pour tes révisions !",
+    sig: "Corentin, créateur de GWENA", v: '<div class="tv-go">🎉</div>' };
 }
 /* première fois (compte tout neuf) : pas de « Passer », il faut voir chaque étape ; depuis le menu ou pour « Quoi de neuf ? », « Passer » reste */
 function showTuto(onlyNew, manual) {
@@ -11920,9 +11928,10 @@ function showTuto(onlyNew, manual) {
     var s = steps[i], last = i === steps.length - 1;
     box.innerHTML = '<div class="tuto-card' + (drawn ? "" : " first") + '" role="dialog" aria-modal="true" aria-label="Tutoriel">' +
       '<div class="tuto-top"><span>' + (i + 1) + ' / ' + steps.length + '</span>' + (last || !canSkip ? "" : '<button type="button" class="link" data-t="skip">Passer</button>') + '</div>' +
-      '<div class="tuto-v">' + s.v + '</div>' + (s.k ? '<p class="tuto-k">' + s.k + '</p>' : "") + '<h2>' + s.t + '</h2>' + (s.d ? '<p>' + s.d + '</p>' : "") +
+      '<div class="tuto-v">' + s.v + '</div>' + (s.k ? '<p class="tuto-k">' + s.k + '</p>' : "") + '<h2>' + s.t + '</h2>' + (s.d ? '<p>' + s.d + '</p>' : "") + (s.sig ? '<p class="aide-sig">' + s.sig + '</p>' : "") +
       '<div class="tuto-dots">' + steps.map(function (x, k) { return '<i class="' + (k === i ? "on" : "") + '"></i>'; }).join("") + '</div>' +
       '<div class="tuto-nav">' + (i ? '<button type="button" class="btn" data-t="prev">Précédent</button>' : '<span></span>') + '<button type="button" class="btn btn-fill" data-t="next">' + (last ? "Commencer" : "Suivant") + '</button></div></div>'; drawn = true;
+    if (s.fx === "confetti") confetti(document.body);
   }
   box.onclick = function (e) { var b = e.target.closest("[data-t]"); if (!b) return; var a = b.dataset.t; if (a === "skip") { if (canSkip) close(); } else if (a === "prev") { i--; draw(); } else if (i === steps.length - 1) close(); else { i++; draw(); } };
   var x0 = null;
@@ -12374,7 +12383,7 @@ function startApp() {
   document.body.classList.add("app-on"); applyColors();
   if (DA2) setupDA2();
   if (PARENT) { setupParent(); refreshKidCols(); setTimeout(function () { if (!document.querySelector(".tuto")) showRecap(false); }, 1500); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") showRecap(false); }); }
-  pullNow(true).then(function (r) { if (window.GWENA_DA !== 2 && designPref() && (designPref() === 2) !== DA2) { rawSet("brevet:da", designPref()); location.reload(); } setTimeout(ensureNotif, 800); return r; }, function () { setTimeout(ensureNotif, 800); }).then(function (changed) { if (changed) { reloadState(); var h = location.hash; if (!/^#?(quiz|flashcards|defi)/.test(h) || !document.querySelector(".df-body, .opt, .fc")) route(); } });
+  pullNow(true).then(function (r) { if (window.GWENA_DA !== 2 && designPref() && (designPref() === 2) !== DA2) { rawSet("brevet:da", designPref()); location.reload(); } setTimeout(ensureSetup, 800); return r; }, function () { setTimeout(ensureSetup, 800); }).then(function (changed) { if (changed) { reloadState(); var h = location.hash; if (!/^#?(quiz|flashcards|defi)/.test(h) || !document.querySelector(".df-body, .opt, .fc")) route(); } });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushNow(true); else pullNow().then(function (ch) { if (ch) { reloadState(); if (!document.querySelector(".df-body, .opt.is-right, .fc")) route(); } }); });
   window.addEventListener("online", function () { pushNow(); });
   setTimeout(refreshPush, 2500);
