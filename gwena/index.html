@@ -9746,9 +9746,13 @@ function pushNow(keepalive) {
   clearTimeout(pushT);
   if (!USER || !rawGet(PREFIX + "__dirty", 0)) return Promise.resolve();
   if (navigator.onLine === false) return Promise.resolve();
-  var data = localData(PREFIX);
-  return getToken().then(function (t) {
-    return sbReq("/rest/v1/progress", { method: "POST", token: t, prefer: "resolution=merge-duplicates,return=minimal", keepalive: keepalive, body: { user_id: USER.id, data: data, updated_at: new Date().toISOString() } });
+  /* on fusionne d'abord avec la copie en ligne : un appareil qui n'a pas encore reçu une donnée (photo de profil, carnet…)
+     ne doit pas l'effacer en envoyant sa propre copie, qui remplace tout */
+  var tok;
+  return getToken().then(function (t) { tok = t; return sbReq("/rest/v1/progress?select=data&user_id=eq." + USER.id, { token: t }); }).then(function (rows) {
+    var cloud = rows && rows[0] ? rows[0].data : null, local = localData(PREFIX), data = cloud ? mergeData(cloud, local, true) : local;
+    if (JSON.stringify(data) !== JSON.stringify(local)) { writeLocal(PREFIX, data); if (data.avatar !== local.avatar) paintAvatars(); }
+    return sbReq("/rest/v1/progress", { method: "POST", token: tok, prefer: "resolution=merge-duplicates,return=minimal", keepalive: keepalive, body: { user_id: USER.id, data: data, updated_at: new Date().toISOString() } });
   }).then(function () { rawSet(PREFIX + "__dirty", 0); rawSet(PREFIX + "__synced", Date.now()); syncBadge(); }).catch(function () { syncBadge(); });
 }
 function pullNow(force) {
@@ -10892,7 +10896,7 @@ function showLogin() {
 
       if (pass.length < 6) return draw("Le mot de passe doit contenir au moins 6 caractères.");
       if (mode === "new" && pass !== box.querySelector("#auth-pass2").value) return draw("Les deux mots de passe ne sont pas identiques.");
-      if (mode === "new") { mailV = mailV.toLowerCase(); if (!okMail(mailV)) { draw(mailV ? "Cette adresse e-mail n’a pas l’air valide." : "Indique une adresse e-mail de secours : c’est là que partira le code si tu oublies ton mot de passe."); box.querySelector("#auth-name").value = name; return; } }
+      if (mode === "new") { mailV = mailV.toLowerCase(); if (!okMail(mailV)) { draw(mailV ? "Cette adresse e-mail n’a pas l’air valide." : "Indique une adresse e-mail de secours : c’est là que partira le code si tu oublies ton mot de passe."); box.querySelector("#auth-name").value = name; box.querySelector("#auth-pass").value = pass; box.querySelector("#auth-pass2").value = pass; box.querySelector("#auth-keep").checked = keep; box.querySelector("#auth-mail").focus(); return; } }
       if (navigator.onLine === false) return draw("Pas de connexion internet. Connecte-toi au réseau pour " + (mode === "new" ? "créer ton compte." : "te connecter la première fois."));
       busy = true; draw(); box.querySelector("#auth-name").value = name;
       var req = mode === "new"
