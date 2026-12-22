@@ -6,7 +6,7 @@ window.PROJECTS = {
    "title": "Lyøva",
    "cover": "assets/p/interior/lyova/cover.jpg",
    "text": [
-    "A 4th-year workshop project: a 500 m² ephemeral village for the LYØVA cycling festival in Lyon, designed in two days with three classmates. Plateaus linked by free paths, reusable timber structures and salvaged bike parts. I led the art direction and branding."
+    "A 4th-year workshop project: a 500 m² ephemeral village for the LYØVA cycling festival in Lyon, designed in two days with three classmates. Plateaus linked by free paths, reusable timber structures and salvaged bike parts give the site a playful, welcoming rhythm for visitors. I led the art direction and branding, so the architecture and the identity were thought of together."
    ],
    "date": "OCTOBER 2026",
    "link": "https://drive.google.com/file/d/1k4raQ4MDYRPSyxL5COrbSaAGaolwpaXs/view?usp=drive_link",
@@ -72,7 +72,7 @@ window.PROJECTS = {
    "title": "Design W/US",
    "cover": "assets/p/interior/designwus/cover.jpg",
    "text": [
-    "A school project: a hybrid café-grocery built around a large central table for creatives to meet and work together. An open space split between a sober zone for focus and an expressive zone for interaction, with modular, contrasted materials."
+    "A school project: a hybrid café-grocery built around a large central table for creatives to meet and work together. An open space split between a sober zone for focus and an expressive zone for interaction, with modular, contrasted materials. The layout lets everyone move naturally from quiet work to exchange, and the space can evolve with its uses."
    ],
    "date": "APRIL 2026",
    "link": "https://drive.google.com/file/d/1kP-DNgP8sKYYna6MTFzQQXdCGK0R-LE6/view?usp=drive_link",
@@ -120,7 +120,7 @@ window.PROJECTS = {
    "title": "Autum",
    "cover": "assets/p/interior/autum/cover.jpg",
    "text": [
-    "My third-year signature project: a florist and fashion showroom in a 335 m² corner unit on rue de Rivoli, Paris. Three zones (flowers, fashion, exchange) around open volumes in brushed steel, concrete and electric blue. Includes the brand identity and the full technical study."
+    "My third-year signature project: a florist and fashion showroom in a 335 m² corner unit on rue de Rivoli, Paris. Three zones (flowers, fashion, exchange) around open volumes in brushed steel, concrete and electric blue. Includes the brand identity and the full technical study, from the first concept to the construction details."
    ],
    "date": "APRIL 2026",
    "link": "https://drive.google.com/file/d/10Tym7esLSN_rTSQFSYorN-x9R84XyuZw/view?usp=drive_link",
@@ -180,7 +180,7 @@ window.PROJECTS = {
    "title": "UMAMI",
    "cover": "assets/p/interior/retail/cover.jpg",
    "text": [
-    "A three-week retail project with two classmates: building a concept imagined by another group while respecting its universe. It deepened my knowledge of ERP regulations, safety, fire prevention and accessibility, with a marketing approach to the concept."
+    "A three-week retail project with two classmates: building a concept imagined by another group while respecting its universe. It deepened my knowledge of ERP regulations, safety, fire prevention and accessibility, with a marketing approach to the concept. Working on someone else's idea taught me to listen to a brief and make it my own without betraying it."
    ],
    "date": "NOVEMBER 2025",
    "link": "https://drive.google.com/file/d/1B7ym2oK_lGWEjPKibhApAEM0UPwEClG1/view?usp=drive_link",
@@ -222,7 +222,7 @@ window.PROJECTS = {
    "title": "Prisme Urbain",
    "cover": "assets/p/interior/prisme-urbain/cover.jpg",
    "text": [
-    "A second-year competition project: merging two attic studios into one optimised student apartment. Sloped ceilings and roof windows meet a bold, graphic universe inspired by Zyva Studio, with vivid colours and colour zoning."
+    "A second-year competition project: merging two attic studios into one optimised student apartment. Sloped ceilings and roof windows meet a bold, graphic universe inspired by Zyva Studio, with vivid colours and colour zoning. Every square metre is used with care, so a small space still feels bright, clear and full of character."
    ],
    "date": "DECEMBER 2024",
    "link": "https://drive.google.com/file/d/1DLE1LwqdgspKGiJaiXYcdCuzJAhGwK5u/view?usp=drive_link",
@@ -276,7 +276,7 @@ window.PROJECTS = {
    "title": "3D Inside",
    "cover": "assets/p/interior/3dinside/cover.jpg",
    "text": [
-    "An individual internship project at 3DInside: rebuilding a 3ds Max image in Twinmotion, then offering my own reinterpretation. A work on materials, lighting, composition and realistic rendering."
+    "An individual internship project at 3DInside: rebuilding a 3ds Max image in Twinmotion, then offering my own reinterpretation. A work on materials, lighting, composition and realistic rendering. It was a way to understand another artist's choices, learn a new tool quickly and push my own visual sensitivity further."
    ],
    "date": "JULY 2025",
    "link": "https://drive.google.com/file/d/1rwElxnmY8hOUJhxGY3XCro4uj19_PigU/view?usp=drive_link",
@@ -320,7 +320,7 @@ window.PROJECTS = {
    "title": "Lyøva",
    "cover": "assets/p/graphic/lyova/cover.jpg",
    "text": [
-    "Art direction and branding for LYØVA, an ephemeral cycling festival (4th-year workshop, 2026). A logo built on the letter Ø, a palette of three greens and a reworked IGN topographic grid as the signature motif."
+    "Art direction and branding for LYØVA, an ephemeral cycling festival (4th-year workshop, 2026). A logo built on the letter Ø, a palette of three greens and a reworked IGN topographic grid as the signature motif. The identity runs across every medium of the event and echoes the architecture of the village, so the whole festival reads as one world."
    ],
    "date": "OCTOBER 2026",
    "link": "",
@@ -350,7 +350,7 @@ window.PROJECTS = {
    "title": "Autum",
    "cover": "assets/p/graphic/autum/cover.jpg",
    "text": [
-    "Brand identity for Autum, a florist and fashion showroom imagined for an interior design project (2025/26). A clean, minimal layout that highlights the imagery, used to present the architectural boards."
+    "Brand identity for Autum, a florist and fashion showroom imagined for an interior design project (2025/26). A clean, minimal layout that highlights the imagery, used to present the architectural boards. The graphic system stays discreet on purpose, leaving room for the flowers, the fashion and the space itself, with a consistent look from the logo to the boards."
    ],
    "date": "APRIL 2026",
    "link": "",
@@ -380,7 +380,7 @@ window.PROJECTS = {
    "title": "Casino Royale",
    "cover": "assets/p/graphic/casino/cover.jpg",
    "text": [
-    "Visual identity of the Casino Royale Gala 2026 for my school's student union (BDE CREAD): posters, social media, website graphics and printed decoration inspired by the movie."
+    "Visual identity of the Casino Royale Gala 2026 for my school's student union (BDE CREAD): posters, social media, website graphics and printed decoration inspired by the movie. A chic, cinematic universe that guests discovered well before the night, from the first teaser to the decoration of the venue."
    ],
    "date": "FEBRUARY 2026",
    "link": "",
@@ -410,7 +410,7 @@ window.PROJECTS = {
    "title": "Personal branding",
    "cover": "assets/p/graphic/branding/cover.jpg",
    "text": [
-    "My personal branding (2025/26): business cards, a portfolio magazine and the website of my interior design practice, in a flexible identity that stays consistent across every format."
+    "My personal branding (2025/26): business cards, a portfolio magazine and the website of my interior design practice, in a flexible identity that stays consistent across every format. It brings together my two worlds, architecture and graphic design, and sets the tone I want for how I present myself and my work."
    ],
    "date": "SEPTEMBER 2026",
    "link": "",
@@ -467,7 +467,7 @@ window.PROJECTS = {
    "title": "St Valentin",
    "cover": "assets/p/graphic/st-valentin/cover.jpg",
    "text": [
-    "A Valentine's Day identity for the student union (BDE CREAD, 2026), centred on sensitivity and love: posters, social media and printed decoration for the school."
+    "A Valentine's Day identity for the student union (BDE CREAD, 2026), centred on sensitivity and love: posters, social media and printed decoration for the school. Soft shapes and a tender, slightly offbeat tone helped students feel involved, with a graphic language that works as well on a screen as on the walls of the school."
    ],
    "date": "FEBRUARY 2026",
    "link": "",
@@ -497,7 +497,7 @@ window.PROJECTS = {
    "title": "Welcome Day",
    "cover": "assets/p/graphic/welcome/cover.jpg",
    "text": [
-    "A modern version of the CREAD school logo for a welcome day for first-year students (2026): stickers, reusable cups, event signage and wayfinding, in a Gen Z, sharing-oriented spirit."
+    "A modern version of the CREAD school logo for a welcome day for first-year students (2026): stickers, reusable cups, event signage and wayfinding, in a Gen Z, sharing-oriented spirit. The goal was to give newcomers a friendly first image of the school, with objects they keep and a clear route through the day."
    ],
    "date": "APRIL 2026",
    "link": "",
@@ -527,7 +527,7 @@ window.PROJECTS = {
    "title": "Random design",
    "cover": "assets/p/graphic/random-design/cover.jpg",
    "text": [
-    "A selection of posters and social media designs since 2024, mostly for friends and the student union: party game rules, concert tickets, a lottery night and my very first poster."
+    "A selection of posters and social media designs since 2024, mostly for friends and the student union: party game rules, concert tickets, a lottery night and my very first poster. A free playground for testing ideas, styles and typography, where each small brief is a chance to try something new and improve."
    ],
    "date": "PRESENT",
    "link": "",
