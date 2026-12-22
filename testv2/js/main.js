@@ -785,9 +785,42 @@
         PAD = 3,              // air gardé autour de chaque mot
         BOUNCE = .72,         // rebond
         DRAG = 2.4,           // freinage
-        VMAX = 1600, IDLE = 2000, BACK = 1600;
+        VMAX = 1600, IDLE = 2000, BACK = 1600,
+        MAX_ICONS = 10;       // étoiles (et flèches) à l'écran, au plus
 
     var bodies = null, raf = 0, last = 0, lastTouch = 0, back = null, mouse = null, walls = null, blocks = [];
+
+    /* Petit son très discret, façon notification (synthétisé, aucun fichier). Les navigateurs ne
+       l'autorisent qu'après un premier clic ou une touche sur la page. */
+    var ac = null, lastPing = 0, NOTES = [1047, 1175, 1319, 1568, 1760];
+    function unlock() {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!ac) ac = new Ctx();
+      if (ac.state === 'suspended') ac.resume();
+    }
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('keydown', unlock);
+    function tone(freq, at, vol) {
+      var o = ac.createOscillator(), g = ac.createGain();
+      o.type = 'sine'; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, at);
+      g.gain.linearRampToValueAtTime(vol, at + .004);
+      g.gain.exponentialRampToValueAtTime(.0001, at + .13);
+      o.connect(g); g.connect(ac.destination);
+      o.start(at); o.stop(at + .15);
+    }
+    function ping(force, double) {
+      var now = performance.now();
+      if (!ac || ac.state !== 'running' || (!double && now - lastPing < 60)) return;
+      lastPing = now;
+      var n = Math.floor(Math.random() * (NOTES.length - 1)), vol = .012 + .018 * Math.min(1, force / 900);
+      tone(NOTES[n], ac.currentTime, vol);
+      tone(NOTES[n] * 2, ac.currentTime, vol * .18);
+      if (double) tone(NOTES[n + 1] * 1.5, ac.currentTime + .07, vol);
+    }
+    /* Contact : léger tremblement du mot */
+    function shake(o) { o.shake = performance.now(); }
 
     function available() {
       return !isMob() && !introActive && hub.classList.contains('pret') &&
@@ -804,7 +837,7 @@
     function init() {
       bodies = WORDS.filter(function (w) { return !w.extra; }).concat(NEW_WORDS).map(function (w) {
         var bb = w.el.getBBox(), text = w.k === 'text';   // texte : boîte de l'encre (capitales), pas de l'interligne
-        return { el: w.el, x: bb.x, y: text ? w.fb - 32 : bb.y, w: bb.width, h: text ? 33 : bb.height, ox: 0, oy: 0, vx: 0, vy: 0 };
+        return { el: w.el, k: w.k, hit: 0, x: bb.x, y: text ? w.fb - 32 : bb.y, w: bb.width, h: text ? 33 : bb.height, ox: 0, oy: 0, vx: 0, vy: 0 };
       });
     }
     function measureWorld() {
@@ -820,12 +853,14 @@
     }
     function draw() {
       bodies.forEach(function (o) {
-        o.el.style.transform = (o.ox || o.oy) ? 'translate(' + o.ox.toFixed(2) + 'px,' + o.oy.toFixed(2) + 'px)' : '';
+        var age = performance.now() - (o.shake || -1e9), j = age < 180 && !back ? Math.sin(age / 11) * 2.2 * (1 - age / 180) : 0;
+        o.el.style.transform = (o.ox || o.oy || j) ? 'translate(' + (o.ox + j).toFixed(2) + 'px,' + o.oy.toFixed(2) + 'px)' : '';
       });
     }
     function reset() {
       if (!bodies) return;
       cancelAnimationFrame(raf); raf = 0; back = null;
+      bodies = bodies.filter(function (o) { if (o.clone) o.el.remove(); return !o.clone; });   // les copies disparaissent
       bodies.forEach(function (o) { o.ox = o.oy = o.vx = o.vy = 0; });
       draw();
     }
@@ -845,8 +880,30 @@
         var along = Math.max(0, mvx * dx + mvy * dy);
         var speed = Math.min(VMAX, 140 + along * .9);
         if (o.vx * dx + o.vy * dy < speed) { o.vx = dx * speed + mvx * .15; o.vy = dy * speed + mvy * .15; }
+        var now = performance.now();
+        if (now - o.hit > 300) {                              // nouveau contact : son + tremblement
+          shake(o);
+          if (o.k !== 'text' && split(o, now)) ping(speed, true); else ping(speed);
+        }
+        o.hit = now;
       });
       return hit;
+    }
+
+    function split(o, now) {
+      if (bodies.filter(function (b) { return b.k === o.k; }).length >= MAX_ICONS) return false;   // étoile / flèche : se dédouble
+      var el = o.el.cloneNode(true);
+      el.setAttribute('class', 'w on');
+      svg.appendChild(el);
+      var c = { el: el, k: o.k, clone: true, hit: now, x: o.x, y: o.y, w: o.w, h: o.h, ox: o.ox, oy: o.oy, vx: 0, vy: 0 };
+      var cos = Math.cos(.8), sin = Math.sin(.8), vx = o.vx, vy = o.vy;   // les deux partent en V
+      o.vx = vx * cos - vy * sin; o.vy = vx * sin + vy * cos;
+      c.vx = vx * cos + vy * sin; c.vy = -vx * sin + vy * cos;
+      var n = Math.hypot(vx, vy) || 1;
+      c.ox += vy / n * o.w * .6; c.oy -= vx / n * o.w * .6;
+      o.ox -= vy / n * o.w * .6; o.oy += vx / n * o.w * .6;
+      bodies.push(c);
+      return true;
     }
 
     function collideWords() {
@@ -861,13 +918,18 @@
           var o = 'o' + k, v = 'v' + k;
           a[o] -= s * half; b[o] += s * half;
           var rel = (b[v] - a[v]) * s;
-          if (rel < 0) { var imp = -(1 + BOUNCE) * rel / 2; a[v] -= s * imp; b[v] += s * imp; }
+          if (rel < 0) {
+            var imp = -(1 + BOUNCE) * rel / 2; a[v] -= s * imp; b[v] += s * imp;
+            if (imp > 90) { shake(a); shake(b); ping(imp); }
+          }
         }
       }
     }
     function collideWorld() {
       bodies.forEach(function (o) {
         if (!(o.ox || o.oy)) return;
+        function bang(speed) { if (speed > 90) { shake(o); ping(speed); } }
+        var vx0 = o.vx, vy0 = o.vy;
         function wall() {
           var l = o.x + o.ox, t = o.y + o.oy;
           if (l < walls.l) { o.ox += walls.l - l; o.vx = Math.abs(o.vx) * BOUNCE; }
@@ -876,6 +938,8 @@
           else if (t + o.h > walls.b) { o.oy -= t + o.h - walls.b; o.vy = -Math.abs(o.vy) * BOUNCE; }
         }
         wall();
+        if (o.vx !== vx0) bang(Math.abs(vx0));
+        if (o.vy !== vy0) bang(Math.abs(vy0));
         blocks.forEach(function (r) {
           var l = o.x + o.ox, t = o.y + o.oy;
           if (l >= r.r || l + o.w <= r.l || t >= r.b || t + o.h <= r.t) return;
@@ -887,6 +951,7 @@
           ].filter(function (e) { return e.ok; }).sort(function (a, b) { return Math.abs(a.d) - Math.abs(b.d); })[0];
           if (!out) return;
           o['o' + out.k] += out.d;
+          if (o['v' + out.k] * out.d < 0) bang(Math.abs(o['v' + out.k]));
           o['v' + out.k] = (out.d < 0 ? -1 : 1) * Math.abs(o['v' + out.k]) * BOUNCE;
         });
       });
@@ -917,7 +982,10 @@
           for (var it = 0; it < 4; it++) { collideWords(); collideWorld(); }
         }
         draw();
-        if (now - lastTouch > IDLE) back = { p: 0, from: bodies.map(function (o) { return [o.ox, o.oy]; }) };
+        if (now - lastTouch > IDLE) {
+          back = { p: 0, from: bodies.map(function (o) { return [o.ox, o.oy]; }) };
+          bodies.forEach(function (o) { if (o.clone) o.el.classList.add('gone'); });   // les copies s'effacent en rentrant
+        }
       }
       raf = requestAnimationFrame(frame);
     }
@@ -939,6 +1007,7 @@
       mouse = { x: p.x, y: p.y, at: now };
       if (!hit) return;
       back = null; lastTouch = now;
+      bodies.forEach(function (o) { if (o.clone) o.el.classList.remove('gone'); });
       draw();
       if (!raf) { last = now; raf = requestAnimationFrame(frame); }
     });
