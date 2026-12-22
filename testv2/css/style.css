@@ -462,6 +462,7 @@ html.nograin .g-cell::after { display: none; }
   .c-val { text-align: right; }
 
   /* --- Page projet --- */
+  #stage.is-projet { min-height: 0; }
   #stage.is-projet #m-head,
   #stage.is-projet #contact,
   #stage.is-projet #hub { display: none; }
