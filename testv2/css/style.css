@@ -530,7 +530,10 @@ html.nograin .g-cell::after { display: none; }
   html.page-about #galerie { display: none; }
   .g-grille { gap: 3.5vw; }
   .g-row { grid-template-columns: 1fr; gap: 3.5vw; }
-  .g-son { right: 3vw; bottom: 3vw; width: 10vw; height: 10vw; opacity: .7; }
+  .g-son { right: 2.5vw; bottom: 2.5vw; width: 6vw; height: 6vw; opacity: .6; }
+  .about-video { margin-top: 1.1em; }
+  .about-video + p { margin-top: 1.1em; }
+  .about-video video { display: block; width: 100%; height: auto; opacity: 1; }
 
   /* --- Logo de retour --- */
   #p-home { left: var(--m); bottom: 4vw; width: 25vw; height: 6.8vw; }

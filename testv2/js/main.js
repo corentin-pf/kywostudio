@@ -367,6 +367,26 @@
       pTitre.appendChild(span);
     }
     paragraphs(pCorps, hero);
+    // About Me sur téléphone : la vidéo de présentation (celle de Personal Branding) entre le 1er paragraphe et les suivants
+    if (cat === 'about' && isMob()) {
+      var bp = window.PROJECTS.graphic.filter(function (q) { return q.slug === 'branding'; })[0];
+      var bv = bp && bp.images.filter(function (q) { return q.sound; })[0];
+      var first = pCorps.querySelector('p');
+      if (bv && first) {
+        var cellV = document.createElement('div');
+        cellV.className = 'g-cell about-video';
+        var vid = document.createElement('video');
+        vid.className = 'g-img on';
+        vid.src = bv.src; vid.poster = bv.poster; vid.width = bv.w; vid.height = bv.h;
+        vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'metadata';
+        vid.setAttribute('muted', ''); vid.setAttribute('playsinline', '');
+        vid.dataset.sound = '1';
+        cellV.appendChild(vid);
+        addSoundButton(cellV, vid);
+        first.parentNode.insertBefore(cellV, first.nextSibling);
+        if (soundObserver) soundObserver.observe(vid);
+      }
+    }
     stopVideos();
     gGrille.textContent = '';
     // Photos en rangées : deux « moitié » côte à côte, ou une « pleine largeur » seule
@@ -416,6 +436,7 @@
 
   function hideProject() {
     stopVideos();
+    pCorps.textContent = '';                         // retire la vidéo d'About Me (téléphone)
     stage.classList.remove('is-about');
     document.documentElement.classList.remove('page-about');
     document.documentElement.classList.remove('ouvert');
