@@ -257,8 +257,6 @@
   var arrowIco = '<svg class="ico ico-arrow"><use href="#i-arrow"/></svg>';
   var starIco = '<svg class="ico ico-star"><use href="#i-star"/></svg>';
 
-  var gTexte = document.getElementById('g-texte');
-  var gMeta = document.getElementById('g-meta');
   var gGrille = document.getElementById('g-grille');
   var HERO_MAX = 800;          // caractères de texte gardés dans l'écran d'ouverture
 
@@ -287,10 +285,6 @@
     });
     pTitre.textContent = p.title;
     paragraphs(pCorps, hero);
-    paragraphs(gTexte, rest);
-    gMeta.innerHTML = (p.meta || []).map(function (m) {
-      return m.toUpperCase().replace(/&/g, '&amp;');
-    }).join('<br>');
     gGrille.textContent = '';
     (p.images || []).forEach(function (im) {
       var el = document.createElement('img');

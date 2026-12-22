@@ -218,7 +218,8 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 #p-corps p + p { margin-top: 33.6px; }
 #p-bas {
   position: absolute;
-  left: 540px;
+  right: 913px;                   /* collé au rectangle (762.8 + 99.73 de marge) avec un écart de 50 px */
+  text-align: right;
   top: 919.1px;
   font-size: 28px;
   line-height: 33.6px;
@@ -233,7 +234,6 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
   z-index: 50;
   opacity: 0;
   pointer-events: none;
-  mix-blend-mode: difference;     /* reste lisible au-dessus des photos claires */
   transition: opacity .7s var(--doux);
 }
 html.ouvert #p-home { opacity: 1; pointer-events: auto; }
@@ -254,14 +254,11 @@ html.ouvert #p-home:hover { opacity: .5; }
   position: absolute;
   left: 0; right: 0;
   display: none;
-  padding: calc(60 * var(--u)) calc(100 * var(--u)) calc(160 * var(--u)) calc(93 * var(--u));
+  padding: calc(40 * var(--u)) calc(100 * var(--u)) calc(160 * var(--u)) calc(93 * var(--u));
   font-size: calc(28 * var(--u));
   line-height: calc(33.6 * var(--u));
 }
 html.ouvert #galerie { display: block; }
-.g-details { width: calc(775 * var(--u)); margin-bottom: calc(120 * var(--u)); }
-.g-details p + p { margin-top: calc(33.6 * var(--u)); }
-.g-details .g-meta { margin-top: calc(67.2 * var(--u)); }
 .g-grille {
   columns: 2;
   column-gap: calc(14 * var(--u));
