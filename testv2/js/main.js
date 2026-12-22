@@ -292,12 +292,21 @@
     }
     paragraphs(pCorps, hero);
     gGrille.textContent = '';
+    // Photos en rangées : deux « moitié » côte à côte, ou une « pleine largeur » seule
+    var row = null;
     (p.images || []).forEach(function (im) {
       var el = document.createElement('img');
       el.className = 'g-img';
       el.src = im.src; el.width = im.w; el.height = im.h; el.alt = '';
       el.loading = 'lazy'; el.decoding = 'async';
-      gGrille.appendChild(el);
+      var full = im.fmt === 'full';
+      if (full || !row || row.children.length === 2) {
+        row = document.createElement('div');
+        row.className = 'g-row' + (full ? ' full' : '');
+        gGrille.appendChild(row);
+      }
+      row.appendChild(el);
+      if (full) row = null;
       if (imgObserver) imgObserver.observe(el); else el.classList.add('on');
     });
     pBas.innerHTML = c.label + ' ' + arrowIco + 'KYWOSTUDIO<br>BY ' + starIco + ' CORENTIN PELLOUX FAGOT';

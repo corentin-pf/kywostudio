@@ -13,42 +13,56 @@ window.PROJECTS = {
     {
      "src": "assets/p/interior/lyova/01.jpg",
      "w": 2000,
-     "h": 1428
+     "h": 1428,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/lyova/02.jpg",
-     "w": 1316,
-     "h": 740
+     "w": 2000,
+     "h": 1500,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/lyova/03.jpg",
-     "w": 2200,
-     "h": 1228
+     "w": 1316,
+     "h": 740,
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/lyova/04.jpg",
      "w": 2200,
-     "h": 1228
+     "h": 1228,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/lyova/05.jpg",
-     "w": 2012,
-     "h": 1132
+     "w": 2200,
+     "h": 1228,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/lyova/06.jpg",
+     "w": 2012,
+     "h": 1132,
+     "fmt": "full"
+    },
+    {
+     "src": "assets/p/interior/lyova/07.jpg",
      "w": 2000,
-     "h": 1500
+     "h": 1500,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/lyova/08.jpg",
      "w": 2000,
-     "h": 1413
+     "h": 1413,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/lyova/09.jpg",
      "w": 2000,
-     "h": 1500
+     "h": 1500,
+     "fmt": "full"
     }
    ]
   },
@@ -64,32 +78,38 @@ window.PROJECTS = {
     {
      "src": "assets/p/interior/designwus/01.jpg",
      "w": 2200,
-     "h": 1238
+     "h": 1238,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/designwus/02.jpg",
+     "w": 1400,
+     "h": 787,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/designwus/03.jpg",
      "w": 1400,
-     "h": 787
+     "h": 787,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/designwus/04.jpg",
-     "w": 1400,
-     "h": 787
+     "w": 1800,
+     "h": 1012,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/designwus/05.jpg",
-     "w": 1800,
-     "h": 1012
+     "w": 1000,
+     "h": 781,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/designwus/06.jpg",
-     "w": 1000,
-     "h": 781
-    },
-    {
-     "src": "assets/p/interior/designwus/07.jpg",
      "w": 2200,
-     "h": 1238
+     "h": 1238,
+     "fmt": "half"
     }
    ]
   },
@@ -105,37 +125,44 @@ window.PROJECTS = {
     {
      "src": "assets/p/interior/autum/01.jpg",
      "w": 2200,
-     "h": 1174
+     "h": 1174,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/autum/02.jpg",
+     "w": 2000,
+     "h": 1335,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/autum/03.jpg",
-     "w": 2000,
-     "h": 1335
+     "w": 2200,
+     "h": 1238,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/autum/04.jpg",
      "w": 2200,
-     "h": 1238
+     "h": 1238,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/autum/05.jpg",
      "w": 2200,
-     "h": 1238
+     "h": 1182,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/autum/06.jpg",
      "w": 2200,
-     "h": 1182
+     "h": 1238,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/autum/07.jpg",
      "w": 2200,
-     "h": 1238
-    },
-    {
-     "src": "assets/p/interior/autum/08.jpg",
-     "w": 2200,
-     "h": 1238
+     "h": 1238,
+     "fmt": "half"
     }
    ]
   },
@@ -151,27 +178,32 @@ window.PROJECTS = {
     {
      "src": "assets/p/interior/retail/01.jpg",
      "w": 1400,
-     "h": 787
+     "h": 787,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/retail/02.jpg",
+     "w": 1400,
+     "h": 787,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/retail/03.jpg",
      "w": 1400,
-     "h": 787
+     "h": 2018,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/retail/04.jpg",
-     "w": 1400,
-     "h": 2018
+     "w": 2200,
+     "h": 1238,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/retail/05.jpg",
      "w": 2200,
-     "h": 1238
-    },
-    {
-     "src": "assets/p/interior/retail/06.jpg",
-     "w": 2200,
-     "h": 1238
+     "h": 1238,
+     "fmt": "half"
     }
    ]
   },
@@ -185,34 +217,40 @@ window.PROJECTS = {
    "date": "",
    "images": [
     {
-     "src": "assets/p/interior/villa/02.jpg",
+     "src": "assets/p/interior/villa/01.jpg",
      "w": 1400,
-     "h": 987
+     "h": 987,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/villa/02.jpg",
+     "w": 1386,
+     "h": 550,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/villa/03.jpg",
-     "w": 1386,
-     "h": 550
+     "w": 1352,
+     "h": 572,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/villa/04.jpg",
-     "w": 1352,
-     "h": 572
+     "w": 1400,
+     "h": 988,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/villa/05.jpg",
-     "w": 1400,
-     "h": 988
+     "w": 2200,
+     "h": 1238,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/villa/06.jpg",
      "w": 2200,
-     "h": 1238
-    },
-    {
-     "src": "assets/p/interior/villa/07.jpg",
-     "w": 2200,
-     "h": 1069
+     "h": 1069,
+     "fmt": "half"
     }
    ]
   },
@@ -228,27 +266,32 @@ window.PROJECTS = {
     {
      "src": "assets/p/interior/prisme-urbain/01.jpg",
      "w": 1400,
-     "h": 989
+     "h": 989,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/prisme-urbain/02.jpg",
      "w": 1400,
-     "h": 787
+     "h": 787,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/prisme-urbain/03.jpg",
      "w": 1252,
-     "h": 861
+     "h": 861,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/prisme-urbain/04.jpg",
+     "w": 1400,
+     "h": 787,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/prisme-urbain/05.jpg",
      "w": 1400,
-     "h": 787
-    },
-    {
-     "src": "assets/p/interior/prisme-urbain/06.jpg",
-     "w": 1400,
-     "h": 787
+     "h": 787,
+     "fmt": "half"
     }
    ]
   },
@@ -264,27 +307,32 @@ window.PROJECTS = {
     {
      "src": "assets/p/interior/3dinside/01.jpg",
      "w": 1400,
-     "h": 1599
+     "h": 1599,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/3dinside/02.jpg",
      "w": 1400,
-     "h": 1599
+     "h": 1599,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/3dinside/03.jpg",
      "w": 1497,
-     "h": 1058
+     "h": 1058,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/3dinside/04.jpg",
      "w": 1400,
-     "h": 1599
+     "h": 1599,
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/3dinside/05.jpg",
      "w": 1400,
-     "h": 1599
+     "h": 1599,
+     "fmt": "half"
     }
    ]
   }
@@ -302,22 +350,26 @@ window.PROJECTS = {
     {
      "src": "assets/p/graphic/lyova/01.jpg",
      "w": 2000,
-     "h": 1335
+     "h": 1335,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/lyova/02.jpg",
+     "w": 2000,
+     "h": 1335,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/lyova/03.jpg",
      "w": 2000,
-     "h": 1335
+     "h": 2000,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/lyova/04.jpg",
      "w": 2000,
-     "h": 2000
-    },
-    {
-     "src": "assets/p/graphic/lyova/05.jpg",
-     "w": 2000,
-     "h": 2000
+     "h": 2000,
+     "fmt": "half"
     }
    ]
   },
@@ -333,22 +385,26 @@ window.PROJECTS = {
     {
      "src": "assets/p/graphic/autum/01.jpg",
      "w": 2200,
-     "h": 1469
+     "h": 1469,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/autum/02.jpg",
+     "w": 2200,
+     "h": 1469,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/autum/03.jpg",
-     "w": 2200,
-     "h": 1469
+     "w": 1400,
+     "h": 1400,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/autum/04.jpg",
      "w": 1400,
-     "h": 1400
-    },
-    {
-     "src": "assets/p/graphic/autum/05.jpg",
-     "w": 1400,
-     "h": 1400
+     "h": 1400,
+     "fmt": "half"
     }
    ]
   },
@@ -362,19 +418,22 @@ window.PROJECTS = {
    "date": "02 2026",
    "images": [
     {
-     "src": "assets/p/graphic/casino/02.jpg",
+     "src": "assets/p/graphic/casino/01.jpg",
      "w": 2200,
-     "h": 1469
+     "h": 1469,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/casino/02.jpg",
+     "w": 1400,
+     "h": 1400,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/casino/03.jpg",
      "w": 1400,
-     "h": 1400
-    },
-    {
-     "src": "assets/p/graphic/casino/04.jpg",
-     "w": 1400,
-     "h": 1400
+     "h": 1400,
+     "fmt": "half"
     }
    ]
   },
@@ -388,19 +447,22 @@ window.PROJECTS = {
    "date": "09 2026",
    "images": [
     {
-     "src": "assets/p/graphic/branding/02.jpg",
+     "src": "assets/p/graphic/branding/01.jpg",
      "w": 2200,
-     "h": 1469
+     "h": 1469,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/branding/02.jpg",
+     "w": 1400,
+     "h": 1400,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/branding/03.jpg",
      "w": 1400,
-     "h": 1400
-    },
-    {
-     "src": "assets/p/graphic/branding/04.jpg",
-     "w": 1400,
-     "h": 1400
+     "h": 1400,
+     "fmt": "half"
     }
    ]
   },
@@ -414,19 +476,22 @@ window.PROJECTS = {
    "date": "02 2026",
    "images": [
     {
-     "src": "assets/p/graphic/st-valentin/02.jpg",
+     "src": "assets/p/graphic/st-valentin/01.jpg",
      "w": 2200,
-     "h": 1467
+     "h": 1467,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/st-valentin/02.jpg",
+     "w": 1400,
+     "h": 1400,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/st-valentin/03.jpg",
      "w": 1400,
-     "h": 1400
-    },
-    {
-     "src": "assets/p/graphic/st-valentin/04.jpg",
-     "w": 1400,
-     "h": 1400
+     "h": 1400,
+     "fmt": "half"
     }
    ]
   },
@@ -440,19 +505,22 @@ window.PROJECTS = {
    "date": "2024 - PRESENT",
    "images": [
     {
-     "src": "assets/p/graphic/random-design/02.jpg",
+     "src": "assets/p/graphic/random-design/01.jpg",
      "w": 2200,
-     "h": 1469
+     "h": 1469,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/random-design/02.jpg",
+     "w": 1400,
+     "h": 1400,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/random-design/03.jpg",
      "w": 1400,
-     "h": 1400
-    },
-    {
-     "src": "assets/p/graphic/random-design/04.jpg",
-     "w": 1400,
-     "h": 1400
+     "h": 1400,
+     "fmt": "half"
     }
    ]
   },
@@ -466,19 +534,22 @@ window.PROJECTS = {
    "date": "04 2026",
    "images": [
     {
-     "src": "assets/p/graphic/welcome/02.jpg",
+     "src": "assets/p/graphic/welcome/01.jpg",
      "w": 2200,
-     "h": 1469
+     "h": 1469,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/welcome/02.jpg",
+     "w": 1400,
+     "h": 1400,
+     "fmt": "half"
     },
     {
      "src": "assets/p/graphic/welcome/03.jpg",
      "w": 1400,
-     "h": 1400
-    },
-    {
-     "src": "assets/p/graphic/welcome/04.jpg",
-     "w": 1400,
-     "h": 1400
+     "h": 1400,
+     "fmt": "half"
     }
    ]
   }

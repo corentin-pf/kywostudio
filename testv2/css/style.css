@@ -260,15 +260,21 @@ html.ouvert #p-home:hover { opacity: .5; }
 }
 html.ouvert #galerie { display: block; }
 .g-grille {
-  columns: 2;
-  column-gap: calc(14 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
 }
+.g-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(14 * var(--u));
+  align-items: start;
+}
+.g-row.full { grid-template-columns: 1fr; }
 .g-img {
   display: block;
   width: 100%;
   height: auto;
-  margin: 0 0 calc(14 * var(--u));
-  break-inside: avoid;
   background: rgba(255, 255, 255, .08);
   opacity: 0;
   transition: opacity .9s ease;
