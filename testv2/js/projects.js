@@ -356,28 +356,22 @@ window.PROJECTS = {
    "link": "",
    "images": [
     {
-     "src": "assets/p/graphic/autum/01.jpg",
+     "src": "assets/p/graphic/autum/01.png",
      "w": 2200,
      "h": 1469,
-     "fmt": "half"
+     "fmt": "full"
     },
     {
      "src": "assets/p/graphic/autum/02.jpg",
-     "w": 2200,
-     "h": 1469,
-     "fmt": "half"
+     "w": 1400,
+     "h": 1400,
+     "fmt": "full"
     },
     {
      "src": "assets/p/graphic/autum/03.jpg",
      "w": 1400,
      "h": 1400,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/graphic/autum/04.jpg",
-     "w": 1400,
-     "h": 1400,
-     "fmt": "half"
+     "fmt": "full"
     }
    ]
   },
