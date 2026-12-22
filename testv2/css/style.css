@@ -285,16 +285,33 @@ html.ouvert #p-home:hover { opacity: .5; }
   font-size: calc(28 * var(--u));
   line-height: calc(33.6 * var(--u));
 }
-html.ouvert #galerie { display: block; }
+html.ouvert #galerie { display: block; z-index: 101; }
+.g-cell { position: relative; }
+.g-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--grain-photo) repeat;
+  background-size: 256px 256px;
+  animation: grain-photo .9s steps(1) infinite;
+}
+html.nograin .g-cell::after { display: none; }
+@keyframes grain-photo {
+  0%   { background-position: 0 0; }
+  25%  { background-position: -90px 60px; }
+  50%  { background-position: 40px -120px; }
+  75%  { background-position: -150px -30px; }
+}
 .g-grille {
   display: flex;
   flex-direction: column;
-  gap: calc(14 * var(--u));
+  gap: calc(42 * var(--u));
 }
 .g-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: calc(14 * var(--u));
+  gap: calc(42 * var(--u));
   align-items: start;
 }
 .g-row.full { grid-template-columns: 1fr; }

@@ -218,54 +218,6 @@ window.PROJECTS = {
    ]
   },
   {
-   "slug": "villa",
-   "title": "Villa",
-   "cover": "assets/p/interior/villa/cover.jpg",
-   "text": [
-    "Second-year project: turning a former restaurant in Annecy into a large family villa. Generous double-height volumes, a colour-zoning concept for materials, and significant structural work (mezzanine, mixed roof, new openings)."
-   ],
-   "date": "JANUARY 2025 - MAY 2025",
-   "link": "https://drive.google.com/file/d/1kqSeHfeO5bd3-s1WlNQ1o_Gpj35acgpG/view?usp=drive_link",
-   "images": [
-    {
-     "src": "assets/p/interior/villa/01.jpg",
-     "w": 1400,
-     "h": 987,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/interior/villa/02.jpg",
-     "w": 1386,
-     "h": 550,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/interior/villa/03.jpg",
-     "w": 1352,
-     "h": 572,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/interior/villa/04.jpg",
-     "w": 1400,
-     "h": 988,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/interior/villa/05.jpg",
-     "w": 2200,
-     "h": 1238,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/interior/villa/06.jpg",
-     "w": 2200,
-     "h": 1069,
-     "fmt": "half"
-    }
-   ]
-  },
-  {
    "slug": "prisme-urbain",
    "title": "Prisme Urbain",
    "cover": "assets/p/interior/prisme-urbain/cover.jpg",

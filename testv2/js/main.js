@@ -42,21 +42,26 @@
      Grain vidéo (bruit généré une fois, déplacé par CSS)
   --------------------------------------------------------------- */
   (function grain() {
-    var c = document.createElement('canvas');
-    c.width = c.height = 256;
-    var g = c.getContext('2d');
-    var img = g.createImageData(256, 256);
-    var d = img.data;
-    for (var i = 0; i < d.length; i += 4) {
-      var v = Math.random();
-      var l = v > 0.5 ? 255 : 0;
-      d[i] = d[i + 1] = d[i + 2] = l;
-      d[i + 3] = Math.abs(v - 0.5) * 2 * 15;
+    function tex(amount) {
+      var c = document.createElement('canvas');
+      c.width = c.height = 256;
+      var g = c.getContext('2d');
+      var img = g.createImageData(256, 256);
+      var d = img.data;
+      for (var i = 0; i < d.length; i += 4) {
+        var v = Math.random();
+        var l = v > 0.5 ? 255 : 0;
+        d[i] = d[i + 1] = d[i + 2] = l;
+        d[i + 3] = Math.abs(v - 0.5) * 2 * amount;
+      }
+      g.putImageData(img, 0, 0);
+      return 'url(' + c.toDataURL() + ')';
     }
-    g.putImageData(img, 0, 0);
     var el = document.getElementById('grain');
-    if (params.has('nograin')) { el.remove(); return; }
-    el.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+    if (params.has('nograin')) { el.remove(); document.documentElement.classList.add('nograin'); return; }
+    el.style.backgroundImage = tex(15);
+    // Sur les photos : grain a 5 seulement
+    document.documentElement.style.setProperty('--grain-photo', tex(5));
   })();
 
   /* ---------------------------------------------------------------
@@ -300,13 +305,16 @@
       el.className = 'g-img';
       el.src = im.src; el.width = im.w; el.height = im.h; el.alt = '';
       el.loading = 'lazy'; el.decoding = 'async';
+      var cell = document.createElement('div');
+      cell.className = 'g-cell';
+      cell.appendChild(el);
       var full = im.fmt === 'full';
       if (full || !row || row.children.length === 2) {
         row = document.createElement('div');
         row.className = 'g-row' + (full ? ' full' : '');
         gGrille.appendChild(row);
       }
-      row.appendChild(el);
+      row.appendChild(cell);
       if (full) row = null;
       if (imgObserver) imgObserver.observe(el); else el.classList.add('on');
     });
