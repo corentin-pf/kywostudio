@@ -402,7 +402,7 @@ html.nograin .g-cell::after { display: none; }
 #stage.is-about.is-projet #ac-voile { opacity: 1; }
 
 /* ---------- Bloc « by Corentin » cliquable sur About Me ---------- */
-#stage.is-about #p-bas { cursor: pointer; transition: opacity .3s ease; }
+#stage.is-about #p-bas { top: 889.9px; cursor: pointer; transition: opacity .3s ease; }   /* BY CORENTIN sur la même ligne que LNKD */
 #stage.is-about #p-bas:hover { opacity: .5; }
 #p-bas:focus-visible { outline: 1px solid var(--blanc); outline-offset: 5px; }
 
