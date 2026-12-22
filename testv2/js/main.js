@@ -660,12 +660,14 @@
   /* Départ éparpillé : les mots sont posés ligne par ligne dans leur ordre de lecture (on peut déjà lire la phrase),
      avec des espaces au hasard, sans jamais se chevaucher ni passer sur le bloc des coordonnées. */
   function mwScatter() {
+    var seed = 20270101;                                                          // graine fixe : le départ est toujours le même
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
     MW.forEach(function (w) { w.el.style.transform = ''; w.dx = 0; w.dy = 0; });
     var W = window.innerWidth, m = 16, minGap = 14;
     var limit = contact.getBoundingClientRect().top + window.scrollY - 24;       // au-dessus des coordonnées
     var base = MW.filter(function (w) { return !w.isNew && !w.extra; });
     MW.filter(function (w) { return w.extra; }).forEach(function (e) {           // étoile / flèche en trop : au milieu des autres
-      base.splice(1 + Math.floor(Math.random() * (base.length - 1)), 0, e);
+      base.splice(1 + Math.floor(rnd() * (base.length - 1)), 0, e);
     });
     var items = base.map(function (w) { var r = w.el.getBoundingClientRect(); return { w: w, left: r.left, top: r.top + window.scrollY, width: r.width, height: r.height }; });
     var rows = [], cur = [], curW = 0;
@@ -678,11 +680,11 @@
     rows.forEach(function (row, i) {
       var sum = row.reduce(function (s, it) { return s + it.width; }, 0);
       var slack = (W - 2 * m) - sum - (row.length - 1) * minGap;
-      var wts = row.map(function () { return Math.random(); }), wsum = wts.reduce(function (a, b) { return a + b; }, 0) + Math.random();
+      var wts = row.map(function () { return rnd(); }), wsum = wts.reduce(function (a, b) { return a + b; }, 0) + rnd();
       var x = m, rowTop = y0 + i * pitch;
       row.forEach(function (it, j) {
         x += slack * wts[j] / wsum;                                              // espace aléatoire avant le mot
-        var y = rowTop + (pitch - it.height) / 2 + (Math.random() - .5) * Math.min(26, pitch - it.height);   // légère variation de hauteur, la ligne reste lisible
+        var y = rowTop + (pitch - it.height) / 2 + (rnd() - .5) * Math.min(26, pitch - it.height);   // légère variation de hauteur, la ligne reste lisible
         it.w.dx = x - it.left; it.w.dy = y - it.top;
         x += it.width + minGap;
       });
