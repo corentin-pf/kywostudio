@@ -352,8 +352,8 @@
     WORDS.forEach(function (w) { w.el.classList.add('on'); });
     skipResolve();
   });
-  // Après un clic : le rassemblement des mots est accéléré et le menu suit aussitôt
-  function speed() { return skipped ? 3 : 1; }
+  // Le rassemblement des mots garde toujours la même vitesse (clic ou non)
+  function speed() { return 1; }
 
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
@@ -376,7 +376,7 @@
         if (!newShown && t > .68) {
           newShown = true;
           NEW_WORDS.forEach(function (w, i) {
-            setTimeout(function () { w.el.classList.add('on'); }, skipped ? 0 : i * 80);
+            setTimeout(function () { w.el.classList.add('on'); }, i * 80);
           });
         }
         if (t < 1) requestAnimationFrame(frame);
