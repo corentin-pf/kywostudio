@@ -173,7 +173,21 @@
     });
   });
 
-  var ABOUT = { title: 'ABOUT ME', label: 'ABOUT ME', text: [LOREM], meta: [], image: null, images: [] };
+  var ABOUT = {
+    title: 'ABOUT ME', label: 'ABOUT ME',
+    text: [
+      "I'm Corentin Pelloux Fagot, a fourth-year interior architecture student at CREAD Lyon, France. I build a universe where interior architecture meets graphic design, image and visual creation: expressive, playful and distinctive spaces, inspired by graphic codes and a pop, colourful aesthetic.",
+      "Interior architecture is my main field, but graphic design matters just as much to the way I work. I care about the identity of a project, its composition, colours and storytelling as much as its space, from the room itself to the image that represents it. As a freelance designer, I also create branding and digital products with minimal aesthetics, strong typography and structured layouts.",
+      "I'm a true jack of all trades of design: 3D, rendering, video editing, retouching, UI/UX and art direction. My goal is simple: projects with a strong identity, a unique visual language and a story to tell."
+    ],
+    meta: [], image: 'assets/about/1.jpg', images: [],
+    stack: [
+      { src: 'assets/about/2.jpg', w: 82, l: 14, t: 6,  r: -6 },
+      { src: 'assets/about/3.jpg', w: 90, l: -4, t: 40, r: 5 },
+      { src: 'assets/about/4.jpg', w: 62, l: 30, t: 20, r: -4 },
+      { src: 'assets/about/5.jpg', w: 86, l: 6,  t: 42, r: 6 }
+    ]
+  };
   var listEls = {};
   Object.keys(CATS).forEach(function (cat) {
     var ul = document.createElement('ul');
@@ -222,7 +236,57 @@
   }
 
   /* Le grand visuel (rectangle blanc) accompagne le survol, puis reste sur la page ouverte */
+  /* Page About Me : la photo reste en grand, et toutes les secondes une nouvelle photo
+     se pose en biais par-dessus ; a la fin, la premiere revient droite, et on recommence. */
+  var stackEl = document.createElement('div');
+  stackEl.id = 'visuel-stack';
+  visuel.insertBefore(stackEl, visuel.querySelector('.logo-visuel'));
+  var stackTimer = null, stackStep = 0, stackZ = 1;
+  function stopStack() {
+    clearInterval(stackTimer); stackTimer = null; stackStep = 0; stackZ = 1;
+    stackEl.textContent = '';
+  }
+  function addLayer(cfg) {
+    var d = document.createElement('div');
+    d.className = 's-photo';
+    d.style.zIndex = ++stackZ;
+    if (cfg) {                                   // photo posee en biais
+      var im = document.createElement('img');
+      im.src = cfg.src; im.alt = '';
+      d.appendChild(im);
+      d.style.width = cfg.w + '%'; d.style.left = cfg.l + '%'; d.style.top = cfg.t + '%';
+      d.dataset.r = cfg.r;
+      d.style.transform = 'translate(36px, 28px) scale(.94) rotate(' + (cfg.r + 5) + 'deg)';
+    } else {                                     // la photo d'origine revient, droite, au format du cadre
+      d.classList.add('s-me');
+      d.style.backgroundImage = 'url(' + ABOUT.image + ')';
+      d.style.transform = 'scale(.97)';
+    }
+    stackEl.appendChild(d);
+    d.getBoundingClientRect();
+    d.classList.add('on');
+    d.style.transform = cfg ? 'rotate(' + cfg.r + 'deg)' : 'none';
+    return d;
+  }
+  function startStack() {
+    stopStack();
+    ABOUT.stack.concat([ABOUT.image]).forEach(function (c) { if (c.src) (new Image()).src = c.src; });
+    stackTimer = setInterval(function () {
+      if (visuel.dataset.about !== '1' || !visuel.classList.contains('on')) { stopStack(); return; }
+      if (stackStep < ABOUT.stack.length) { addLayer(ABOUT.stack[stackStep]); stackStep++; }
+      else if (stackStep === ABOUT.stack.length) { addLayer(null); stackStep++; }
+      else {                                     // la photo d'origine est revenue : on repart de zero
+        stackEl.textContent = '';
+        stackStep = 0; stackZ = 1;
+        addLayer(ABOUT.stack[0]); stackStep = 1;
+      }
+    }, 1000);
+  }
+
   function showVisuel(img) {
+    var isAbout = img === ABOUT.image && !!img;
+    visuel.dataset.about = isAbout ? '1' : '';
+    if (isAbout) { if (!stackTimer) startStack(); } else stopStack();
     visuelImg.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
     visuel.classList.toggle('photo', !!img);
     visuel.classList.add('on');
@@ -264,7 +328,7 @@
   var starIco = '<svg class="ico ico-star"><use href="#i-star"/></svg>';
 
   var gGrille = document.getElementById('g-grille');
-  var HERO_MAX = 800;          // caractères de texte gardés dans l'écran d'ouverture
+  var HERO_MAX = 900;          // caractères de texte gardés dans l'écran d'ouverture
 
   function paragraphs(el, list) {
     el.textContent = '';
