@@ -274,6 +274,40 @@
     else if (curCat !== 'about' || isMob()) hideVisuel();
   }
 
+  /* Couvertures : chargees a l'avance pour s'afficher des le survol */
+  var couvertures = {}, voulu = '';
+  function charger(src) {
+    var im = couvertures[src];
+    if (!im) {
+      im = couvertures[src] = new Image();
+      im.addEventListener('error', function () { delete couvertures[src]; });   // nouvel essai au prochain survol
+      im.src = src;
+    }
+    return im;
+  }
+  function poser(img) {
+    visuelImg.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
+    visuel.classList.toggle('photo', !!img);
+  }
+  // Ordinateur : une fois la page affichee, on les telecharge trois par trois (pas sur telephone : pas de survol)
+  function prechargerCouvertures() {
+    if (isMob() || (navigator.connection && navigator.connection.saveData)) return;
+    var file = [];
+    Object.keys(CATS).forEach(function (c) { CATS[c].projects.forEach(function (p) { file.push(p.image); }); });
+    file.push(ABOUT.image);
+    function suivante() {
+      var src = file.shift();
+      if (!src) return;
+      var im = charger(src);
+      if (im.complete) { suivante(); return; }
+      im.addEventListener('load', suivante, { once: true });
+      im.addEventListener('error', suivante, { once: true });
+    }
+    suivante(); suivante(); suivante();
+  }
+  if (document.readyState === 'complete') setTimeout(prechargerCouvertures, 0);
+  else window.addEventListener('load', prechargerCouvertures);
+
   /* Le grand visuel (rectangle blanc) accompagne le survol, puis reste sur la page ouverte */
   function showVisuel(img, alt) {
     visuel.removeAttribute('aria-hidden');
@@ -281,8 +315,13 @@
     visuel.setAttribute('aria-label', alt || '');
     // Au simple survol d'About Me, la phrase d'accueil reste visible (seules les coordonnees s'effacent)
     stage.classList.toggle('is-about-survol', img === ABOUT.image && !stage.classList.contains('is-projet'));
-    visuelImg.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
-    visuel.classList.toggle('photo', !!img);
+    voulu = img;
+    var im = img && charger(img);
+    if (!im || (im.complete && im.naturalWidth)) poser(img);
+    else {                                       // pas encore la : le logo patiente, l'image arrive des qu'elle est prete
+      poser('');
+      im.addEventListener('load', function () { if (voulu === img) poser(img); }, { once: true });
+    }
     visuel.classList.add('on');
     stage.classList.add('is-survol');
   }
