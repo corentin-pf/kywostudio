@@ -772,4 +772,178 @@
   } else {
     intro();
   }
+
+  /* ---------------------------------------------------------------
+     Accueil (ordinateur) : la souris pousse les mots de la phrase, comme des billes.
+     Ils rebondissent entre eux, sur les bords de l'écran et sur des barrières autour du menu
+     et des coordonnées. 2 s sans en toucher un : ils reviennent à leur place (même courbe que l'intro).
+     Unités : px de la scène 1920 x 1080.
+  --------------------------------------------------------------- */
+  (function marbles() {
+    if (reduce) return;
+    var FINGER = 34,          // rayon du « doigt » autour de la souris
+        PAD = 3,              // air gardé autour de chaque mot
+        BOUNCE = .72,         // rebond
+        DRAG = 2.4,           // freinage
+        VMAX = 1600, IDLE = 2000, BACK = 1600;
+
+    var bodies = null, raf = 0, last = 0, lastTouch = 0, back = null, mouse = null, walls = null, blocks = [];
+
+    function available() {
+      return !isMob() && !introActive && hub.classList.contains('pret') &&
+        !stage.classList.contains('is-projet') && !stage.classList.contains('is-survol');
+    }
+    function toStage(x, y) {
+      var m = svg.getScreenCTM().inverse();
+      return { x: m.a * x + m.c * y + m.e, y: m.b * x + m.d * y + m.f };
+    }
+    function rectOf(el, pad) {
+      var r = el.getBoundingClientRect(), a = toStage(r.left, r.top), b = toStage(r.right, r.bottom);
+      return { l: a.x - pad, t: a.y - pad, r: b.x + pad, b: b.y + pad };
+    }
+    function init() {
+      bodies = WORDS.filter(function (w) { return !w.extra; }).concat(NEW_WORDS).map(function (w) {
+        var bb = w.el.getBBox(), text = w.k === 'text';   // texte : boîte de l'encre (capitales), pas de l'interligne
+        return { el: w.el, x: bb.x, y: text ? w.fb - 32 : bb.y, w: bb.width, h: text ? 33 : bb.height, ox: 0, oy: 0, vx: 0, vy: 0 };
+      });
+    }
+    function measureWorld() {
+      var a = toStage(0, 0), b = toStage(window.innerWidth, window.innerHeight);
+      walls = { l: a.x + 14, t: a.y + 14, r: b.x - 14, b: b.y - 14 };
+      var m = rectOf(menu, 0);                             // menu + listes de projets : une seule barrière
+      [].forEach.call(lists.querySelectorAll('.plist.on'), function (ul) {
+        var r = rectOf(ul, 0);
+        if (r.r > r.l) { m.l = Math.min(m.l, r.l); m.t = Math.min(m.t, r.t); m.r = Math.max(m.r, r.r); m.b = Math.max(m.b, r.b); }
+      });
+      var c = rectOf(contact, 0);
+      blocks = [m, c].map(function (r) { return { l: r.l - 30, t: r.t - 30, r: r.r + 30, b: r.b + 30 }; });
+    }
+    function draw() {
+      bodies.forEach(function (o) {
+        o.el.style.transform = (o.ox || o.oy) ? 'translate(' + o.ox.toFixed(2) + 'px,' + o.oy.toFixed(2) + 'px)' : '';
+      });
+    }
+    function reset() {
+      if (!bodies) return;
+      cancelAnimationFrame(raf); raf = 0; back = null;
+      bodies.forEach(function (o) { o.ox = o.oy = o.vx = o.vy = 0; });
+      draw();
+    }
+
+    /* Le doigt pousse les mots qu'il touche, avec l'élan de la souris */
+    function push(px, py, mvx, mvy) {
+      var hit = false;
+      bodies.forEach(function (o) {
+        var l = o.x + o.ox, t = o.y + o.oy;
+        var cx = Math.max(l, Math.min(px, l + o.w)), cy = Math.max(t, Math.min(py, t + o.h));
+        var dx = cx - px, dy = cy - py, d = Math.sqrt(dx * dx + dy * dy);
+        if (d >= FINGER) return;
+        hit = true;
+        if (d < .001) { dx = l + o.w / 2 - px; dy = t + o.h / 2 - py; var n = Math.sqrt(dx * dx + dy * dy) || 1; dx /= n; dy /= n; d = 0; }
+        else { dx /= d; dy /= d; }
+        o.ox += dx * (FINGER - d); o.oy += dy * (FINGER - d);
+        var along = Math.max(0, mvx * dx + mvy * dy);
+        var speed = Math.min(VMAX, 140 + along * .9);
+        if (o.vx * dx + o.vy * dy < speed) { o.vx = dx * speed + mvx * .15; o.vy = dy * speed + mvy * .15; }
+      });
+      return hit;
+    }
+
+    function collideWords() {
+      for (var i = 0; i < bodies.length; i++) {
+        for (var j = i + 1; j < bodies.length; j++) {
+          var a = bodies[i], b = bodies[j];
+          if (!(a.ox || a.oy || b.ox || b.oy)) continue;
+          var dx = (b.x + b.ox + b.w / 2) - (a.x + a.ox + a.w / 2), dy = (b.y + b.oy + b.h / 2) - (a.y + a.oy + a.h / 2);
+          var px = (a.w + b.w) / 2 + 2 * PAD - Math.abs(dx), py = (a.h + b.h) / 2 + 2 * PAD - Math.abs(dy);
+          if (px <= 0 || py <= 0) continue;
+          var k = px < py ? 'x' : 'y', s = (k === 'x' ? dx : dy) < 0 ? -1 : 1, half = (k === 'x' ? px : py) / 2;
+          var o = 'o' + k, v = 'v' + k;
+          a[o] -= s * half; b[o] += s * half;
+          var rel = (b[v] - a[v]) * s;
+          if (rel < 0) { var imp = -(1 + BOUNCE) * rel / 2; a[v] -= s * imp; b[v] += s * imp; }
+        }
+      }
+    }
+    function collideWorld() {
+      bodies.forEach(function (o) {
+        if (!(o.ox || o.oy)) return;
+        function wall() {
+          var l = o.x + o.ox, t = o.y + o.oy;
+          if (l < walls.l) { o.ox += walls.l - l; o.vx = Math.abs(o.vx) * BOUNCE; }
+          else if (l + o.w > walls.r) { o.ox -= l + o.w - walls.r; o.vx = -Math.abs(o.vx) * BOUNCE; }
+          if (t < walls.t) { o.oy += walls.t - t; o.vy = Math.abs(o.vy) * BOUNCE; }
+          else if (t + o.h > walls.b) { o.oy -= t + o.h - walls.b; o.vy = -Math.abs(o.vy) * BOUNCE; }
+        }
+        wall();
+        blocks.forEach(function (r) {
+          var l = o.x + o.ox, t = o.y + o.oy;
+          if (l >= r.r || l + o.w <= r.l || t >= r.b || t + o.h <= r.t) return;
+          var out = [                                       // sortie la plus courte qui reste dans l'écran
+            { k: 'x', d: r.l - (l + o.w), ok: r.l - o.w >= walls.l },
+            { k: 'x', d: r.r - l, ok: r.r + o.w <= walls.r },
+            { k: 'y', d: r.t - (t + o.h), ok: r.t - o.h >= walls.t },
+            { k: 'y', d: r.b - t, ok: r.b + o.h <= walls.b }
+          ].filter(function (e) { return e.ok; }).sort(function (a, b) { return Math.abs(a.d) - Math.abs(b.d); })[0];
+          if (!out) return;
+          o['o' + out.k] += out.d;
+          o['v' + out.k] = (out.d < 0 ? -1 : 1) * Math.abs(o['v' + out.k]) * BOUNCE;
+        });
+      });
+    }
+
+    function frame(now) {
+      var dt = Math.min(.032, Math.max(0, (now - last) / 1000)); last = now;
+      if (isMob() || stage.classList.contains('is-projet')) { reset(); return; }
+
+      if (back) {                                           // retour : même courbe que l'intro
+        back.p = Math.min(1, back.p + dt * 1000 / BACK);
+        var e = ease(back.p);
+        bodies.forEach(function (o, i) {
+          o.ox = back.from[i][0] * (1 - e); o.oy = back.from[i][1] * (1 - e);
+          blocks.forEach(function (r) {                     // les places sont au-dessus des barrières : on passe par-dessus
+            var l = o.x + o.ox, t = o.y + o.oy;
+            if (l < r.r && l + o.w > r.l && t < r.b && t + o.h > r.t) o.oy = r.t - o.h - o.y;
+          });
+        });
+        draw();
+        if (back.p >= 1) { reset(); return; }
+      } else {
+        var steps = 3, h = dt / steps, damp = Math.exp(-DRAG * h);
+        for (var s = 0; s < steps; s++) {
+          bodies.forEach(function (o) {
+            o.ox += o.vx * h; o.oy += o.vy * h; o.vx *= damp; o.vy *= damp;
+          });
+          for (var it = 0; it < 4; it++) { collideWords(); collideWorld(); }
+        }
+        draw();
+        if (now - lastTouch > IDLE) back = { p: 0, from: bodies.map(function (o) { return [o.ox, o.oy]; }) };
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    window.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'touch' || !available()) { mouse = null; return; }
+      if (!bodies) init();
+      measureWorld();
+      var p = toStage(ev.clientX, ev.clientY), now = performance.now();
+      var from = mouse && now - mouse.at < 100 ? mouse : { x: p.x, y: p.y, at: now - 16 };
+      var dt = Math.max(.008, (now - from.at) / 1000);
+      var mvx = (p.x - from.x) / dt, mvy = (p.y - from.y) / dt;
+      var n = Math.max(1, Math.ceil(Math.hypot(p.x - from.x, p.y - from.y) / 16)), hit = false;
+      for (var i = 1; i <= n; i++) {                        // tout le trajet : un geste rapide ne saute aucun mot
+        if (push(from.x + (p.x - from.x) * i / n, from.y + (p.y - from.y) * i / n, mvx, mvy)) {
+          hit = true; collideWords(); collideWorld();
+        }
+      }
+      mouse = { x: p.x, y: p.y, at: now };
+      if (!hit) return;
+      back = null; lastTouch = now;
+      draw();
+      if (!raf) { last = now; raf = requestAnimationFrame(frame); }
+    });
+    document.documentElement.addEventListener('mouseleave', function () { mouse = null; });
+    window.addEventListener('resize', reset);
+    window.addEventListener('hashchange', reset);
+  })();
 })();
