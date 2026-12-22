@@ -1122,6 +1122,73 @@
     --------------------------------------------------------------- */
     var GAME_AFTER = 6000, playStart = 0, game = null;
 
+    /* Musique du jeu, composée pour le site et jouée par le navigateur (aucun fichier, aucun droit à demander) :
+       boucle de 4 mesures en la mineur, façon Game Boy (voix carrée, basse triangle, percussion en bruit).
+       Elle accélère avec le score. */
+    function chiptune(getScore) {
+      unlock();
+      if (!ac) return { bip: function () {}, perdu: function () {}, stop: function () {} };
+      var sortie = ac.createGain(); sortie.gain.value = 1; sortie.connect(ac.destination);
+      var re = new Float32Array(32), im = new Float32Array(32);              // onde carrée à 25 %
+      for (var n = 1; n < 32; n++) im[n] = 2 / (n * Math.PI) * Math.sin(n * Math.PI * .25);
+      var pulse = ac.createPeriodicWave(re, im);
+      var bruit = ac.createBuffer(1, ac.sampleRate * .1, ac.sampleRate), d = bruit.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() < .5 ? -1 : 1;
+
+      function hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }           // numéro de note MIDI
+      function note(freq, at, dur, vol, type, fin) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        if (type === 'pulse') o.setPeriodicWave(pulse); else o.type = type;
+        o.frequency.setValueAtTime(freq, at);
+        if (fin) o.frequency.exponentialRampToValueAtTime(fin, at + dur);
+        g.gain.setValueAtTime(vol, at);
+        g.gain.setValueAtTime(vol, at + dur * .7);
+        g.gain.linearRampToValueAtTime(0, at + dur);
+        o.connect(g); g.connect(sortie); o.start(at); o.stop(at + dur + .02);
+      }
+      function tic(at, vol, dur) {
+        var src = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter();
+        src.buffer = bruit; f.type = 'highpass'; f.frequency.value = 5000;
+        g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(.001, at + dur);
+        src.connect(f); f.connect(g); g.connect(sortie); src.start(at); src.stop(at + dur + .02);
+      }
+      var BASSE = [45, 45, 41, 40];                                          // la, la, fa, mi : une par mesure
+      var AIR = [                                                            // 16 doubles croches par mesure, 0 = silence
+        [69, 0, 72, 0, 76, 0, 72, 0, 69, 0, 72, 0, 75, 0, 76, 0],
+        [69, 0, 72, 0, 76, 0, 72, 0, 77, 76, 75, 76, 72, 0, 71, 0],
+        [65, 0, 69, 0, 72, 0, 69, 0, 77, 0, 72, 0, 69, 0, 72, 0],
+        [64, 68, 71, 74, 68, 71, 74, 76, 71, 74, 76, 80, 83, 0, 80, 0]
+      ];
+      var pas = 0, suivant = 0;
+      var timer = setInterval(function () {
+        if (ac.state !== 'running' || document.hidden) { suivant = 0; return; }
+        if (suivant < ac.currentTime) suivant = ac.currentTime + .05;
+        var dur = 60 / Math.min(196, 140 + getScore() * 2.5) / 4;
+        while (suivant < ac.currentTime + .12) {
+          var mes = Math.floor(pas / 16) % 4, t = pas % 16;
+          if (AIR[mes][t]) note(hz(AIR[mes][t]), suivant, dur * .9, .028, 'pulse');
+          if (t % 2 === 0) note(hz(BASSE[mes] + (t % 4 ? 12 : 0)), suivant, dur * 1.5, .085, 'triangle');
+          if (t % 8 === 0) note(130, suivant, .09, .12, 'triangle', 40);      // grosse caisse
+          if (t % 4 === 2) tic(suivant, .03, .05); else if (t % 2) tic(suivant, .012, .025);
+          suivant += dur; pas++;
+        }
+      }, 25);
+      function couper() { clearInterval(timer); }
+      return {
+        bip: function (f) { if (ac.state === 'running') note(f, ac.currentTime, .06, .045, 'square'); },
+        perdu: function () {                                                  // petite chute : partie perdue
+          couper();
+          if (ac.state !== 'running') return;
+          [76, 72, 69, 64, 57].forEach(function (m, k) { note(hz(m), ac.currentTime + .05 + k * .13, k === 4 ? .5 : .12, .05, 'pulse'); });
+        },
+        stop: function () {
+          couper();
+          sortie.gain.setTargetAtTime(0, ac.currentTime, .08);
+          setTimeout(function () { sortie.disconnect(); }, 500);
+        }
+      };
+    }
+
     function startGame() {
       reset(); bodies = null; mouse = null; onWords = false; playStart = 0;
       var phone = isMob(), W = window.innerWidth, H = window.innerHeight;
@@ -1129,7 +1196,7 @@
       el.id = 'pong';
       el.setAttribute('role', 'application');
       el.setAttribute('aria-label', 'Mini game: tennis with a star. Press Escape to leave.');
-      el.innerHTML = '<div class="pg-line"></div><p class="pg-score">SCORE <span class="pg-n">0</span><span class="pg-best">BEST <span>0</span></span></p>'
+      el.innerHTML = '<div class="pg-line"></div><p class="pg-score">SCORE <span class="pg-n">0</span></p><p class="pg-best">BEST <span>0</span></p><p class="pg-son"></p>'
         + '<p class="pg-pad pg-bot">GRAPHIC DESIGN</p><p class="pg-pad pg-me">INTERIOR DESIGN</p>'
         + '<svg class="pg-ball" viewBox="0 0 21.02 19.99" aria-hidden="true"><use href="#i-star"/></svg>';
       document.body.appendChild(el);
@@ -1147,6 +1214,9 @@
       var g = { el: el, raf: 0, over: false };
       var meX = W / 2, botX = W / 2, score = 0;
       var x, y, vx, vy, speed, wait, err, spin = 0, t0 = performance.now();
+      var son = el.querySelector('.pg-son');
+      var musique = chiptune(function () { return score; });
+      son.textContent = phone ? 'TAP FOR SOUND' : 'CLICK FOR SOUND';   // le navigateur n'autorise le son qu'après un geste
 
       // Chaque point rend la balle plus rapide (elle ne ralentit jamais, même à un nouveau service)
       function vitesse() { return H * Math.min(3, .55 + .065 * score); }
@@ -1154,19 +1224,25 @@
         scoreEl.textContent = ++score;
         if (score > best) { best = score; bestEl.textContent = best; try { localStorage.setItem('kywo:pong', best); } catch (e) {} }
       }
-      function serve(dir) {                                   // dir : 1 vers le joueur, -1 vers le robot
+      function serve() {                                      // toujours vers le joueur
         x = W / 2; y = H / 2; wait = 1;
         speed = vitesse();
         var a = (Math.random() * .7 - .35);
-        vx = speed * Math.sin(a); vy = dir * speed * Math.cos(a);
+        vx = speed * Math.sin(a); vy = speed * Math.cos(a);
         err = 0;
       }
+      function arrivee() {                                    // abscisse de la balle à la hauteur du robot, rebonds compris
+        var long = W - 2 * r, u = x + vx * ((y - (botY + r)) / -vy) - r;
+        u = ((u % (2 * long)) + 2 * long) % (2 * long);
+        return r + (u > long ? 2 * long - u : u);
+      }
+      function dans(cx, w) { return Math.max(w / 2, Math.min(W - w / 2, cx)); }
       function hit(px, w, dir) {                              // renvoi : l'angle dépend de l'endroit touché
         var off = Math.max(-1, Math.min(1, (x - px) / (w / 2)));
         speed = vitesse();
         var a = off * .95;
         vx = speed * Math.sin(a); vy = dir * speed * Math.cos(a);
-        ping(500);
+        musique.bip(dir < 0 ? 880 : 660);
       }
       function place(node, cx, w, top) { node.style.transform = 'translate(' + (cx - w / 2).toFixed(1) + 'px,' + top.toFixed(1) + 'px)'; }
       function paint() {
@@ -1177,32 +1253,34 @@
       }
       function loop(now) {
         var dt = Math.min(.032, Math.max(0, (now - t0) / 1000)); t0 = now;
-        // robot : il suit la balle quand elle monte, avec une vitesse limitée et une petite imprécision
-        var goal = vy < 0 ? x + err : W / 2, max = speed * (vy < 0 ? .58 : .3) * dt;
-        botX += Math.max(-max, Math.min(max, goal - botX));
-        botX = Math.max(botW / 2, Math.min(W - botW / 2, botX));
+        // robot imbattable : il calcule où la balle va arriver et y est toujours à temps
+        if (vy < 0 && y > botY + r) {
+          var reste = (y - (botY + r)) / -vy, goal = dans(arrivee() + err, botW);
+          botX += (goal - botX) * Math.min(1, dt / Math.max(dt, reste * .6));
+        } else botX += (W / 2 - botX) * Math.min(1, dt * 2);
         if (wait > 0) wait -= dt;
         else {
           var py = y;
           x += vx * dt; y += vy * dt; spin += vx * dt * .6;
-          if (x < r) { x = r; vx = Math.abs(vx); ping(150); }
-          if (x > W - r) { x = W - r; vx = -Math.abs(vx); ping(150); }
+          if (x < r) { x = r; vx = Math.abs(vx); musique.bip(330); }
+          if (x > W - r) { x = W - r; vx = -Math.abs(vx); musique.bip(330); }
           if (vy > 0 && py + r <= meY && y + r >= meY && Math.abs(x - meX) <= meW / 2 + r) {
             y = meY - r; point(); hit(meX, meW, -1);
-            err = (Math.random() - .5) * botW * .9;
+            err = (Math.random() - .5) * botW * .7;          // il ne touche pas toujours au même endroit : les angles varient
           }
-          if (vy < 0 && py - r >= botY && y - r <= botY && Math.abs(x - botX) <= botW / 2 + r) {
+          if (vy < 0 && y - r <= botY) {
+            if (Math.abs(x - botX) > botW / 2) botX = dans(x, botW);   // jamais manquée
             y = botY + r; hit(botX, botW, 1);
           }
-          if (y < -size) { point(); serve(-1); }   // le robot a manqué : un point de plus
           if (y > H + size) { lose(); }
         }
         paint();
+        son.hidden = !!(ac && ac.state === 'running');
         if (!g.over) g.raf = requestAnimationFrame(loop);
       }
       function lose() {
         g.over = true;
-        ping(200, true);
+        musique.perdu();
         g.timer = setTimeout(endGame, 1400);                 // le temps de lire son score
       }
       function move(cx) { if (!g.over) { meX = Math.max(meW / 2, Math.min(W - meW / 2, cx)); paint(); } }
@@ -1210,13 +1288,14 @@
       g.onTouch = function (e) { if (e.cancelable) e.preventDefault(); move(e.touches[0].clientX); };
       g.onKey = function (e) { if (e.key === 'Escape') endGame(); };
       g.onResize = function () { if (window.innerWidth !== W) endGame(); };
+      g.musique = musique;
       window.addEventListener('pointermove', g.onMouse);
       window.addEventListener('touchstart', g.onTouch, { passive: false });
       window.addEventListener('touchmove', g.onTouch, { passive: false });
       window.addEventListener('keydown', g.onKey);
       window.addEventListener('resize', g.onResize);
       game = g;
-      serve(1); paint();
+      serve(); paint();
       void el.offsetWidth;                                    // fondu d'entrée
       el.classList.add('on');
       g.raf = requestAnimationFrame(loop);
@@ -1226,6 +1305,7 @@
       if (!game) return;
       var g = game; game = null;
       g.over = true; cancelAnimationFrame(g.raf); clearTimeout(g.timer);
+      g.musique.stop();
       window.removeEventListener('pointermove', g.onMouse);
       window.removeEventListener('touchstart', g.onTouch);
       window.removeEventListener('touchmove', g.onTouch);
