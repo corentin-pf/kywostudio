@@ -925,7 +925,7 @@
 
     var mob = false, lastW = window.innerWidth;
     function available() {
-      return !introActive && hub.classList.contains('pret') &&
+      return !game && !introActive && hub.classList.contains('pret') &&
         !stage.classList.contains('is-projet') && !stage.classList.contains('is-survol');
     }
     function toStage(x, y) {
@@ -978,7 +978,7 @@
       if (!bodies) return;
       cancelAnimationFrame(raf); raf = 0; back = null;
       bodies = bodies.filter(function (o) { if (o.clone) o.el.remove(); return !o.clone; });   // les copies disparaissent
-      bodies.forEach(function (o) { o.ox = o.oy = o.vx = o.vy = 0; });
+      bodies.forEach(function (o) { o.ox = o.oy = o.vx = o.vy = o.shake = 0; });
       draw();
     }
 
@@ -1116,6 +1116,127 @@
       raf = requestAnimationFrame(frame);
     }
 
+    /* ---------------------------------------------------------------
+       Easter egg : le premier jeu de tennis. L'étoile est la balle, « INTERIOR DESIGN » (en bas) suit la souris
+       ou le doigt, « GRAPHIC DESIGN » (en haut) est le robot. Balle manquée en bas : retour à l'accueil.
+    --------------------------------------------------------------- */
+    var GAME_AFTER = 6000, playStart = 0, game = null;
+
+    function startGame() {
+      reset(); bodies = null; mouse = null; onWords = false; playStart = 0;
+      var phone = isMob(), W = window.innerWidth, H = window.innerHeight;
+      var el = document.createElement('div');
+      el.id = 'pong';
+      el.setAttribute('role', 'application');
+      el.setAttribute('aria-label', 'Mini game: tennis with a star. Press Escape to leave.');
+      el.innerHTML = '<div class="pg-line"></div><p class="pg-score">SCORE <span class="pg-n">0</span><span class="pg-best">BEST <span>0</span></span></p>'
+        + '<p class="pg-pad pg-bot">GRAPHIC DESIGN</p><p class="pg-pad pg-me">INTERIOR DESIGN</p>'
+        + '<svg class="pg-ball" viewBox="0 0 21.02 19.99" aria-hidden="true"><use href="#i-star"/></svg>';
+      document.body.appendChild(el);
+      var bot = el.querySelector('.pg-bot'), me = el.querySelector('.pg-me'), ball = el.querySelector('.pg-ball');
+      var scoreEl = el.querySelector('.pg-n'), bestEl = el.querySelector('.pg-best span');
+      var best = 0;                                         // meilleur score, gardé sur l'appareil du visiteur
+      try { best = +localStorage.getItem('kywo:pong') || 0; } catch (e) {}
+      bestEl.textContent = best;
+      var fs = parseFloat(getComputedStyle(me).fontSize), cap = fs * .72;
+      var size = fs * .9, r = size / 2;
+      ball.style.width = size + 'px'; ball.style.height = size * .95 + 'px';
+      var margin = phone ? Math.max(46, H * .09) : H * .09;
+      var meY = H - margin - cap, botY = margin + cap;       // face de la raquette : haut des lettres en bas, pied des lettres en haut
+      var meW = me.offsetWidth, botW = bot.offsetWidth;
+      var g = { el: el, raf: 0, over: false };
+      var meX = W / 2, botX = W / 2, score = 0;
+      var x, y, vx, vy, speed, wait, err, spin = 0, t0 = performance.now();
+
+      // Chaque point rend la balle plus rapide (elle ne ralentit jamais, même à un nouveau service)
+      function vitesse() { return H * Math.min(3, .55 + .065 * score); }
+      function point() {
+        scoreEl.textContent = ++score;
+        if (score > best) { best = score; bestEl.textContent = best; try { localStorage.setItem('kywo:pong', best); } catch (e) {} }
+      }
+      function serve(dir) {                                   // dir : 1 vers le joueur, -1 vers le robot
+        x = W / 2; y = H / 2; wait = 1;
+        speed = vitesse();
+        var a = (Math.random() * .7 - .35);
+        vx = speed * Math.sin(a); vy = dir * speed * Math.cos(a);
+        err = 0;
+      }
+      function hit(px, w, dir) {                              // renvoi : l'angle dépend de l'endroit touché
+        var off = Math.max(-1, Math.min(1, (x - px) / (w / 2)));
+        speed = vitesse();
+        var a = off * .95;
+        vx = speed * Math.sin(a); vy = dir * speed * Math.cos(a);
+        ping(500);
+      }
+      function place(node, cx, w, top) { node.style.transform = 'translate(' + (cx - w / 2).toFixed(1) + 'px,' + top.toFixed(1) + 'px)'; }
+      function paint() {
+        var lh = me.offsetHeight, pad = (lh - cap) / 2;       // les capitales sont centrées dans la ligne
+        place(me, meX, meW, meY - pad);
+        place(bot, botX, botW, botY - cap - pad);
+        ball.style.transform = 'translate(' + (x - r).toFixed(1) + 'px,' + (y - r).toFixed(1) + 'px) rotate(' + spin.toFixed(0) + 'deg)';
+      }
+      function loop(now) {
+        var dt = Math.min(.032, Math.max(0, (now - t0) / 1000)); t0 = now;
+        // robot : il suit la balle quand elle monte, avec une vitesse limitée et une petite imprécision
+        var goal = vy < 0 ? x + err : W / 2, max = speed * (vy < 0 ? .58 : .3) * dt;
+        botX += Math.max(-max, Math.min(max, goal - botX));
+        botX = Math.max(botW / 2, Math.min(W - botW / 2, botX));
+        if (wait > 0) wait -= dt;
+        else {
+          var py = y;
+          x += vx * dt; y += vy * dt; spin += vx * dt * .6;
+          if (x < r) { x = r; vx = Math.abs(vx); ping(150); }
+          if (x > W - r) { x = W - r; vx = -Math.abs(vx); ping(150); }
+          if (vy > 0 && py + r <= meY && y + r >= meY && Math.abs(x - meX) <= meW / 2 + r) {
+            y = meY - r; point(); hit(meX, meW, -1);
+            err = (Math.random() - .5) * botW * .9;
+          }
+          if (vy < 0 && py - r >= botY && y - r <= botY && Math.abs(x - botX) <= botW / 2 + r) {
+            y = botY + r; hit(botX, botW, 1);
+          }
+          if (y < -size) { point(); serve(-1); }   // le robot a manqué : un point de plus
+          if (y > H + size) { lose(); }
+        }
+        paint();
+        if (!g.over) g.raf = requestAnimationFrame(loop);
+      }
+      function lose() {
+        g.over = true;
+        ping(200, true);
+        g.timer = setTimeout(endGame, 1400);                 // le temps de lire son score
+      }
+      function move(cx) { if (!g.over) { meX = Math.max(meW / 2, Math.min(W - meW / 2, cx)); paint(); } }
+      g.onMouse = function (e) { if (e.pointerType !== 'touch') move(e.clientX); };
+      g.onTouch = function (e) { if (e.cancelable) e.preventDefault(); move(e.touches[0].clientX); };
+      g.onKey = function (e) { if (e.key === 'Escape') endGame(); };
+      g.onResize = function () { if (window.innerWidth !== W) endGame(); };
+      window.addEventListener('pointermove', g.onMouse);
+      window.addEventListener('touchstart', g.onTouch, { passive: false });
+      window.addEventListener('touchmove', g.onTouch, { passive: false });
+      window.addEventListener('keydown', g.onKey);
+      window.addEventListener('resize', g.onResize);
+      game = g;
+      serve(1); paint();
+      void el.offsetWidth;                                    // fondu d'entrée
+      el.classList.add('on');
+      g.raf = requestAnimationFrame(loop);
+    }
+
+    function endGame() {
+      if (!game) return;
+      var g = game; game = null;
+      g.over = true; cancelAnimationFrame(g.raf); clearTimeout(g.timer);
+      window.removeEventListener('pointermove', g.onMouse);
+      window.removeEventListener('touchstart', g.onTouch);
+      window.removeEventListener('touchmove', g.onTouch);
+      window.removeEventListener('keydown', g.onKey);
+      window.removeEventListener('resize', g.onResize);
+      g.el.classList.remove('on');
+      setTimeout(function () { g.el.remove(); }, 500);
+      mouse = null; playStart = 0;
+    }
+    window.addEventListener('hashchange', endGame);
+
     function contactAt(clientX, clientY) {
       if (!available()) { mouse = null; return; }
       if (bodies && mob !== isMob()) { reset(); bodies = null; }
@@ -1133,7 +1254,10 @@
       }
       mouse = { x: p.x, y: p.y, at: now };
       if (!hit) return;
+      // Plus de 6 s à pousser les mots (pauses de moins de 1,5 s) : le mini-jeu s'ouvre
+      if (!playStart || now - lastTouch > 1500) playStart = now;
       back = null; lastTouch = now;
+      if (now - playStart > GAME_AFTER) { startGame(); return; }
       bodies.forEach(function (o) { if (o.clone) o.el.classList.remove('gone'); });
       draw();
       if (!raf) { last = now; raf = requestAnimationFrame(frame); }
