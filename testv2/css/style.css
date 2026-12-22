@@ -414,19 +414,20 @@ html.nograin .g-cell::after { display: none; }
   background: rgba(0, 0, 40, .86);
 }
 #cvpop.on { display: flex; }
-.cv-pages { display: flex; gap: 32px; margin: auto; padding: 64px 24px 24px; }
-.cv-pages figure { width: min(calc(50vw - 40px), calc((100vh - 164px) * .7071)); }
-.cv-pages img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 2263; background: #fff; }
+.cv-pages { display: flex; gap: 14px; margin: auto; padding: 16px 0; }
+/* Ordinateur : pages presque sur toute la hauteur, bouton à gauche de chacune, aligné sur son bas */
+.cv-pages figure { display: flex; align-items: flex-end; gap: 12px; }
+.cv-pages img { display: block; width: min(calc(50vw - 132px), calc((100vh - 32px) * .7071)); height: auto; aspect-ratio: 1600 / 2263; background: #fff; }
 .cv-dl {
+  order: -1; flex: none;
   display: flex; align-items: center; justify-content: center;
-  width: 46px; height: 46px;
-  margin-top: 14px;
+  width: 23px; height: 23px;
   border-radius: 50%;
   background: #fff;
   transition: transform .2s ease;
 }
-.cv-dl:hover { transform: scale(1.08); }
-.cv-dl svg { width: 24px; height: 24px; fill: none; stroke: var(--bleu); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cv-dl:hover { transform: scale(1.12); }
+.cv-dl svg { width: 13px; height: 13px; fill: none; stroke: var(--bleu); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .cv-lang, .cv-back { position: fixed; top: 22px; z-index: 1; padding: 4px; font-size: 17px; letter-spacing: .02em; color: #fff; }
 .cv-lang { left: 24px; }
 .cv-lang span[data-l] { opacity: .45; }
@@ -686,7 +687,10 @@ html.cv-on, html.cv-on body { overflow: hidden; }
   #g-next { font-size: 3.7vw; margin-top: 9vw; }
   #galerie { padding-bottom: 4vw; }
   .cv-pages { flex-direction: column; align-items: center; gap: 8vw; padding: 70px var(--m) 30px; margin: 0 auto; }
-  .cv-pages figure { width: 100%; }
+  .cv-pages figure { display: block; width: 100%; }
+  .cv-pages img { width: 100%; }
+  .cv-dl { width: 46px; height: 46px; margin-top: 14px; }
+  .cv-dl svg { width: 24px; height: 24px; }
   #cvpop { background: rgba(0, 0, 40, .96); }
   .cv-back { display: block; }
   .cv-lang { left: var(--m); }
