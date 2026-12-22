@@ -946,13 +946,14 @@
           var r = w.el.getBoundingClientRect(), use = w.el.querySelector && w.el.querySelector('use');
           var k = use ? (use.getAttribute('href') === '#i-star' ? 'star' : 'arrow') : 'text';
           var cut = k === 'text' ? r.height * .12 : 0;    // boîte de l'encre, pas de l'interligne
-          return { el: w.el, k: k, hit: 0, x: r.left + window.scrollX, y: r.top + window.scrollY + cut, w: r.width, h: r.height - 2 * cut, ox: 0, oy: 0, vx: 0, vy: 0 };
+          if (w.el.textContent === '?') k = 'quest';       // le point d'interrogation se dédouble aussi
+          return { el: w.el, k: k, cut: cut, hit: 0, x: r.left + window.scrollX, y: r.top + window.scrollY + cut, w: r.width, h: r.height - 2 * cut, ox: 0, oy: 0, vx: 0, vy: 0 };
         });
         return;
       }
       bodies = WORDS.filter(function (w) { return !w.extra; }).concat(NEW_WORDS).map(function (w) {
         var bb = w.el.getBBox(), text = w.k === 'text';   // texte : boîte de l'encre (capitales), pas de l'interligne
-        return { el: w.el, k: w.k, hit: 0, x: bb.x, y: text ? w.fb - 32 : bb.y, w: bb.width, h: text ? 33 : bb.height, ox: 0, oy: 0, vx: 0, vy: 0 };
+        return { el: w.el, k: w.t === '?' ? 'quest' : w.k, hit: 0, x: bb.x, y: text ? w.fb - 32 : bb.y, w: bb.width, h: text ? 33 : bb.height, ox: 0, oy: 0, vx: 0, vy: 0 };
       });
     }
     function measureWorld() {
@@ -1007,19 +1008,19 @@
     }
 
     function split(o, now) {
-      if (bodies.filter(function (b) { return b.k === o.k; }).length >= MAX_ICONS) return false;   // étoile / flèche : se dédouble
+      if (bodies.filter(function (b) { return b.k === o.k; }).length >= MAX_ICONS) return false;   // étoile / flèche / « ? » : se dédouble
       var el = o.el.cloneNode(true);
       if (mob) {
         var box = mhead.getBoundingClientRect();
-        el.setAttribute('class', 'ico ico-' + o.k + ' mw on mw-extra');
-        el.style.left = (o.x - box.left - window.scrollX) + 'px'; el.style.top = (o.y - box.top - window.scrollY) + 'px';
-        el.style.width = o.w + 'px'; el.style.height = o.h + 'px'; el.style.margin = '0';
+        el.setAttribute('class', (o.k === 'quest' ? '' : 'ico ico-' + o.k + ' ') + 'mw on mw-extra');
+        el.style.left = (o.x - box.left - window.scrollX) + 'px'; el.style.top = (o.y - (o.cut || 0) - box.top - window.scrollY) + 'px';
+        el.style.width = o.w + 'px'; el.style.height = (o.h + 2 * (o.cut || 0)) + 'px'; el.style.margin = '0';
         mhead.appendChild(el);
       } else {
         el.setAttribute('class', 'w on');
         svg.appendChild(el);
       }
-      var c = { el: el, k: o.k, clone: true, hit: now, x: o.x, y: o.y, w: o.w, h: o.h, ox: o.ox, oy: o.oy, vx: 0, vy: 0 };
+      var c = { el: el, k: o.k, cut: o.cut, clone: true, hit: now, x: o.x, y: o.y, w: o.w, h: o.h, ox: o.ox, oy: o.oy, vx: 0, vy: 0 };
       var cos = Math.cos(.8), sin = Math.sin(.8), vx = o.vx, vy = o.vy;   // les deux partent en V
       o.vx = vx * cos - vy * sin; o.vy = vx * sin + vy * cos;
       c.vx = vx * cos + vy * sin; c.vy = -vx * sin + vy * cos;
