@@ -266,18 +266,7 @@
     clearTimeout(leaveTimer);
     leaveTimer = setTimeout(function () { setCat(null); }, 120);
   });
-  // Téléphone : chaque liste de projets se glisse juste sous son bouton (accordéon)
-  function placeLists() {
-    items.forEach(function (b) {
-      var ul = listEls[b.dataset.cat];
-      if (!ul) return;
-      if (isMob()) b.parentNode.insertBefore(ul, b.nextSibling);
-      else lists.appendChild(ul);
-    });
-  }
-  placeLists();
-  (mobileQuery.addEventListener ? mobileQuery.addEventListener('change', function () { fit(); placeLists(); })
-                                : mobileQuery.addListener(function () { fit(); placeLists(); }));
+  mobileQuery.addEventListener ? mobileQuery.addEventListener('change', fit) : mobileQuery.addListener(fit);
   lists.addEventListener('mouseover', function (e) {
     var a = e.target.closest('a');
     if (a) setProj(+a.dataset.i);

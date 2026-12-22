@@ -392,14 +392,15 @@ html.nograin .g-cell::after { display: none; }
 
 /* =====================================================================
    VERSION TÉLÉPHONE (écrans de 820 px de large ou moins)
-   Mise en page fluide : plus de scène 1920 x 1080, tout s'empile verticalement.
+   Même esprit que l'ordinateur : phrase en haut, menu à gauche, projets à droite,
+   coordonnées en bas à droite. Mise en page fluide (unité : vw), pas de scène 1920 x 1080.
    ===================================================================== */
 #m-head { display: none; }
 
 @media (max-width: 820px) {
+  :root { --m: 5.5vw; }
   html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
   html.ouvert.page-about { overflow-y: auto; }
-  body { font-size: 17px; line-height: 21px; }
 
   #stage {
     position: relative;
@@ -410,7 +411,7 @@ html.nograin .g-cell::after { display: none; }
     transform: none;
     display: flex;
     flex-direction: column;
-    padding: 28px 20px 40px;
+    padding: 19vw var(--m) 14vw;
   }
 
   /* --- Accueil --- */
@@ -418,51 +419,44 @@ html.nograin .g-cell::after { display: none; }
   #m-head {
     display: block;
     order: 1;
-    font-size: clamp(17px, 5.2vw, 22px);
+    font-size: 4.2vw;
     line-height: 1.22;
     transition: opacity .8s ease;
   }
-  #m-head p + p { margin-top: 1.2em; }
-  #m-head .ico-star { margin: 0 .2em; }
-  #m-head .ico-arrow { margin: 0 .3em 0 .15em; }
+  #m-head .mh-a { display: flex; justify-content: space-between; white-space: nowrap; }
+  #m-head .mh-b { margin-top: 7vw; white-space: nowrap; }
+  #m-head .mh-c { margin-top: 15vw; white-space: nowrap; }
+  #m-head .ico-star { margin: 0 .15em; }
+  #m-head .ico-arrow { margin: 0 .3em 0 0; }
 
   #hub {
-    position: static;
+    position: relative;
+    left: auto; top: auto;
     order: 2;
     width: auto;
-    height: auto;
-    margin-top: 48px;
+    height: 46vw;                      /* la plus longue liste (7 projets) */
+    margin-top: 15vw;
   }
-  #menu { position: static; width: auto; font-size: clamp(17px, 5.2vw, 22px); line-height: 1.22; }
-  .m-item { display: block; width: 100%; height: auto; padding: 9px 0; white-space: normal; }
-  #lists { position: static; width: auto; font-size: inherit; line-height: inherit; }
-  .plist {
-    position: static;
-    display: none;
-    opacity: 1;
-    pointer-events: auto;
-    padding: 2px 0 12px 0;
-  }
-  .plist[data-cat="graphic"] { top: auto; }
-  .plist.on { display: block; }
-  .plist a { width: auto; height: auto; padding: 8px 0 8px 18px; white-space: normal; }
-  .plist a::before { content: '\2192\00a0\00a0'; }
+  #menu { position: absolute; left: 0; top: 0; width: auto; font-size: 3.7vw; line-height: 6.2vw; }
+  .m-item { height: 6.2vw; white-space: nowrap; }
+  #lists { position: absolute; left: 44vw; top: 0; font-size: 3.7vw; line-height: 6.2vw; }
+  .plist[data-cat="graphic"] { top: 6.2vw; }
+  .plist a { height: 6.2vw; width: auto; min-width: 42vw; }
 
   #contact {
     position: static;
     order: 3;
-    width: auto;
-    margin-top: auto;
-    padding-top: 56px;
-    font-size: clamp(13px, 3.8vw, 16px);
-    line-height: 1.7;
+    width: 67vw;
+    margin: auto 0 26vw auto;
+    padding-top: 12vw;
+    font-size: 3.7vw;
+    line-height: 1.3;
   }
-  .c-ligne { height: auto; gap: 16px; }
+  .c-ligne { height: auto; }
   .c-ligne:nth-child(2) > span:first-child { margin-left: 0; }
-  .c-val { text-align: right; }
 
   /* --- Page projet --- */
-  #stage.is-projet { min-height: 0; }
+  #stage.is-projet { min-height: 0; padding-bottom: 8vw; }
   #stage.is-projet #m-head,
   #stage.is-projet #contact,
   #stage.is-projet #hub { display: none; }
@@ -472,12 +466,11 @@ html.nograin .g-cell::after { display: none; }
     position: static;
     order: 1;
     width: auto;
-    font-size: clamp(15px, 4.4vw, 19px);
-    line-height: 1.3;
+    font-size: 4.2vw;
+    line-height: 1.22;
   }
   #stage.is-about #p-texte { width: auto; right: auto; }
   #p-corps p + p { margin-top: 1.1em; }
-  #p-titre { margin-bottom: .2em; }
 
   #visuel {
     position: relative;
@@ -486,7 +479,7 @@ html.nograin .g-cell::after { display: none; }
     width: 100%;
     height: auto;
     aspect-ratio: 5 / 6;
-    margin-top: 26px;
+    margin-top: 7vw;
     display: none;
   }
   #stage.is-projet #visuel { display: block; }
@@ -497,34 +490,32 @@ html.nograin .g-cell::after { display: none; }
     order: 3;
     right: auto; top: auto;
     width: auto;
-    margin-top: 24px;
-    font-size: clamp(14px, 4vw, 17px);
+    margin-top: 7vw;
+    font-size: 3.7vw;
     line-height: 1.3;
   }
   #p-full {
     position: relative;
     order: 4;
     left: auto; top: auto;
-    margin-top: 28px;
-    transform: scale(.78);
-    transform-origin: 0 0;
-    height: 40px;
-    margin-bottom: 0;
+    margin-top: 8vw;
+    height: 11vw;
+    font-size: 3.7vw;
+    line-height: 4.4vw;
+    width: 24vw;
   }
+  .pf-arrow { width: 3.6vw; height: 3.6vw; }
+  .pf-full { top: -.6vw; }
+  .pf-project { top: 3.9vw; }
 
   /* --- Photos : une colonne --- */
-  #galerie {
-    position: static;
-    padding: 6px 20px 120px;
-    font-size: 17px;
-    line-height: 21px;
-  }
+  #galerie { position: static; padding: 4vw var(--m) 28vw; }
   html.page-about #galerie { display: none; }
-  .g-grille { gap: 14px; }
-  .g-row { grid-template-columns: 1fr; gap: 14px; }
-  .g-son { right: 12px; bottom: 12px; width: 40px; height: 40px; opacity: .7; }
+  .g-grille { gap: 3.5vw; }
+  .g-row { grid-template-columns: 1fr; gap: 3.5vw; }
+  .g-son { right: 3vw; bottom: 3vw; width: 10vw; height: 10vw; opacity: .7; }
 
   /* --- Logo de retour --- */
-  #p-home { left: 18px; bottom: 16px; width: 98px; height: 27px; }
-  #p-home::before { content: ''; position: absolute; inset: -14px -16px; }   /* zone de toucher plus large */
+  #p-home { left: var(--m); bottom: 4vw; width: 25vw; height: 6.8vw; }
+  #p-home::before { content: ''; position: absolute; inset: -4vw -4vw; }
 }
