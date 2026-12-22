@@ -228,11 +228,11 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 #p-full {
   position: absolute;
   left: 93px;
-  top: 938px;
-  width: 84px;
-  height: 48px;
+  top: 929.7px;                  /* haut des capitales de FULL ; le bas de PROJECT tombe sur la ligne de BY ★ CORENTIN */
+  width: 131px;
+  height: 50.3px;
   font-size: 28px;
-  line-height: 23px;
+  line-height: 29.1px;
   display: none;
   transition: opacity .3s ease;
 }
@@ -240,14 +240,16 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 #p-full:hover { opacity: .5; }
 .pf-arrow {
   position: absolute;
-  left: 0; top: 4px;
-  width: 14px; height: 14px;
+  left: 0; top: 0;
+  width: 21.4px; height: 21.1px;
   fill: none;
   stroke: var(--blanc);
-  stroke-width: 1.8;
+  stroke-width: 8;
+  stroke-linejoin: miter;
+  overflow: visible;
 }
-.pf-full { position: absolute; left: 49px; top: 0; }
-.pf-project { position: absolute; left: 0; top: 23px; }
+.pf-full { position: absolute; right: 0; top: -4.8px; white-space: nowrap; }
+.pf-project { position: absolute; left: 0; top: 24.3px; white-space: nowrap; }
 #p-full:focus-visible { outline: 1px solid var(--blanc); outline-offset: 5px; }
 
 #p-home {
