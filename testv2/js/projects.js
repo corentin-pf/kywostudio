@@ -188,7 +188,7 @@ window.PROJECTS = {
     {
      "src": "assets/p/interior/retail/01.jpg",
      "w": 1400,
-     "h": 787,
+     "h": 1400,
      "fmt": "half"
     },
     {
@@ -199,9 +199,9 @@ window.PROJECTS = {
     },
     {
      "src": "assets/p/interior/retail/03.jpg",
-     "w": 1400,
-     "h": 2018,
-     "fmt": "half"
+     "w": 2200,
+     "h": 1238,
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/retail/04.jpg",
@@ -211,8 +211,8 @@ window.PROJECTS = {
     },
     {
      "src": "assets/p/interior/retail/05.jpg",
-     "w": 2200,
-     "h": 1238,
+     "w": 1400,
+     "h": 2018,
      "fmt": "half"
     }
    ]
