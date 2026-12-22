@@ -76,10 +76,10 @@ window.PROJECTS = {
    "date": "",
    "images": [
     {
-     "src": "assets/p/interior/designwus/01.jpg",
-     "w": 2200,
-     "h": 1238,
-     "fmt": "half"
+     "src": "assets/p/interior/designwus/01.png",
+     "w": 1400,
+     "h": 1133,
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/designwus/02.jpg",
@@ -89,21 +89,21 @@ window.PROJECTS = {
     },
     {
      "src": "assets/p/interior/designwus/03.jpg",
-     "w": 1400,
-     "h": 787,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/interior/designwus/04.jpg",
      "w": 1800,
      "h": 1012,
      "fmt": "half"
     },
     {
+     "src": "assets/p/interior/designwus/04.jpg",
+     "w": 1400,
+     "h": 787,
+     "fmt": "full"
+    },
+    {
      "src": "assets/p/interior/designwus/05.jpg",
      "w": 1000,
      "h": 781,
-     "fmt": "half"
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/designwus/06.jpg",

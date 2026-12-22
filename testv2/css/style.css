@@ -275,7 +275,6 @@ html.ouvert #galerie { display: block; }
   display: block;
   width: 100%;
   height: auto;
-  background: rgba(255, 255, 255, .08);
   opacity: 0;
   transition: opacity .9s ease;
 }
