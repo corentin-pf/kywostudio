@@ -1,0 +1,271 @@
+/* KYWO Studio, site v2
+   Scène de référence : 1920 x 1080 (maquette Illustrator), mise à l'échelle par js/main.js.
+   Toutes les valeurs ci-dessous sont en pixels de cette scène. */
+
+:root {
+  --bleu: #0000ff;
+  --blanc: #ffffff;
+  --police: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --doux: cubic-bezier(.4, 0, .2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bleu);
+}
+
+body {
+  font-family: var(--police);
+  font-weight: 400;
+  color: var(--blanc);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+  text-rendering: geometricPrecision;
+}
+
+::selection { background: var(--blanc); color: var(--bleu); }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; }
+
+/* ---------- Scène ---------- */
+#stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+}
+
+/* ---------- Phrase d'accueil (mots animés) ---------- */
+#words {
+  position: absolute;
+  left: 0; top: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: visible;
+  pointer-events: none;
+  transition: opacity .7s var(--doux);
+}
+#words text {
+  font-family: var(--police);
+  font-weight: 400;
+  font-size: 44px;
+  fill: var(--blanc);
+}
+#words .w {
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+#words .w.on { opacity: 1; }
+#words .w.gone { opacity: 0; transition: opacity .45s ease; }
+
+/* ---------- Icônes (étoile, flèche) ---------- */
+.ico { display: inline-block; fill: currentColor; overflow: visible; }
+.ico-arrow { width: .792em; height: .618em; margin: 0 .36em 0 0; vertical-align: -.014em; }
+.ico-star { width: .751em; height: .714em; margin: 0 .31em; vertical-align: 0; }
+
+/* ---------- Coordonnées ---------- */
+.fondu-bloc { opacity: 0; transition: opacity .7s ease; }
+.fondu-bloc.on { opacity: 1; }
+
+#contact {
+  position: absolute;
+  left: 1350.5px;
+  top: 920px;
+  width: 516.6px;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 35px;
+  transition: opacity .7s ease;
+}
+.c-ligne { display: flex; justify-content: space-between; height: 35px; }
+.c-ligne:nth-child(2) > span:first-child { margin-left: -2px; }
+.c-ligne:hover .c-val { opacity: .5; }
+.c-val { transition: opacity .3s ease; white-space: nowrap; }
+
+/* ---------- Menu et listes ---------- */
+#hub {
+  position: absolute;
+  left: 100px;
+  top: 548px;
+  width: 640px;
+  height: 320px;
+  pointer-events: none;
+  transition: opacity .6s var(--doux);
+}
+#hub.pret { pointer-events: auto; }
+
+#menu {
+  position: absolute;
+  left: 28.4px;
+  top: 22.3px;
+  width: 400px;
+  font-size: 28px;
+  line-height: 33.6px;
+}
+.m-item {
+  display: block;
+  height: 33.6px;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .35s ease;
+}
+#hub.pret .m-item { opacity: 1; }
+#hub.pret .m-item.dim { opacity: .5; }
+
+#lists {
+  position: absolute;
+  left: 444.2px;
+  top: 22.3px;
+  font-size: 28px;
+  line-height: 33.6px;
+}
+.plist {
+  position: absolute;
+  left: 0; top: 0;
+  list-style: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.plist[data-cat="graphic"] { top: 33.6px; } /* alignée sur la ligne « Graphic design » */
+.plist.on { opacity: 1; pointer-events: auto; }
+.plist a {
+  display: block;
+  height: 33.6px;
+  width: 180px;
+  white-space: nowrap;
+  transition: opacity .3s ease;
+}
+.plist a.dim { opacity: .5; }
+
+.m-item:focus-visible,
+.plist a:focus-visible,
+.c-ligne:focus-visible,
+#p-home:focus-visible {
+  outline: 1px solid var(--blanc);
+  outline-offset: 5px;
+}
+
+/* ---------- Grand visuel ---------- */
+#visuel {
+  position: absolute;
+  left: 1057.46px;
+  top: 99.73px;
+  width: 762.8px;
+  height: 880.54px;
+  background: var(--blanc);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+#visuel.on { opacity: 1; }
+#visuel-img {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+.logo-visuel {
+  position: absolute;
+  left: 648.14px;
+  top: 814.34px;
+  width: 95.72px;
+  height: 42.4px;
+  fill: var(--bleu);
+}
+
+/* ---------- Page projet ---------- */
+#projet {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .7s var(--doux);
+}
+#projet.on { opacity: 1; pointer-events: auto; }
+
+#p-texte {
+  position: absolute;
+  left: 93px;
+  top: 92.6px;
+  width: 775px;
+  font-size: 28px;
+  line-height: 33.6px;
+  font-weight: 400;
+}
+#p-titre { font-size: inherit; font-weight: inherit; }
+#p-bas {
+  position: absolute;
+  left: 540px;
+  top: 919.1px;
+  font-size: 28px;
+  line-height: 33.6px;
+  white-space: nowrap;
+}
+#p-home {
+  position: absolute;
+  left: 35.52px;
+  top: 1015.27px;
+  width: 127.8px;
+  height: 34.8px;
+  transition: opacity .3s ease;
+}
+#p-home:hover { opacity: .5; }
+#p-home svg { width: 100%; height: 100%; fill: var(--blanc); display: block; }
+
+/* ---------- Un projet est survolé : phrase et coordonnées s'effacent ---------- */
+#stage.is-survol #words,
+#stage.is-survol #contact { opacity: 0; }
+
+/* ---------- Page projet ouverte : l'accueil s'efface ---------- */
+#stage.is-projet #words,
+#stage.is-projet #contact,
+#stage.is-projet #hub { opacity: 0; pointer-events: none; }
+
+/* ---------- Grain vidéo ---------- */
+#grain {
+  position: fixed;
+  left: -50%;
+  top: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 100;
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  animation: grain .9s steps(1) infinite;
+  will-change: transform;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  11%  { transform: translate(-7%, -12%); }
+  22%  { transform: translate(-14%, 9%); }
+  33%  { transform: translate(9%, -16%); }
+  44%  { transform: translate(-7%, 21%); }
+  55%  { transform: translate(-14%, 5%); }
+  66%  { transform: translate(18%, 12%); }
+  77%  { transform: translate(-9%, -7%); }
+  88%  { transform: translate(14%, 18%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #grain { animation: none; }
+  * { transition-duration: .01s !important; }
+}

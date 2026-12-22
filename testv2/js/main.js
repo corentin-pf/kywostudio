@@ -1,0 +1,392 @@
+/* KYWO Studio, site v2 */
+(function () {
+  'use strict';
+
+  var STAGE_W = 1920, STAGE_H = 1080;
+  var K = 44 / 28;                       // les formes de la maquette sont dessinées à 28 px
+  var FONT = '400 44px "Helvetica Neue", Helvetica, Arial, sans-serif';
+  var NS = 'http://www.w3.org/2000/svg';
+  var XL = 'http://www.w3.org/1999/xlink';
+
+  var params = new URLSearchParams(location.search);
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var stage = document.getElementById('stage');
+  var svg = document.getElementById('words');
+  var contact = document.getElementById('contact');
+  var hub = document.getElementById('hub');
+  var menu = document.getElementById('menu');
+  var lists = document.getElementById('lists');
+  var visuel = document.getElementById('visuel');
+  var visuelImg = document.getElementById('visuel-img');
+  var projet = document.getElementById('projet');
+
+  /* ---------------------------------------------------------------
+     Mise à l'échelle de la scène 1920 x 1080
+  --------------------------------------------------------------- */
+  function fit() {
+    var s = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  /* ---------------------------------------------------------------
+     Grain vidéo (bruit généré une fois, déplacé par CSS)
+  --------------------------------------------------------------- */
+  (function grain() {
+    var c = document.createElement('canvas');
+    c.width = c.height = 256;
+    var g = c.getContext('2d');
+    var img = g.createImageData(256, 256);
+    var d = img.data;
+    for (var i = 0; i < d.length; i += 4) {
+      var v = Math.random();
+      var l = v > 0.5 ? 255 : 0;
+      d[i] = d[i + 1] = d[i + 2] = l;
+      d[i + 3] = Math.abs(v - 0.5) * 2 * 15;
+    }
+    g.putImageData(img, 0, 0);
+    var el = document.getElementById('grain');
+    if (params.has('nograin')) { el.remove(); return; }
+    el.style.backgroundImage = 'url(' + c.toDataURL() + ')';
+  })();
+
+  /* ---------------------------------------------------------------
+     Les mots de la phrase.
+     sx / sb : position éparpillée (V1)   fx / fb : position finale (V2)
+     x = bord gauche de l'encre, b = ligne de base (en px de la scène)
+  --------------------------------------------------------------- */
+  var L1 = 169.4, L2 = 273.8, L3 = 325.9;
+
+  function T(t, sx, sb, fx, fb, extra) { return { k: 'text', t: t, sx: sx, sb: sb, fx: fx, fb: fb, extra: extra }; }
+  function S(sx, sy, fx, fb) { return { k: 'star', sx: sx, sy: sy, fx: fx, fy: fb - 19.99 * K }; }
+  function A(sx, sy, fx, fb) { return { k: 'arrow', sx: sx, sy: sy, fx: fx, fy: fb - 17.3 * K + 0.63 }; }
+
+  var WORDS = [
+    T('THE',      91.9, 189.6, 123.4, L1),
+    T('2027',    233.8, 133.0, 219.4, L1),
+    S(           310.1 - 16.5, 249.8 - 15.7, 344.7, L1),
+    A(           620.8, 74.8, 700.2, L1),
+    T('KYWO',    504.7, 250.2, 757.2, L1),
+    T('STUDIO',  616.6, 363.2, 895.7, L1),
+    T('IS',      854.2, 287.4, 1067.3, L1),
+    T('OPEN',    958.1, 432.3, 1114.8, L1),
+
+    T('INTERIOR', 99.4, 500.5, 127.0, L2),
+    T('DESIGN',  318.0, 599.8, 339.8, L2),
+    S(           227.8, 568.4, 515.1, L2),
+    T('GRAPHIC', 684.7, 730.6, 562.8, L2),
+    T('DESIGN',  862.3, 654.3, 772.6, L2),
+    A(           683.0, 608.5, 947.5, L2),
+    T('AND',     146.4, 791.8, 999.6, L2),
+    T('MORE',    303.4, 856.4, 1108.6, L2),
+
+    T('SINCE',   765.6, 924.6, 125.0, L3),
+    T('2023',    940.8, 979.8, 264.7, L3),
+
+    /* étoile et flèche en trop : elles rejoignent les autres puis disparaissent */
+    Object.assign(S(615.0, 914.0, 515.1, L2), { extra: true }),
+    Object.assign(A(62.9, 689.4, 947.5, L2), { extra: true })
+  ];
+
+  /* mots qui n'existent pas dans V1 : ils apparaissent une fois le texte reformé */
+  var NEW_WORDS = [
+    T('AND',  0, 0, 371.8, L3),
+    T('FOR',  0, 0, 477.4, L3),
+    T('HOW',  0, 0, 577.0, L3),
+    T('MUCH', 0, 0, 693.4, L3),
+    T('LONG', 0, 0, 836.9, L3),
+    T('?',    0, 0, 969.1, L3)
+  ];
+
+  var measure = document.createElement('canvas').getContext('2d');
+  measure.font = FONT;
+
+  function build(w) {
+    var el;
+    if (w.k === 'text') {
+      measure.font = FONT;
+      var abl = measure.measureText(w.t).actualBoundingBoxLeft || 0;
+      el = document.createElementNS(NS, 'text');
+      el.setAttribute('x', (w.fx + abl).toFixed(2));
+      el.setAttribute('y', w.fb);
+      el.textContent = w.t;
+      w.dx = w.sx - w.fx;
+      w.dy = w.sb - w.fb;
+    } else {
+      var star = w.k === 'star';
+      el = document.createElementNS(NS, 'use');
+      el.setAttributeNS(XL, 'href', star ? '#i-star' : '#i-arrow');
+      el.setAttribute('href', star ? '#i-star' : '#i-arrow');
+      el.setAttribute('x', w.fx);
+      el.setAttribute('y', w.fy);
+      el.setAttribute('width', ((star ? 21.02 : 22.18) * K).toFixed(2));
+      el.setAttribute('height', ((star ? 19.99 : 17.3) * K).toFixed(2));
+      el.style.fill = '#fff';
+      w.dx = w.sx - w.fx;
+      w.dy = w.sy - w.fy;
+    }
+    el.setAttribute('class', 'w');
+    svg.appendChild(el);
+    w.el = el;
+    return w;
+  }
+
+  WORDS.forEach(build);
+  NEW_WORDS.forEach(build);
+
+  function placeScattered() {
+    WORDS.forEach(function (w) { w.el.style.transform = 'translate(' + w.dx + 'px,' + w.dy + 'px)'; });
+  }
+  function placeFinal() {
+    WORDS.forEach(function (w) { w.el.style.transform = ''; });
+  }
+
+  /* ---------------------------------------------------------------
+     Projets (textes provisoires)
+  --------------------------------------------------------------- */
+  var LOREM = 'LOREM IPSUM DOLOR SIT AMET, CONSECTETUER ADIPISCING ELIT, SED DIAM NONUMMY NIBH EUISMOD TINCIDUNT UT LAOREET DOLORE MAGNA ALIQUAM ERAT VOLUTPAT. UT WISI ENIM AD MINIM VENIAM, QUIS NOSTRUD EXERCI TATION ULLAMCORPER SUSCIPIT LOBORTIS NISL UT ALIQUIP EX EA COMMODO CONSEQUAT. DUIS AUTEM VEL EUM IRIURE DOLOR IN HENDRERIT IN VULPUTATE VELIT ESSE MOLESTIE';
+  var CATS = {
+    interior: { label: 'INTERIOR DESIGN', projects: [] },
+    graphic:  { label: 'GRAPHIC DESIGN',  projects: [] }
+  };
+  Object.keys(CATS).forEach(function (cat) {
+    for (var i = 1; i <= 8; i++) {
+      CATS[cat].projects.push({ title: 'PROJECT ' + i, text: LOREM, image: null });
+    }
+  });
+
+  var ABOUT = { title: 'ABOUT ME', label: 'ABOUT ME', text: LOREM, image: null };
+  var listEls = {};
+  Object.keys(CATS).forEach(function (cat) {
+    var ul = document.createElement('ul');
+    ul.className = 'plist';
+    ul.dataset.cat = cat;
+    CATS[cat].projects.forEach(function (p, i) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + cat + '-' + (i + 1);
+      a.textContent = p.title;
+      a.dataset.i = i;
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    lists.appendChild(ul);
+    listEls[cat] = ul;
+  });
+
+  /* ---------------------------------------------------------------
+     Rollover du menu
+  --------------------------------------------------------------- */
+  var items = Array.prototype.slice.call(menu.querySelectorAll('.m-item'));
+  var curCat = null, curProj = null, leaveTimer = null;
+
+  function setCat(cat) {
+    curCat = cat;
+    items.forEach(function (b) {
+      b.classList.toggle('dim', !!cat && b.dataset.cat !== cat);
+      b.setAttribute('aria-expanded', b.dataset.cat === cat && !!CATS[cat] ? 'true' : 'false');
+    });
+    Object.keys(listEls).forEach(function (c) { listEls[c].classList.toggle('on', c === cat); });
+    if (!cat || !CATS[cat]) setProj(null);
+    if (cat === 'about') showVisuel(ABOUT.image);
+  }
+
+  function setProj(i) {
+    curProj = i;
+    Object.keys(listEls).forEach(function (c) {
+      Array.prototype.forEach.call(listEls[c].querySelectorAll('a'), function (a, n) {
+        a.classList.toggle('dim', i !== null && n !== i);
+      });
+    });
+    var survol = i !== null && !!curCat && !!CATS[curCat];
+    if (survol) showVisuel(CATS[curCat].projects[i].image);
+    else if (curCat !== 'about') hideVisuel();
+  }
+
+  /* Le grand visuel (rectangle blanc) accompagne le survol, puis reste sur la page ouverte */
+  function showVisuel(img) {
+    visuelImg.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
+    visuel.classList.add('on');
+    stage.classList.add('is-survol');
+  }
+  function hideVisuel() {
+    stage.classList.remove('is-survol');
+    if (!stage.classList.contains('is-projet')) visuel.classList.remove('on');
+  }
+
+  items.forEach(function (b) {
+    if (b.dataset.cat === 'about') b.addEventListener('click', function () { location.hash = 'about'; });
+    b.addEventListener('mouseenter', function () { setCat(b.dataset.cat); });
+    b.addEventListener('focus', function () { setCat(b.dataset.cat); });
+  });
+  hub.addEventListener('mouseenter', function () { clearTimeout(leaveTimer); });
+  hub.addEventListener('mouseleave', function () {
+    clearTimeout(leaveTimer);
+    leaveTimer = setTimeout(function () { setCat(null); }, 120);
+  });
+  lists.addEventListener('mouseover', function (e) {
+    var a = e.target.closest('a');
+    if (a) setProj(+a.dataset.i);
+  });
+  lists.addEventListener('mouseleave', function () { setProj(null); });
+  lists.addEventListener('focusin', function (e) {
+    var a = e.target.closest('a');
+    if (a) setProj(+a.dataset.i);
+  });
+
+  /* ---------------------------------------------------------------
+     Page projet
+  --------------------------------------------------------------- */
+  var pTitre = document.getElementById('p-titre');
+  var pCorps = document.getElementById('p-corps');
+  var pBas = document.getElementById('p-bas');
+  var arrowIco = '<svg class="ico ico-arrow"><use href="#i-arrow"/></svg>';
+  var starIco = '<svg class="ico ico-star"><use href="#i-star"/></svg>';
+
+  function showProject(cat, i) {
+    var c = cat === 'about' ? ABOUT : CATS[cat], p = cat === 'about' ? ABOUT : c.projects[i];
+    pTitre.textContent = p.title;
+    pCorps.textContent = p.text;
+    pBas.innerHTML = c.label + ' ' + arrowIco + 'KYWOSTUDIO<br>BY ' + starIco + ' CORENTIN PELLOUX FAGOT';
+    visuelImg.style.backgroundImage = p.image ? 'url(' + p.image + ')' : 'none';
+    visuel.classList.add('on');
+    stage.classList.add('is-projet');
+    projet.classList.add('on');
+    document.title = p.title + ' | KYWO Studio';
+  }
+
+  function hideProject() {
+    stage.classList.remove('is-projet');
+    projet.classList.remove('on');
+    curCat = null;
+    setProj(null);
+    setCat(null);
+    document.title = 'KYWO Studio';
+  }
+
+  function route() {
+    var m = /^#(interior|graphic)-(\d+)$/.exec(location.hash);
+    if (location.hash === '#about') showProject('about', 0);
+    else if (m && CATS[m[1]].projects[+m[2] - 1]) showProject(m[1], +m[2] - 1);
+    else hideProject();
+  }
+  window.addEventListener('hashchange', route);
+
+  document.getElementById('p-home').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (location.hash) history.back();
+    else hideProject();
+  });
+
+  /* ---------------------------------------------------------------
+     Séquence d'intro
+  --------------------------------------------------------------- */
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  var skipped = false, skipResolve;
+  var skipPromise = new Promise(function (r) { skipResolve = r; });
+  function wait(ms) { return Promise.race([sleep(ms), skipPromise]); }
+
+  var introActive = false;
+  window.addEventListener('pointerdown', function () {
+    if (!introActive || skipped) return;
+    skipped = true;
+    contact.classList.add('on');
+    WORDS.forEach(function (w) { w.el.classList.add('on'); });
+    skipResolve();
+  });
+
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  function converge(duration) {
+    return new Promise(function (resolve) {
+      var t0 = performance.now();
+      var newShown = false, extrasGone = false;
+      function frame(now) {
+        var t = Math.min(1, (now - t0) / duration);
+        var e = ease(t);
+        WORDS.forEach(function (w) {
+          w.el.style.transform = 'translate(' + (w.dx * (1 - e)) + 'px,' + (w.dy * (1 - e)) + 'px)';
+        });
+        if (!extrasGone && t > .72) {
+          extrasGone = true;
+          WORDS.forEach(function (w) { if (w.extra) w.el.classList.add('gone'); });
+        }
+        if (!newShown && t > .68) {
+          newShown = true;
+          NEW_WORDS.forEach(function (w, i) {
+            setTimeout(function () { w.el.classList.add('on'); }, i * 80);
+          });
+        }
+        if (t < 1) requestAnimationFrame(frame);
+        else { placeFinal(); resolve(); }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function revealHub(animated) {
+    items.forEach(function (b, i) { b.style.transitionDelay = animated ? (i * 180) + 'ms' : '0ms'; });
+    hub.classList.add('pret');
+    if (animated) {
+      setTimeout(function () { items.forEach(function (b) { b.style.transitionDelay = ''; }); }, 1200);
+    }
+  }
+
+  function finalState() {
+    placeFinal();
+    contact.classList.add('on');
+    WORDS.forEach(function (w) { w.el.classList.add(w.extra ? 'gone' : 'on'); });
+    NEW_WORDS.forEach(function (w) { w.el.classList.add('on'); });
+    revealHub(false);
+  }
+
+  async function intro() {
+    introActive = true;
+    placeScattered();
+
+    await wait(1000);
+    contact.classList.add('on');                      // le bloc de coordonnées apparaît d'un coup
+
+    await wait(1000);
+    if (!skipped) {
+      shuffle(WORDS.slice()).forEach(function (w, i) {
+        setTimeout(function () { if (!skipped) w.el.classList.add('on'); }, i * 110);
+      });
+    }
+    await wait(WORDS.length * 110 + 600 + 2000);      // tous visibles, puis 2 s (ou un clic)
+
+    introActive = false;
+    await converge(1600);                             // les mots se rejoignent
+    await sleep(2000);
+    revealHub(true);                                  // puis le menu
+  }
+
+  /* ---------------------------------------------------------------
+     Démarrage
+  --------------------------------------------------------------- */
+  var etat = params.get('e');
+  var hasRoute = /^#((interior|graphic)-\d+|about)$/.test(location.hash);
+
+  if (etat === 'scattered') {
+    placeScattered();
+    contact.classList.add('on');
+    WORDS.forEach(function (w) { w.el.classList.add('on'); });
+  } else if (hasRoute || etat || params.has('skip') || reduce) {
+    finalState();
+    if (hasRoute) route();
+    if (etat === 'list') { setCat('interior'); setProj(3); }
+  } else {
+    intro();
+  }
+})();
