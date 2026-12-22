@@ -285,18 +285,18 @@ window.PROJECTS = {
      "src": "assets/p/interior/3dinside/01.jpg",
      "w": 1400,
      "h": 1599,
-     "fmt": "half"
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/3dinside/02.jpg",
-     "w": 1400,
-     "h": 1599,
-     "fmt": "half"
+     "w": 1497,
+     "h": 1058,
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/3dinside/03.jpg",
-     "w": 1497,
-     "h": 1058,
+     "w": 1400,
+     "h": 1599,
      "fmt": "half"
     },
     {
@@ -309,7 +309,7 @@ window.PROJECTS = {
      "src": "assets/p/interior/3dinside/05.jpg",
      "w": 1400,
      "h": 1599,
-     "fmt": "half"
+     "fmt": "full"
     }
    ]
   }
