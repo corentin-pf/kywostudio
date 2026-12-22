@@ -792,7 +792,7 @@
 
     /* Petit son très discret, façon notification (synthétisé, aucun fichier). Les navigateurs ne
        l'autorisent qu'après un premier clic ou une touche sur la page. */
-    var ac = null, lastPing = 0, NOTES = [1047, 1175, 1319, 1568, 1760];
+    var ac = null, lastPing = 0, NOTES = [294, 330, 392, 440, 523];          // ré4 à do5 : doux, pas aigu
     function unlock() {
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
@@ -805,19 +805,18 @@
       var o = ac.createOscillator(), g = ac.createGain();
       o.type = 'sine'; o.frequency.value = freq;
       g.gain.setValueAtTime(0, at);
-      g.gain.linearRampToValueAtTime(vol, at + .004);
-      g.gain.exponentialRampToValueAtTime(.0001, at + .13);
+      g.gain.linearRampToValueAtTime(vol, at + .012);
+      g.gain.exponentialRampToValueAtTime(.0001, at + .16);
       o.connect(g); g.connect(ac.destination);
-      o.start(at); o.stop(at + .15);
+      o.start(at); o.stop(at + .18);
     }
     function ping(force, double) {
       var now = performance.now();
       if (!ac || ac.state !== 'running' || (!double && now - lastPing < 60)) return;
       lastPing = now;
-      var n = Math.floor(Math.random() * (NOTES.length - 1)), vol = .012 + .018 * Math.min(1, force / 900);
+      var n = Math.floor(Math.random() * (NOTES.length - 1)), vol = .018 + .022 * Math.min(1, force / 900);
       tone(NOTES[n], ac.currentTime, vol);
-      tone(NOTES[n] * 2, ac.currentTime, vol * .18);
-      if (double) tone(NOTES[n + 1] * 1.5, ac.currentTime + .07, vol);
+      if (double) tone(NOTES[n + 1], ac.currentTime + .08, vol);
     }
     /* Contact : léger tremblement du mot */
     function shake(o) { o.shake = performance.now(); }
