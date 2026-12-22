@@ -1128,7 +1128,7 @@
     function chiptune(getScore) {
       unlock();
       if (!ac) return { bip: function () {}, perdu: function () {}, stop: function () {} };
-      var sortie = ac.createGain(); sortie.gain.value = 1; sortie.connect(ac.destination);
+      var sortie = ac.createGain(); sortie.gain.value = .5;      // volume du jeu (musique et bips) sortie.connect(ac.destination);
       var re = new Float32Array(32), im = new Float32Array(32);              // onde carrée à 25 %
       for (var n = 1; n < 32; n++) im[n] = 2 / (n * Math.PI) * Math.sin(n * Math.PI * .25);
       var pulse = ac.createPeriodicWave(re, im);
