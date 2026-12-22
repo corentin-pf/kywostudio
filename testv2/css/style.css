@@ -384,6 +384,8 @@ html.nograin .g-cell::after { display: none; }
 #vpop video { display: block; width: 100%; height: 100%; object-fit: cover; }
 #vpop .g-son { right: 18px; bottom: 18px; width: 34px; height: 34px; }
 
+#legal[hidden] { display: none; }
+
 /* ---------- Grain vidéo ---------- */
 #grain {
   position: fixed;
@@ -563,6 +565,19 @@ html.nograin .g-cell::after { display: none; }
   .about-video video { display: block; width: 100%; height: auto; opacity: 1; }
 
   /* --- Logo de retour --- */
+  /* --- About Me : coordonnées et mentions légales --- */
+  .about-contact { width: 67vw; margin: 12vw 0 0 auto; font-style: normal; font-size: 3.7vw; line-height: 1.3; }
+  .about-legal { position: absolute; right: var(--m); bottom: 4vw; padding: 2vw 0; font: inherit; font-size: 2.6vw; line-height: 1; color: inherit; }
+  #legal { position: fixed; inset: 0; z-index: 180; overflow-y: auto; padding: 8vw var(--m) 14vw; background: #0000ff; color: #fff; font-size: 3.7vw; line-height: 1.3; }
+  #legal[hidden] { display: none; }
+  #legal h2, #legal h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+  #legal h2 { margin-top: 8vw; }
+  #legal h3 { margin-top: 2.2em; }
+  #legal p { margin: 0 0 1.1em; }
+  #legal a { color: inherit; text-decoration: none; }
+  #legal-back { padding: 0; font: inherit; color: inherit; }
+  html.legal-on, html.legal-on body { overflow: hidden; }
+
   #p-home { left: var(--m); bottom: 4vw; width: 25vw; height: 6.8vw; }
   #p-home::before { content: ''; position: absolute; inset: -4vw -4vw; }
 }

@@ -289,6 +289,12 @@
 
   var gGrille = document.getElementById('g-grille');
 
+  /* Mentions légales (ouvertes depuis About Me sur téléphone) */
+  var legal = document.getElementById('legal');
+  function openLegal() { legal.hidden = false; legal.scrollTop = 0; document.documentElement.classList.add('legal-on'); }
+  function closeLegal() { legal.hidden = true; document.documentElement.classList.remove('legal-on'); }
+  document.getElementById('legal-back').addEventListener('click', closeLegal);
+
   /* Fenêtre vidéo (About Me, ordinateur) : 80 % de l'écran, lecture avec le son */
   var vpop = null, vvid = null;
   function openVideo() {
@@ -412,6 +418,15 @@
       ab.addEventListener('click', openVideo);          // au clic seulement (le clic autorise aussi le son)
       pCorps.appendChild(ab);
     }
+    // About Me sur téléphone : coordonnées en bas à droite, puis « Legal notice » tout en bas
+    if (cat === 'about' && isMob()) {
+      var co = contact.cloneNode(true);
+      co.removeAttribute('id'); co.className = 'about-contact';
+      var lg = document.createElement('button');
+      lg.type = 'button'; lg.className = 'about-legal'; lg.textContent = 'LEGAL NOTICE';
+      lg.addEventListener('click', openLegal);
+      pCorps.appendChild(co); pCorps.appendChild(lg);
+    }
     // About Me sur téléphone : la vidéo de présentation (celle de Personal Branding) entre le 1er paragraphe et les suivants
     if (cat === 'about' && isMob()) {
       var bp = window.PROJECTS.graphic.filter(function (q) { return q.slug === 'branding'; })[0];
@@ -480,6 +495,7 @@
   }
 
   function hideProject() {
+    closeLegal();
     closeVideo();
     stopVideos();
     pCorps.textContent = '';                         // retire la vidéo d'About Me (téléphone)
