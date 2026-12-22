@@ -33,7 +33,7 @@
     stage.style.width = Math.max(STAGE_W, vw / s) + 'px';
     stage.style.transform = 'translate(0px,' + oy + 'px) scale(' + s + ')';
     galerie.style.top = (oy + STAGE_H * s) + 'px';
-    galerie.style.setProperty('--u', s + 'px');
+    document.documentElement.style.setProperty('--u', s + 'px');
   }
   window.addEventListener('resize', fit);
   fit();
@@ -334,7 +334,6 @@
     else hideProject();
   }
   document.getElementById('p-home').addEventListener('click', retour);
-  document.getElementById('g-retour').addEventListener('click', retour);
 
   /* ---------------------------------------------------------------
      Séquence d'intro
@@ -353,15 +352,19 @@
     WORDS.forEach(function (w) { w.el.classList.add('on'); });
     skipResolve();
   });
+  // Après un clic : le rassemblement des mots est accéléré et le menu suit aussitôt
+  function speed() { return skipped ? 3 : 1; }
 
   function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
   function converge(duration) {
     return new Promise(function (resolve) {
-      var t0 = performance.now();
+      var last = performance.now(), prog = 0;
       var newShown = false, extrasGone = false;
       function frame(now) {
-        var t = Math.min(1, (now - t0) / duration);
+        prog += (now - last) / duration * speed();
+        last = now;
+        var t = Math.min(1, prog);
         var e = ease(t);
         WORDS.forEach(function (w) {
           w.el.style.transform = 'translate(' + (w.dx * (1 - e)) + 'px,' + (w.dy * (1 - e)) + 'px)';
@@ -373,7 +376,7 @@
         if (!newShown && t > .68) {
           newShown = true;
           NEW_WORDS.forEach(function (w, i) {
-            setTimeout(function () { w.el.classList.add('on'); }, i * 80);
+            setTimeout(function () { w.el.classList.add('on'); }, skipped ? 0 : i * 80);
           });
         }
         if (t < 1) requestAnimationFrame(frame);
@@ -422,10 +425,10 @@
     }
     await wait(WORDS.length * 110 + 600 + 2000);      // tous visibles, puis 2 s (ou un clic)
 
-    introActive = false;
     await converge(1600);                             // les mots se rejoignent
-    await sleep(2000);
-    revealHub(true);                                  // puis le menu
+    await wait(1000);                                 // 1 s plus tard le menu (immédiat après un clic)
+    introActive = false;
+    revealHub(true);
   }
 
   /* ---------------------------------------------------------------
