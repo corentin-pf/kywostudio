@@ -15,7 +15,7 @@ window.PROJECTS = {
      "src": "assets/p/interior/crossing-blue/01.jpg",
      "w": 2160,
      "h": 2160,
-     "fmt": "full"
+     "fmt": "half"
     },
     {
      "src": "assets/p/interior/crossing-blue/02.jpg",
@@ -52,6 +52,48 @@ window.PROJECTS = {
      "w": 2160,
      "h": 2160,
      "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/crossing-blue/08.jpg",
+     "w": 2160,
+     "h": 2160,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/crossing-blue/09.jpg",
+     "w": 1092,
+     "h": 1250,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/crossing-blue/10.jpg",
+     "w": 1874,
+     "h": 1833,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/crossing-blue/11.jpg",
+     "w": 2200,
+     "h": 1540,
+     "fmt": "full"
+    },
+    {
+     "src": "assets/p/interior/crossing-blue/12.jpg",
+     "w": 2200,
+     "h": 1669,
+     "fmt": "full"
+    },
+    {
+     "src": "assets/p/interior/crossing-blue/13.jpg",
+     "w": 2200,
+     "h": 1354,
+     "fmt": "full"
+    },
+    {
+     "src": "assets/p/interior/crossing-blue/14.jpg",
+     "w": 2200,
+     "h": 1495,
+     "fmt": "full"
     }
    ]
   },
