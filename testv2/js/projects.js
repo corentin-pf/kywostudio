@@ -419,6 +419,7 @@ window.PROJECTS = {
      "src": "assets/p/graphic/branding/01.mp4",
      "poster": "assets/p/graphic/branding/01.jpg",
      "type": "video",
+     "sound": true,
      "w": 1920,
      "h": 1080,
      "fmt": "full"
@@ -427,6 +428,7 @@ window.PROJECTS = {
      "src": "assets/p/graphic/branding/02.mp4",
      "poster": "assets/p/graphic/branding/02.jpg",
      "type": "video",
+     "sound": false,
      "w": 1080,
      "h": 1350,
      "fmt": "full"
@@ -441,6 +443,7 @@ window.PROJECTS = {
      "src": "assets/p/graphic/branding/04.mp4",
      "poster": "assets/p/graphic/branding/04.jpg",
      "type": "video",
+     "sound": false,
      "w": 1080,
      "h": 1350,
      "fmt": "half"
@@ -490,36 +493,6 @@ window.PROJECTS = {
    ]
   },
   {
-   "slug": "random-design",
-   "title": "Random design",
-   "cover": "assets/p/graphic/random-design/cover.jpg",
-   "text": [
-    "A selection of posters and social media designs since 2024, mostly for friends and the student union: party game rules, concert tickets, a lottery night and my very first poster."
-   ],
-   "date": "2024 - PRESENT",
-   "link": "https://kywostudio.com/graphisme/work/random-design/",
-   "images": [
-    {
-     "src": "assets/p/graphic/random-design/01.jpg",
-     "w": 2200,
-     "h": 1469,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/graphic/random-design/02.jpg",
-     "w": 1400,
-     "h": 1400,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/graphic/random-design/03.jpg",
-     "w": 1400,
-     "h": 1400,
-     "fmt": "half"
-    }
-   ]
-  },
-  {
    "slug": "welcome",
    "title": "Welcome Day",
    "cover": "assets/p/graphic/welcome/cover.jpg",
@@ -543,6 +516,36 @@ window.PROJECTS = {
     },
     {
      "src": "assets/p/graphic/welcome/03.jpg",
+     "w": 1400,
+     "h": 1400,
+     "fmt": "half"
+    }
+   ]
+  },
+  {
+   "slug": "random-design",
+   "title": "Random design",
+   "cover": "assets/p/graphic/random-design/cover.jpg",
+   "text": [
+    "A selection of posters and social media designs since 2024, mostly for friends and the student union: party game rules, concert tickets, a lottery night and my very first poster."
+   ],
+   "date": "2024 - PRESENT",
+   "link": "https://kywostudio.com/graphisme/work/random-design/",
+   "images": [
+    {
+     "src": "assets/p/graphic/random-design/01.jpg",
+     "w": 2200,
+     "h": 1469,
+     "fmt": "full"
+    },
+    {
+     "src": "assets/p/graphic/random-design/02.jpg",
+     "w": 1400,
+     "h": 1400,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/random-design/03.jpg",
      "w": 1400,
      "h": 1400,
      "fmt": "half"

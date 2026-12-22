@@ -275,9 +275,55 @@
     });
   }
 
+  // Video avec son : joue seulement quand elle est bien visible, coupee des qu'on s'en eloigne
+  var userSound = true;                         // le visiteur a-t-il laisse le son actif ?
+  function playSound(v) {
+    v.muted = !userSound;
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function () {    // le navigateur refuse le son sans geste : on joue muet
+      v.muted = true; v.play().catch(function () {});
+    });
+  }
+  var soundObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(function (ents) {
+    ents.forEach(function (e) {
+      if (e.isIntersecting) playSound(e.target); else e.target.pause();
+    });
+  }, { threshold: 0.35 }) : null;
+  function stopVideos() {
+    [].forEach.call(gGrille.querySelectorAll('video'), function (v) {
+      if (soundObserver) soundObserver.unobserve(v);
+      v.pause(); v.removeAttribute('src'); v.load();
+    });
+  }
+  function addSoundButton(cell, v) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'g-son';
+    function paint() {
+      b.setAttribute('aria-label', v.muted ? 'Sound on' : 'Sound off');
+      b.innerHTML = v.muted
+        ? '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9l5 6M21 9l-5 6"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+    }
+    b.addEventListener('click', function () {
+      userSound = v.muted;                       // inverse
+      v.muted = !userSound;
+      if (userSound && v.paused) v.play().catch(function () {});
+      paint();
+    });
+    v.addEventListener('volumechange', paint);
+    paint();
+    cell.appendChild(b);
+  }
+
   var imgObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(function (ents) {
     ents.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('on'); imgObserver.unobserve(e.target); if (e.target.tagName === 'VIDEO') { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); } }
+      if (e.isIntersecting) {
+        e.target.classList.add('on'); imgObserver.unobserve(e.target);
+        if (e.target.tagName === 'VIDEO') {
+          if (e.target.dataset.sound) soundObserver.observe(e.target);
+          else { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); }
+        }
+      }
     });
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
 
@@ -297,6 +343,7 @@
       pTitre.appendChild(span);
     }
     paragraphs(pCorps, hero);
+    stopVideos();
     gGrille.textContent = '';
     // Photos en rangées : deux « moitié » côte à côte, ou une « pleine largeur » seule
     var row = null;
@@ -308,6 +355,7 @@
         el.src = im.src; el.poster = im.poster; el.width = im.w; el.height = im.h;
         el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'metadata';
         el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
+        if (im.sound) el.dataset.sound = '1';
       } else {
         el = document.createElement('img');
         el.className = 'g-img';
@@ -324,6 +372,7 @@
         gGrille.appendChild(row);
       }
       row.appendChild(cell);
+      if (im.type === 'video' && im.sound) addSoundButton(cell, el);
       if (full) row = null;
       if (imgObserver) imgObserver.observe(el); else { el.classList.add('on'); if (el.tagName === 'VIDEO') el.play(); }
     });
@@ -339,6 +388,7 @@
   }
 
   function hideProject() {
+    stopVideos();
     document.documentElement.classList.remove('ouvert');
     window.scrollTo(0, 0);
     stage.classList.remove('is-projet');

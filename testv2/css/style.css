@@ -287,6 +287,28 @@ html.ouvert #p-home:hover { opacity: .5; }
 }
 html.ouvert #galerie { display: block; z-index: 101; }
 .g-cell { position: relative; }
+.g-son {
+  position: absolute;
+  right: calc(18 * var(--u));
+  bottom: calc(18 * var(--u));
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--blanc);
+  opacity: .5;
+  cursor: pointer;
+  z-index: 2;
+  transition: opacity .3s ease;
+}
+.g-son:hover { opacity: 1; }
+.g-son svg {
+  width: 100%; height: 100%;
+  fill: none; stroke: currentColor; stroke-width: 1.6;
+  stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(0,0,0,.35));
+}
 .g-cell::after {
   content: '';
   position: absolute;
