@@ -277,7 +277,7 @@
 
   var imgObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(function (ents) {
     ents.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('on'); imgObserver.unobserve(e.target); }
+      if (e.isIntersecting) { e.target.classList.add('on'); imgObserver.unobserve(e.target); if (e.target.tagName === 'VIDEO') { var pr = e.target.play(); if (pr && pr.catch) pr.catch(function () {}); } }
     });
   }, { rootMargin: '0px 0px -8% 0px' }) : null;
 
@@ -301,10 +301,19 @@
     // Photos en rangées : deux « moitié » côte à côte, ou une « pleine largeur » seule
     var row = null;
     (p.images || []).forEach(function (im) {
-      var el = document.createElement('img');
-      el.className = 'g-img';
-      el.src = im.src; el.width = im.w; el.height = im.h; el.alt = '';
-      el.loading = 'lazy'; el.decoding = 'async';
+      var el;
+      if (im.type === 'video') {
+        el = document.createElement('video');
+        el.className = 'g-img';
+        el.src = im.src; el.poster = im.poster; el.width = im.w; el.height = im.h;
+        el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'metadata';
+        el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
+      } else {
+        el = document.createElement('img');
+        el.className = 'g-img';
+        el.src = im.src; el.width = im.w; el.height = im.h; el.alt = '';
+        el.loading = 'lazy'; el.decoding = 'async';
+      }
       var cell = document.createElement('div');
       cell.className = 'g-cell';
       cell.appendChild(el);
@@ -316,7 +325,7 @@
       }
       row.appendChild(cell);
       if (full) row = null;
-      if (imgObserver) imgObserver.observe(el); else el.classList.add('on');
+      if (imgObserver) imgObserver.observe(el); else { el.classList.add('on'); if (el.tagName === 'VIDEO') el.play(); }
     });
     pFull.classList.toggle('on', !!p.link);
     if (p.link) pFull.href = p.link;

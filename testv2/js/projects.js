@@ -416,21 +416,45 @@ window.PROJECTS = {
    "link": "https://heyzine.com/flip-book/a298ba62b6.html",
    "images": [
     {
-     "src": "assets/p/graphic/branding/01.jpg",
-     "w": 2200,
-     "h": 1469,
-     "fmt": "half"
+     "src": "assets/p/graphic/branding/01.mp4",
+     "poster": "assets/p/graphic/branding/01.jpg",
+     "type": "video",
+     "w": 1920,
+     "h": 1080,
+     "fmt": "full"
     },
     {
-     "src": "assets/p/graphic/branding/02.jpg",
-     "w": 1400,
-     "h": 1400,
-     "fmt": "half"
+     "src": "assets/p/graphic/branding/02.mp4",
+     "poster": "assets/p/graphic/branding/02.jpg",
+     "type": "video",
+     "w": 1080,
+     "h": 1350,
+     "fmt": "full"
     },
     {
      "src": "assets/p/graphic/branding/03.jpg",
-     "w": 1400,
-     "h": 1400,
+     "w": 1080,
+     "h": 1350,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/branding/04.mp4",
+     "poster": "assets/p/graphic/branding/04.jpg",
+     "type": "video",
+     "w": 1080,
+     "h": 1350,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/branding/05.jpg",
+     "w": 1080,
+     "h": 1350,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/graphic/branding/06.jpg",
+     "w": 1080,
+     "h": 1350,
      "fmt": "half"
     }
    ]
