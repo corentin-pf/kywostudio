@@ -225,6 +225,31 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
   line-height: 33.6px;
   white-space: nowrap;
 }
+#p-full {
+  position: absolute;
+  left: 93px;
+  top: 938px;
+  width: 84px;
+  height: 48px;
+  font-size: 28px;
+  line-height: 23px;
+  display: none;
+  transition: opacity .3s ease;
+}
+#p-full.on { display: block; }
+#p-full:hover { opacity: .5; }
+.pf-arrow {
+  position: absolute;
+  left: 0; top: 4px;
+  width: 14px; height: 14px;
+  fill: none;
+  stroke: var(--blanc);
+  stroke-width: 1.8;
+}
+.pf-full { position: absolute; left: 49px; top: 0; }
+.pf-project { position: absolute; left: 0; top: 23px; }
+#p-full:focus-visible { outline: 1px solid var(--blanc); outline-offset: 5px; }
+
 #p-home {
   position: fixed;
   left: calc(35.52 * var(--u));

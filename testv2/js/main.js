@@ -163,7 +163,7 @@
     DATA[cat].forEach(function (p) {
       CATS[cat].projects.push({
         title: p.title.toUpperCase(),
-        text: p.text, date: p.date, image: p.cover, images: p.images
+        text: p.text, date: p.date, link: p.link, image: p.cover, images: p.images
       });
     });
   });
@@ -253,6 +253,7 @@
   --------------------------------------------------------------- */
   var pTitre = document.getElementById('p-titre');
   var pCorps = document.getElementById('p-corps');
+  var pFull = document.getElementById('p-full');
   var pBas = document.getElementById('p-bas');
   var arrowIco = '<svg class="ico ico-arrow"><use href="#i-arrow"/></svg>';
   var starIco = '<svg class="ico ico-star"><use href="#i-star"/></svg>';
@@ -309,6 +310,8 @@
       if (full) row = null;
       if (imgObserver) imgObserver.observe(el); else el.classList.add('on');
     });
+    pFull.classList.toggle('on', !!p.link);
+    if (p.link) pFull.href = p.link;
     pBas.innerHTML = c.label + ' ' + arrowIco + 'KYWOSTUDIO<br>BY ' + starIco + ' CORENTIN PELLOUX FAGOT';
     showVisuel(p.image);
     document.documentElement.classList.add('ouvert');
