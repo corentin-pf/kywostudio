@@ -163,7 +163,7 @@
     DATA[cat].forEach(function (p) {
       CATS[cat].projects.push({
         title: p.title.toUpperCase(),
-        text: p.text, meta: p.meta, image: p.cover, images: p.images
+        text: p.text, date: p.date, image: p.cover, images: p.images
       });
     });
   });
@@ -283,7 +283,13 @@
       if (!hero.length || (!rest.length && n + t.length <= HERO_MAX)) { hero.push(t); n += t.length; }
       else rest.push(t);
     });
-    pTitre.textContent = p.title;
+    pTitre.innerHTML = '';
+    pTitre.appendChild(document.createTextNode(p.title));
+    if (p.date) {
+      var span = document.createElement('span');
+      span.innerHTML = ' ' + arrowIco + p.date;
+      pTitre.appendChild(span);
+    }
     paragraphs(pCorps, hero);
     gGrille.textContent = '';
     (p.images || []).forEach(function (im) {

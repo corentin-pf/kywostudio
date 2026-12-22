@@ -8,6 +8,7 @@ window.PROJECTS = {
    "text": [
     "A 4th-year workshop project: a 500 m² ephemeral village for the LYØVA cycling festival in Lyon, designed in two days with three classmates. Plateaus linked by free paths, reusable timber structures and salvaged bike parts. I led the art direction and branding."
    ],
+   "date": "",
    "images": [
     {
      "src": "assets/p/interior/lyova/01.jpg",
@@ -58,6 +59,7 @@ window.PROJECTS = {
    "text": [
     "A school project: a hybrid café-grocery built around a large central table for creatives to meet and work together. An open space split between a sober zone for focus and an expressive zone for interaction, with modular, contrasted materials."
    ],
+   "date": "",
    "images": [
     {
      "src": "assets/p/interior/designwus/01.jpg",
@@ -98,6 +100,7 @@ window.PROJECTS = {
    "text": [
     "My third-year signature project: a florist and fashion showroom in a 335 m² corner unit on rue de Rivoli, Paris. Three zones (flowers, fashion, exchange) around open volumes in brushed steel, concrete and electric blue. Includes the brand identity and the full technical study."
    ],
+   "date": "",
    "images": [
     {
      "src": "assets/p/interior/autum/01.jpg",
@@ -143,6 +146,7 @@ window.PROJECTS = {
    "text": [
     "A three-week retail project with two classmates: building a concept imagined by another group while respecting its universe. It deepened my knowledge of ERP regulations, safety, fire prevention and accessibility, with a marketing approach to the concept."
    ],
+   "date": "",
    "images": [
     {
      "src": "assets/p/interior/retail/01.jpg",
@@ -178,6 +182,7 @@ window.PROJECTS = {
    "text": [
     "Second-year project: turning a former restaurant in Annecy into a large family villa. Generous double-height volumes, a colour-zoning concept for materials, and significant structural work (mezzanine, mixed roof, new openings)."
    ],
+   "date": "",
    "images": [
     {
      "src": "assets/p/interior/villa/02.jpg",
@@ -218,6 +223,7 @@ window.PROJECTS = {
    "text": [
     "A second-year competition project: merging two attic studios into one optimised student apartment. Sloped ceilings and roof windows meet a bold, graphic universe inspired by Zyva Studio, with vivid colours and colour zoning."
    ],
+   "date": "",
    "images": [
     {
      "src": "assets/p/interior/prisme-urbain/01.jpg",
@@ -253,6 +259,7 @@ window.PROJECTS = {
    "text": [
     "An individual internship project at 3DInside: rebuilding a 3ds Max image in Twinmotion, then offering my own reinterpretation. A work on materials, lighting, composition and realistic rendering."
    ],
+   "date": "JULY 2025",
    "images": [
     {
      "src": "assets/p/interior/3dinside/01.jpg",
@@ -290,6 +297,7 @@ window.PROJECTS = {
    "text": [
     "Art direction and branding for LYØVA, an ephemeral cycling festival (4th-year workshop, 2026). A logo built on the letter Ø, a palette of three greens and a reworked IGN topographic grid as the signature motif."
    ],
+   "date": "2026",
    "images": [
     {
      "src": "assets/p/graphic/lyova/01.jpg",
@@ -320,6 +328,7 @@ window.PROJECTS = {
    "text": [
     "Brand identity for Autum, a florist and fashion showroom imagined for an interior design project (2025/26). A clean, minimal layout that highlights the imagery, used to present the architectural boards."
    ],
+   "date": "2025/26",
    "images": [
     {
      "src": "assets/p/graphic/autum/01.jpg",
@@ -350,6 +359,7 @@ window.PROJECTS = {
    "text": [
     "Visual identity of the Casino Royale Gala 2026 for my school's student union (BDE CREAD): posters, social media, website graphics and printed decoration inspired by the movie."
    ],
+   "date": "2026",
    "images": [
     {
      "src": "assets/p/graphic/casino/02.jpg",
@@ -375,6 +385,7 @@ window.PROJECTS = {
    "text": [
     "My personal branding (2025/26): business cards, a portfolio magazine and the website of my interior design practice, in a flexible identity that stays consistent across every format."
    ],
+   "date": "2025/26",
    "images": [
     {
      "src": "assets/p/graphic/branding/02.jpg",
@@ -400,6 +411,7 @@ window.PROJECTS = {
    "text": [
     "A Valentine's Day identity for the student union (BDE CREAD, 2026), centred on sensitivity and love: posters, social media and printed decoration for the school."
    ],
+   "date": "2026",
    "images": [
     {
      "src": "assets/p/graphic/st-valentin/02.jpg",
@@ -425,6 +437,7 @@ window.PROJECTS = {
    "text": [
     "A selection of posters and social media designs since 2024, mostly for friends and the student union: party game rules, concert tickets, a lottery night and my very first poster."
    ],
+   "date": "2024 - PRESENT",
    "images": [
     {
      "src": "assets/p/graphic/random-design/02.jpg",
@@ -450,6 +463,7 @@ window.PROJECTS = {
    "text": [
     "A modern version of the CREAD school logo for a welcome day for first-year students (2026): stickers, reusable cups, event signage and wayfinding, in a Gen Z, sharing-oriented spirit."
    ],
+   "date": "2026",
    "images": [
     {
      "src": "assets/p/graphic/welcome/02.jpg",
