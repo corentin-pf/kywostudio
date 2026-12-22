@@ -288,6 +288,41 @@
   var starIco = '<svg class="ico ico-star"><use href="#i-star"/></svg>';
 
   var gGrille = document.getElementById('g-grille');
+
+  /* Fenêtre vidéo (About Me, ordinateur) : 80 % de l'écran, lecture avec le son */
+  var vpop = null, vvid = null;
+  function openVideo() {
+    var bp = window.PROJECTS.graphic.filter(function (q) { return q.slug === 'branding'; })[0];
+    var bv = bp && bp.images.filter(function (q) { return q.sound; })[0];
+    if (!bv) return;
+    if (!vpop) {
+      vpop = document.createElement('div');
+      vpop.id = 'vpop';
+      vpop.innerHTML = '<button type="button" class="vclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button><div class="vbox"></div>';
+      document.body.appendChild(vpop);
+      vpop.addEventListener('click', function (e) { if (e.target === vpop) closeVideo(); });
+      vpop.querySelector('.vclose').addEventListener('click', closeVideo);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeVideo(); });
+    }
+    if (vpop.classList.contains('on')) return;
+    var box = vpop.querySelector('.vbox');
+    vvid = document.createElement('video');
+    vvid.src = bv.src; vvid.poster = bv.poster; vvid.loop = true; vvid.playsInline = true;
+    box.insertBefore(vvid, box.firstChild);
+    addSoundButton(box, vvid);
+    vpop.classList.add('on');
+    userSound = true;
+    playSound(vvid);
+  }
+  function closeVideo() {
+    if (!vpop || !vpop.classList.contains('on')) return;
+    vpop.classList.remove('on');
+    vvid.pause(); vvid.removeAttribute('src'); vvid.load();
+    var box = vpop.querySelector('.vbox');
+    vvid.remove();
+    var b = box.querySelector('.g-son'); if (b) b.remove();
+    vvid = null;
+  }
   var HERO_MAX = 900;          // caractères de texte gardés dans l'écran d'ouverture
 
   function paragraphs(el, list) {
@@ -367,6 +402,18 @@
       pTitre.appendChild(span);
     }
     paragraphs(pCorps, hero);
+    // About Me sur ordinateur : bouton « ABOUT ME / VIDEO » en 4e paragraphe, il ouvre la vidéo dans une fenêtre
+    if (cat === 'about' && !isMob()) {
+      var ab = document.createElement('button');
+      ab.type = 'button'; ab.className = 'about-btn';
+      ab.setAttribute('aria-label', 'About me video');
+      ab.innerHTML = '<span class="ab-1">ABOUT ME</span><span class="ab-2"><svg viewBox="0 0 83 82" aria-hidden="true"><path d="M4 82V4H83M4 4 80 80"/></svg><span>VIDEO</span></span>';
+      var hoverT;
+      ab.addEventListener('click', function () { clearTimeout(hoverT); openVideo(); });
+      ab.addEventListener('mouseenter', function () { hoverT = setTimeout(openVideo, 350); });
+      ab.addEventListener('mouseleave', function () { clearTimeout(hoverT); });
+      pCorps.appendChild(ab);
+    }
     // About Me sur téléphone : la vidéo de présentation (celle de Personal Branding) entre le 1er paragraphe et les suivants
     if (cat === 'about' && isMob()) {
       var bp = window.PROJECTS.graphic.filter(function (q) { return q.slug === 'branding'; })[0];
@@ -435,6 +482,7 @@
   }
 
   function hideProject() {
+    closeVideo();
     stopVideos();
     pCorps.textContent = '';                         // retire la vidéo d'About Me (téléphone)
     stage.classList.remove('is-about');
@@ -610,14 +658,35 @@
       MW.push({ el: c, isNew: false, extra: true });
     });
   }
+  /* Départ éparpillé : les mots sont posés ligne par ligne dans leur ordre de lecture (on peut déjà lire la phrase),
+     avec des espaces au hasard, sans jamais se chevaucher ni passer sur le bloc des coordonnées. */
   function mwScatter() {
-    var W = window.innerWidth, H = Math.max(window.innerHeight, stage.offsetHeight), sy = window.scrollY;
-    MW.forEach(function (w) {
-      w.el.style.transform = '';
-      var r = w.el.getBoundingClientRect();
-      var x = 12 + Math.random() * Math.max(0, W - r.width - 24);
-      var y = 12 + Math.random() * Math.max(0, H - r.height - 24);
-      w.dx = x - r.left; w.dy = y - (r.top + sy);
+    MW.forEach(function (w) { w.el.style.transform = ''; w.dx = 0; w.dy = 0; });
+    var W = window.innerWidth, m = 16, minGap = 14;
+    var limit = contact.getBoundingClientRect().top + window.scrollY - 24;       // au-dessus des coordonnées
+    var base = MW.filter(function (w) { return !w.isNew && !w.extra; });
+    MW.filter(function (w) { return w.extra; }).forEach(function (e) {           // étoile / flèche en trop : au milieu des autres
+      base.splice(1 + Math.floor(Math.random() * (base.length - 1)), 0, e);
+    });
+    var items = base.map(function (w) { var r = w.el.getBoundingClientRect(); return { w: w, left: r.left, top: r.top + window.scrollY, width: r.width, height: r.height }; });
+    var rows = [], cur = [], curW = 0;
+    items.forEach(function (it) {
+      if (cur.length && curW + minGap + it.width > W - 2 * m) { rows.push(cur); cur = []; curW = 0; }
+      curW += (cur.length ? minGap : 0) + it.width; cur.push(it);
+    });
+    if (cur.length) rows.push(cur);
+    var y0 = 14, pitch = (limit - y0 - 20) / rows.length;
+    rows.forEach(function (row, i) {
+      var sum = row.reduce(function (s, it) { return s + it.width; }, 0);
+      var slack = (W - 2 * m) - sum - (row.length - 1) * minGap;
+      var wts = row.map(function () { return Math.random(); }), wsum = wts.reduce(function (a, b) { return a + b; }, 0) + Math.random();
+      var x = m, rowTop = y0 + i * pitch;
+      row.forEach(function (it, j) {
+        x += slack * wts[j] / wsum;                                              // espace aléatoire avant le mot
+        var y = rowTop + (pitch - it.height) / 2 + (Math.random() - .5) * Math.min(26, pitch - it.height);   // légère variation de hauteur, la ligne reste lisible
+        it.w.dx = x - it.left; it.w.dy = y - it.top;
+        x += it.width + minGap;
+      });
     });
   }
   function mwPlace(t) {
