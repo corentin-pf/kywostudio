@@ -348,6 +348,7 @@ html.nograin .g-cell::after { display: none; }
   align-items: start;
 }
 .g-row.full { grid-template-columns: 1fr; }
+.g-row.third { grid-template-columns: 1fr 1fr 1fr; }
 .g-img {
   display: block;
   width: 100%;
@@ -583,7 +584,7 @@ html.nograin .g-cell::after { display: none; }
   #galerie { position: static; padding: 3.5vw var(--m) 28vw; }
   html.page-about #galerie { display: none; }
   .g-grille { gap: 3.5vw; }
-  .g-row { grid-template-columns: 1fr; gap: 3.5vw; }
+  .g-row, .g-row.third { grid-template-columns: 1fr; gap: 3.5vw; }
   .g-son { right: 2.5vw; bottom: 2.5vw; width: 6vw; height: 6vw; opacity: .6; }
   .about-video { margin-top: 1.1em; }
   .about-video + p { margin-top: 1.1em; }

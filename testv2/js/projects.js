@@ -9,13 +9,13 @@ window.PROJECTS = {
     "A 4th-year joinery project with two classmates: a custom double-sided unit between the entrance and the dining room of a Villeurbanne flat. A bench and storage on one side, a sideboard, shelves and tall cabinet on the other, in light oak and ultramarine blue, detailed for the joiner down to the cutting list."
    ],
    "date": "DECEMBER 2026",
-   "link": "",
+   "link": "https://drive.google.com/file/d/1TYyxMqplbkWK8deqBqNQfByQd-8lkZ4M/view?usp=drive_link",
    "images": [
     {
      "src": "assets/p/interior/crossing-blue/01.jpg",
      "w": 2160,
      "h": 2160,
-     "fmt": "half"
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/crossing-blue/02.jpg",
@@ -31,21 +31,21 @@ window.PROJECTS = {
     },
     {
      "src": "assets/p/interior/crossing-blue/04.jpg",
-     "w": 2160,
-     "h": 2160,
+     "w": 1278,
+     "h": 1250,
      "fmt": "half"
     },
     {
      "src": "assets/p/interior/crossing-blue/05.jpg",
-     "w": 2160,
-     "h": 2160,
+     "w": 1874,
+     "h": 1833,
      "fmt": "half"
     },
     {
      "src": "assets/p/interior/crossing-blue/06.jpg",
      "w": 2160,
      "h": 2160,
-     "fmt": "half"
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/crossing-blue/07.jpg",
@@ -61,38 +61,32 @@ window.PROJECTS = {
     },
     {
      "src": "assets/p/interior/crossing-blue/09.jpg",
-     "w": 1092,
-     "h": 1250,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/interior/crossing-blue/10.jpg",
-     "w": 1874,
-     "h": 1833,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/interior/crossing-blue/11.jpg",
      "w": 2200,
      "h": 1540,
      "fmt": "full"
     },
     {
+     "src": "assets/p/interior/crossing-blue/10.jpg",
+     "w": 2200,
+     "h": 1669,
+     "fmt": "third"
+    },
+    {
+     "src": "assets/p/interior/crossing-blue/11.jpg",
+     "w": 2200,
+     "h": 1669,
+     "fmt": "third"
+    },
+    {
      "src": "assets/p/interior/crossing-blue/12.jpg",
      "w": 2200,
      "h": 1669,
-     "fmt": "full"
+     "fmt": "third"
     },
     {
      "src": "assets/p/interior/crossing-blue/13.jpg",
-     "w": 2200,
-     "h": 1354,
-     "fmt": "full"
-    },
-    {
-     "src": "assets/p/interior/crossing-blue/14.jpg",
-     "w": 2200,
-     "h": 1495,
+     "w": 2160,
+     "h": 2160,
      "fmt": "full"
     }
    ]

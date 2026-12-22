@@ -472,10 +472,10 @@
       var cell = document.createElement('div');
       cell.className = 'g-cell';
       cell.appendChild(el);
-      var full = im.fmt === 'full';
-      if (full || !row || row.children.length === 2) {
+      var full = im.fmt === 'full', third = im.fmt === 'third', max = third ? 3 : 2;
+      if (full || !row || row.children.length === max || row.classList.contains('third') !== third) {
         row = document.createElement('div');
-        row.className = 'g-row' + (full ? ' full' : '');
+        row.className = 'g-row' + (full ? ' full' : third ? ' third' : '');
         gGrille.appendChild(row);
       }
       row.appendChild(cell);
