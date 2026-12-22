@@ -462,6 +462,8 @@ html.nograin .g-cell::after { display: none; }
   #stage.is-projet #hub { display: none; }
 
   #projet { display: contents; }
+  #projet:not(.on) #p-texte,
+  #projet:not(.on) #p-bas { display: none; }   /* sur téléphone #projet n'a pas de boîte : on cache son contenu à la main */
   #p-texte {
     position: static;
     order: 1;
