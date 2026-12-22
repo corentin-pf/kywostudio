@@ -507,7 +507,7 @@ html.cv-on, html.cv-on body { overflow: hidden; }
 .pg-score, .pg-best { position: absolute; top: calc(50% + 12px); font-size: max(13px, calc(28 * var(--u))); }
 .pg-score { left: calc(53.4 * var(--u)); }          /* aux deux bords, en miroir */
 .pg-best { right: calc(53.4 * var(--u)); opacity: .5; }
-.pg-son { position: absolute; left: 0; right: 0; top: calc(50% + 12px); text-align: center; opacity: .5; font-size: max(11px, calc(18 * var(--u))); }
+.pg-son { position: absolute; left: 0; right: 0; top: calc(50% + 34px); text-align: center; font-size: max(13px, calc(28 * var(--u))); }
 .pg-pad { position: absolute; left: 0; top: 0; white-space: nowrap; }
 .pg-ball { position: absolute; left: 0; top: 0; fill: var(--blanc); overflow: visible; }
 @media (max-width: 820px) {
@@ -515,7 +515,7 @@ html.cv-on, html.cv-on body { overflow: hidden; }
   .pg-score { left: var(--m); }
   .pg-best { right: var(--m); }
   .pg-score, .pg-best { font-size: 3.7vw; }
-  .pg-son { font-size: 3vw; }
+  .pg-son { font-size: 3.7vw; }
 }
 
 /* ---------- Grain vidéo ---------- */

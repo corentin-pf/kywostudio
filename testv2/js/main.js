@@ -898,7 +898,7 @@
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return;
       if (!ac) ac = new Ctx();
-      if (ac.state === 'suspended') ac.resume();
+      if (ac.state !== 'running') ac.resume();
     }
     window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') unlock(); });
     window.addEventListener('keydown', unlock);
@@ -1163,7 +1163,7 @@
       var timer = setInterval(function () {
         if (ac.state !== 'running' || document.hidden) { suivant = 0; return; }
         if (suivant < ac.currentTime) suivant = ac.currentTime + .05;
-        var dur = 60 / Math.min(196, 140 + getScore() * 2.5) / 4;
+        var dur = 60 / Math.min(196, 140 + getScore() * 1.4) / 4;
         while (suivant < ac.currentTime + .12) {
           var mes = Math.floor(pas / 16) % 4, t = pas % 16;
           if (AIR[mes][t]) note(hz(AIR[mes][t]), suivant, dur * .9, .028, 'pulse');
@@ -1216,10 +1216,14 @@
       var x, y, vx, vy, speed, wait, err, spin = 0, t0 = performance.now();
       var son = el.querySelector('.pg-son');
       var musique = chiptune(function () { return score; });
-      son.textContent = phone ? 'TAP FOR SOUND' : 'CLICK FOR SOUND';   // le navigateur n'autorise le son qu'après un geste
+      son.textContent = phone ? 'TAP TO START' : 'CLICK TO START';
+      son.hidden = true;
+      var age = 0;
+      // iPhone : la musique du jeu s'entend même avec le bouton silencieux, comme une vidéo
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
 
-      // Chaque point rend la balle plus rapide (elle ne ralentit jamais, même à un nouveau service)
-      function vitesse() { return H * Math.min(3, .55 + .065 * score); }
+      // Chaque point rend la balle un peu plus rapide
+      function vitesse() { return H * Math.min(3, .55 + .0375 * score); }
       function point() {
         scoreEl.textContent = ++score;
         if (score > best) { best = score; bestEl.textContent = best; try { localStorage.setItem('kywo:pong', best); } catch (e) {} }
@@ -1258,7 +1262,11 @@
           var reste = (y - (botY + r)) / -vy, goal = dans(arrivee() + err, botW);
           botX += (goal - botX) * Math.min(1, dt / Math.max(dt, reste * .6));
         } else botX += (W / 2 - botX) * Math.min(1, dt * 2);
-        if (wait > 0) wait -= dt;
+        // La partie ne part qu'avec sa musique : si le navigateur attend encore un geste, la balle patiente
+        var pret = !ac || ac.state === 'running' || g.lance;
+        age += dt;
+        son.hidden = pret || age < .3;
+        if (wait > 0 || !pret) { if (pret) wait -= dt; }
         else {
           var py = y;
           x += vx * dt; y += vy * dt; spin += vx * dt * .6;
@@ -1275,7 +1283,6 @@
           if (y > H + size) { lose(); }
         }
         paint();
-        son.hidden = !!(ac && ac.state === 'running');
         if (!g.over) g.raf = requestAnimationFrame(loop);
       }
       function lose() {
@@ -1286,11 +1293,12 @@
       function move(cx) { if (!g.over) { meX = Math.max(meW / 2, Math.min(W - meW / 2, cx)); paint(); } }
       g.onMouse = function (e) { if (e.pointerType !== 'touch') move(e.clientX); };
       g.onTouch = function (e) { if (e.cancelable) e.preventDefault(); move(e.touches[0].clientX); };
-      g.onKey = function (e) { if (e.key === 'Escape') endGame(); };
+      g.onKey = function (e) { if (e.key === 'Escape') endGame(); else { unlock(); g.lance = true; } };
+      g.onClick = function () { unlock(); g.lance = true; };
       g.onResize = function () { if (window.innerWidth !== W) endGame(); };
       g.musique = musique;
       window.addEventListener('pointermove', g.onMouse);
-      window.addEventListener('touchstart', g.onTouch, { passive: false });
+      window.addEventListener('click', g.onClick);
       window.addEventListener('touchmove', g.onTouch, { passive: false });
       window.addEventListener('keydown', g.onKey);
       window.addEventListener('resize', g.onResize);
@@ -1307,7 +1315,8 @@
       g.over = true; cancelAnimationFrame(g.raf); clearTimeout(g.timer);
       g.musique.stop();
       window.removeEventListener('pointermove', g.onMouse);
-      window.removeEventListener('touchstart', g.onTouch);
+      window.removeEventListener('click', g.onClick);
+      try { if (navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {}
       window.removeEventListener('touchmove', g.onTouch);
       window.removeEventListener('keydown', g.onKey);
       window.removeEventListener('resize', g.onResize);
