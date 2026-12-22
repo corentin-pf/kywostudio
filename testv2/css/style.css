@@ -382,12 +382,6 @@ html.nograin .g-cell::after { display: none; }
 #vpop.on { display: flex; }
 #vpop .vbox { position: relative; width: min(90vw, calc(90vh * 16 / 9)); max-height: 90vh; }   /* 90 % de l'écran, aux proportions exactes de la vidéo : pas de bandes noires */
 #vpop video { display: block; width: 100%; height: 100%; object-fit: cover; }
-#vpop .vclose {
-  position: absolute; top: 2vh; right: 2vw; z-index: 3;
-  width: 28px; height: 28px; padding: 0; color: #fff; opacity: .6;
-}
-#vpop .vclose:hover { opacity: 1; }
-#vpop .vclose svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.6; }
 #vpop .g-son { right: 18px; bottom: 18px; width: 34px; height: 34px; }
 
 /* ---------- Grain vidéo ---------- */

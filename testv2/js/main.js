@@ -298,10 +298,9 @@
     if (!vpop) {
       vpop = document.createElement('div');
       vpop.id = 'vpop';
-      vpop.innerHTML = '<button type="button" class="vclose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></button><div class="vbox"></div>';
+      vpop.innerHTML = '<div class="vbox"></div>';
       document.body.appendChild(vpop);
       vpop.addEventListener('click', function (e) { if (e.target === vpop) closeVideo(); });
-      vpop.querySelector('.vclose').addEventListener('click', closeVideo);
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeVideo(); });
     }
     if (vpop.classList.contains('on')) return;
