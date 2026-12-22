@@ -179,21 +179,6 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 }
 #visuel.on { opacity: 1; }
 #visuel.photo .logo-visuel { opacity: 0; }
-#visuel-stack { position: absolute; inset: 0; pointer-events: none; }
-.s-photo {
-  position: absolute;
-  opacity: 0;
-  transition: transform .75s var(--doux), opacity .45s ease;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
-}
-.s-photo img { display: block; width: 100%; height: auto; }
-.s-photo.s-me {
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  box-shadow: none;
-}
-.s-photo.on { opacity: 1; }
 #visuel-img {
   position: absolute;
   inset: 0;
@@ -229,6 +214,8 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
   line-height: 33.6px;
   font-weight: 400;
 }
+/* About Me : zone de texte plus large, jusqu'a 90 px du cadre photo */
+#stage.is-about #p-texte { width: auto; right: calc(862.53px + 90px); }
 #p-titre { font-size: inherit; font-weight: inherit; }
 #p-corps p + p { margin-top: 33.6px; }
 #p-bas {

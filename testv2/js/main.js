@@ -180,13 +180,7 @@
       "Interior architecture is my main field, but graphic design matters just as much to the way I work. I care about the identity of a project, its composition, colours and storytelling as much as its space, from the room itself to the image that represents it. As a freelance designer, I also create branding and digital products with minimal aesthetics, strong typography and structured layouts.",
       "I'm a true jack of all trades of design: 3D, rendering, video editing, retouching, UI/UX and art direction. My goal is simple: projects with a strong identity, a unique visual language and a story to tell."
     ],
-    meta: [], image: 'assets/about/1.jpg', images: [],
-    stack: [
-      { src: 'assets/about/2.jpg', w: 82, l: 14, t: 6,  r: -6 },
-      { src: 'assets/about/3.jpg', w: 90, l: -4, t: 40, r: 5 },
-      { src: 'assets/about/4.jpg', w: 62, l: 30, t: 20, r: -4 },
-      { src: 'assets/about/5.jpg', w: 86, l: 6,  t: 42, r: 6 }
-    ]
+    meta: [], image: 'assets/about/1.jpg', images: []
   };
   var listEls = {};
   Object.keys(CATS).forEach(function (cat) {
@@ -236,65 +230,9 @@
   }
 
   /* Le grand visuel (rectangle blanc) accompagne le survol, puis reste sur la page ouverte */
-  /* Page About Me : la photo reste en grand, et toutes les secondes une nouvelle photo
-     se pose en biais par-dessus ; a la fin, la premiere revient droite, et on recommence. */
-  var stackEl = document.createElement('div');
-  stackEl.id = 'visuel-stack';
-  visuel.insertBefore(stackEl, visuel.querySelector('.logo-visuel'));
-  var stackTimer = null, stackStep = 0, stackZ = 1;
-  function stopStack() {
-    clearTimeout(stackTimer); stackTimer = null; stackStep = 0; stackZ = 1;
-    stackEl.textContent = '';
-  }
-  function addLayer(cfg) {
-    var d = document.createElement('div');
-    d.className = 's-photo';
-    d.style.zIndex = ++stackZ;
-    if (cfg) {                                   // photo posee en biais
-      var im = document.createElement('img');
-      im.src = cfg.src; im.alt = '';
-      d.appendChild(im);
-      d.style.width = cfg.w + '%'; d.style.left = cfg.l + '%'; d.style.top = cfg.t + '%';
-      d.dataset.r = cfg.r;
-      d.style.transform = 'translate(36px, 28px) scale(.94) rotate(' + (cfg.r + 5) + 'deg)';
-    } else {                                     // la photo d'origine revient, droite, au format du cadre
-      d.classList.add('s-me');
-      d.style.backgroundImage = 'url(' + ABOUT.image + ')';
-      d.style.transform = 'scale(.97)';
-    }
-    stackEl.appendChild(d);
-    d.getBoundingClientRect();
-    d.classList.add('on');
-    d.style.transform = cfg ? 'rotate(' + cfg.r + 'deg)' : 'none';
-    return d;
-  }
-  function startStack() {
-    stopStack();
-    ABOUT.stack.forEach(function (c) { (new Image()).src = c.src; });
-    var n = ABOUT.stack.length;
-    function alive() { return visuel.dataset.about === '1' && visuel.classList.contains('on'); }
-    function next(delay, fn) {
-      stackTimer = setTimeout(function () { if (!alive()) { stopStack(); return; } fn(); }, delay);
-    }
-    // 2 s sur la photo d'origine, puis une nouvelle photo chaque seconde ; la photo d'origine
-    // revient par-dessus, reste 2 s, et la boucle d'une seconde recommence.
-    function photo() {
-      addLayer(ABOUT.stack[stackStep]); stackStep++;
-      if (stackStep < n) next(1000, photo); else next(1000, back);
-    }
-    function back() {
-      addLayer(null);
-      next(2000, function () { stackEl.textContent = ''; stackStep = 0; stackZ = 1; photo(); });
-    }
-    next(2000, photo);
-  }
-
-  function showVisuel(img, page) {
-    // page = true : on est sur la page About Me (la pile de photos tourne) ; au simple survol, la photo reste fixe
-    var isAbout = !!page && img === ABOUT.image && !!img;
-    visuel.dataset.about = isAbout ? '1' : '';
-    if (isAbout) { if (!stackTimer) startStack(); } else stopStack();
-    stage.classList.toggle('is-about-survol', img === ABOUT.image && !page);
+  function showVisuel(img) {
+    // Au simple survol d'About Me, la phrase d'accueil reste visible (seules les coordonnees s'effacent)
+    stage.classList.toggle('is-about-survol', img === ABOUT.image && !stage.classList.contains('is-projet'));
     visuelImg.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
     visuel.classList.toggle('photo', !!img);
     visuel.classList.add('on');
@@ -453,7 +391,8 @@
     if (p.link) pFull.href = p.link;
     function cred(l, ico, r) { return '<span class="cr"><span>' + l + '</span><span class="cr-mid">' + ico + '</span><span>' + r + '</span></span>'; }
     pBas.innerHTML = cred(c.label, arrowIco, 'KYWOSTUDIO') + cred('BY', starIco, 'CORENTIN PELLOUX FAGOT');
-    showVisuel(p.image, cat === 'about');
+    showVisuel(p.image);
+    stage.classList.toggle('is-about', cat === 'about');
     document.documentElement.classList.add('ouvert');
     window.scrollTo(0, 0);
     stage.classList.add('is-projet');
@@ -463,7 +402,7 @@
 
   function hideProject() {
     stopVideos();
-    visuel.dataset.about = ''; stopStack();
+    stage.classList.remove('is-about');
     document.documentElement.classList.remove('ouvert');
     window.scrollTo(0, 0);
     stage.classList.remove('is-projet');
