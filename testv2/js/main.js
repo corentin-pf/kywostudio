@@ -799,7 +799,7 @@
       if (!ac) ac = new Ctx();
       if (ac.state === 'suspended') ac.resume();
     }
-    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') unlock(); });
     window.addEventListener('keydown', unlock);
     function tone(freq, at, vol) {
       var o = ac.createOscillator(), g = ac.createGain();

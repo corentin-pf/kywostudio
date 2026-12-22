@@ -494,7 +494,7 @@ html.nograin .g-cell::after { display: none; }
     order: 2;
     width: auto;
     height: 46vw;                      /* la plus longue liste (7 projets) */
-    margin-top: 15vw;
+    margin-top: 31.5vw;                /* écart avec la phrase : le double */
   }
   #menu { position: absolute; left: 0; top: 0; width: auto; font-size: 3.7vw; line-height: 6.2vw; }
   .m-item { height: 6.2vw; white-space: nowrap; }
