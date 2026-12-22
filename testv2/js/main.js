@@ -24,9 +24,16 @@
   /* ---------------------------------------------------------------
      Mise à l'échelle de la scène 1920 x 1080
   --------------------------------------------------------------- */
+  var galerie = document.getElementById('galerie');
   function fit() {
-    var s = Math.min(window.innerWidth / STAGE_W, window.innerHeight / STAGE_H);
-    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var s = Math.min(vw / STAGE_W, vh / STAGE_H);
+    var oy = Math.max(0, (vh - STAGE_H * s) / 2);
+    // Plus large que 16/9 : la scène s'élargit, le texte reste à gauche et le visuel à droite
+    stage.style.width = Math.max(STAGE_W, vw / s) + 'px';
+    stage.style.transform = 'translate(0px,' + oy + 'px) scale(' + s + ')';
+    galerie.style.top = (oy + STAGE_H * s) + 'px';
+    galerie.style.setProperty('--u', s + 'px');
   }
   window.addEventListener('resize', fit);
   fit();
@@ -151,13 +158,17 @@
     interior: { label: 'INTERIOR DESIGN', projects: [] },
     graphic:  { label: 'GRAPHIC DESIGN',  projects: [] }
   };
+  var DATA = window.PROJECTS || { interior: [], graphic: [] };
   Object.keys(CATS).forEach(function (cat) {
-    for (var i = 1; i <= 8; i++) {
-      CATS[cat].projects.push({ title: 'PROJECT ' + i, text: LOREM, image: null });
-    }
+    DATA[cat].forEach(function (p) {
+      CATS[cat].projects.push({
+        title: p.title.toUpperCase(),
+        text: p.text, meta: p.meta, image: p.cover, images: p.images
+      });
+    });
   });
 
-  var ABOUT = { title: 'ABOUT ME', label: 'ABOUT ME', text: LOREM, image: null };
+  var ABOUT = { title: 'ABOUT ME', label: 'ABOUT ME', text: [LOREM], meta: [], image: null, images: [] };
   var listEls = {};
   Object.keys(CATS).forEach(function (cat) {
     var ul = document.createElement('ul');
@@ -189,8 +200,8 @@
       b.setAttribute('aria-expanded', b.dataset.cat === cat && !!CATS[cat] ? 'true' : 'false');
     });
     Object.keys(listEls).forEach(function (c) { listEls[c].classList.toggle('on', c === cat); });
-    if (!cat || !CATS[cat]) setProj(null);
-    if (cat === 'about') showVisuel(ABOUT.image);
+    if (cat === 'about') { setProj(null); showVisuel(ABOUT.image); }
+    else setProj(null);
   }
 
   function setProj(i) {
@@ -208,6 +219,7 @@
   /* Le grand visuel (rectangle blanc) accompagne le survol, puis reste sur la page ouverte */
   function showVisuel(img) {
     visuelImg.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
+    visuel.classList.toggle('photo', !!img);
     visuel.classList.add('on');
     stage.classList.add('is-survol');
   }
@@ -245,19 +257,61 @@
   var arrowIco = '<svg class="ico ico-arrow"><use href="#i-arrow"/></svg>';
   var starIco = '<svg class="ico ico-star"><use href="#i-star"/></svg>';
 
+  var gTexte = document.getElementById('g-texte');
+  var gMeta = document.getElementById('g-meta');
+  var gGrille = document.getElementById('g-grille');
+  var HERO_MAX = 800;          // caractères de texte gardés dans l'écran d'ouverture
+
+  function paragraphs(el, list) {
+    el.textContent = '';
+    list.forEach(function (t) {
+      var p = document.createElement('p');
+      p.textContent = t.toUpperCase();
+      el.appendChild(p);
+    });
+  }
+
+  var imgObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(function (ents) {
+    ents.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('on'); imgObserver.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+
   function showProject(cat, i) {
     var c = cat === 'about' ? ABOUT : CATS[cat], p = cat === 'about' ? ABOUT : c.projects[i];
+    // Écran d'ouverture : titre + début du texte. Le reste passe sous le rectangle.
+    var hero = [], rest = [], n = 0;
+    p.text.forEach(function (t) {
+      if (!hero.length || (!rest.length && n + t.length <= HERO_MAX)) { hero.push(t); n += t.length; }
+      else rest.push(t);
+    });
     pTitre.textContent = p.title;
-    pCorps.textContent = p.text;
+    paragraphs(pCorps, hero);
+    paragraphs(gTexte, rest);
+    gMeta.innerHTML = (p.meta || []).map(function (m) {
+      return m.toUpperCase().replace(/&/g, '&amp;');
+    }).join('<br>');
+    gGrille.textContent = '';
+    (p.images || []).forEach(function (im) {
+      var el = document.createElement('img');
+      el.className = 'g-img';
+      el.src = im.src; el.width = im.w; el.height = im.h; el.alt = '';
+      el.loading = 'lazy'; el.decoding = 'async';
+      gGrille.appendChild(el);
+      if (imgObserver) imgObserver.observe(el); else el.classList.add('on');
+    });
     pBas.innerHTML = c.label + ' ' + arrowIco + 'KYWOSTUDIO<br>BY ' + starIco + ' CORENTIN PELLOUX FAGOT';
-    visuelImg.style.backgroundImage = p.image ? 'url(' + p.image + ')' : 'none';
-    visuel.classList.add('on');
+    showVisuel(p.image);
+    document.documentElement.classList.add('ouvert');
+    window.scrollTo(0, 0);
     stage.classList.add('is-projet');
     projet.classList.add('on');
     document.title = p.title + ' | KYWO Studio';
   }
 
   function hideProject() {
+    document.documentElement.classList.remove('ouvert');
+    window.scrollTo(0, 0);
     stage.classList.remove('is-projet');
     projet.classList.remove('on');
     curCat = null;
@@ -274,11 +328,13 @@
   }
   window.addEventListener('hashchange', route);
 
-  document.getElementById('p-home').addEventListener('click', function (e) {
+  function retour(e) {
     e.preventDefault();
     if (location.hash) history.back();
     else hideProject();
-  });
+  }
+  document.getElementById('p-home').addEventListener('click', retour);
+  document.getElementById('g-retour').addEventListener('click', retour);
 
   /* ---------------------------------------------------------------
      Séquence d'intro

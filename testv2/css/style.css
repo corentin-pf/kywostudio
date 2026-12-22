@@ -16,6 +16,9 @@ html, body {
   overflow: hidden;
   background: var(--bleu);
 }
+/* Page projet ouverte : la fenêtre défile (hero puis grille de photos) */
+html.ouvert { overflow-x: hidden; overflow-y: auto; }
+html.ouvert body { height: auto; min-height: 100%; overflow: visible; }
 
 body {
   font-family: var(--police);
@@ -43,12 +46,11 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 /* ---------- Scène ---------- */
 #stage {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 1920px;
+  left: 0;
+  top: 0;
+  width: 1920px;       /* élargie par js/main.js sur les écrans plus larges que 16/9 */
   height: 1080px;
-  transform: translate(-50%, -50%);
-  transform-origin: 50% 50%;
+  transform-origin: 0 0;
 }
 
 /* ---------- Phrase d'accueil (mots animés) ---------- */
@@ -85,7 +87,7 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 
 #contact {
   position: absolute;
-  left: 1350.5px;
+  right: 53.4px;
   top: 920px;
   width: 516.6px;
   font-style: normal;
@@ -165,7 +167,7 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 /* ---------- Grand visuel ---------- */
 #visuel {
   position: absolute;
-  left: 1057.46px;
+  right: 99.73px;
   top: 99.73px;
   width: 762.8px;
   height: 880.54px;
@@ -175,6 +177,7 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
   transition: opacity .5s ease;
 }
 #visuel.on { opacity: 1; }
+#visuel.photo .logo-visuel { opacity: 0; }
 #visuel-img {
   position: absolute;
   inset: 0;
@@ -182,6 +185,7 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
   background-position: center;
 }
 .logo-visuel {
+  transition: opacity .3s ease;
   position: absolute;
   left: 648.14px;
   top: 814.34px;
@@ -210,6 +214,7 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
   font-weight: 400;
 }
 #p-titre { font-size: inherit; font-weight: inherit; }
+#p-corps p + p { margin-top: 33.6px; }
 #p-bas {
   position: absolute;
   left: 540px;
@@ -237,6 +242,42 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 #stage.is-projet #words,
 #stage.is-projet #contact,
 #stage.is-projet #hub { opacity: 0; pointer-events: none; }
+
+/* ---------- Suite de la page projet : détails + grille de photos ---------- */
+#galerie {
+  --u: 1px;                       /* 1 px de la scène, fixé par js/main.js */
+  position: absolute;
+  left: 0; right: 0;
+  display: none;
+  padding: calc(60 * var(--u)) calc(100 * var(--u)) calc(160 * var(--u)) calc(93 * var(--u));
+  font-size: calc(28 * var(--u));
+  line-height: calc(33.6 * var(--u));
+}
+html.ouvert #galerie { display: block; }
+.g-details { width: calc(775 * var(--u)); margin-bottom: calc(120 * var(--u)); }
+.g-details p + p { margin-top: calc(33.6 * var(--u)); }
+.g-details .g-meta { margin-top: calc(67.2 * var(--u)); }
+.g-grille {
+  columns: 2;
+  column-gap: calc(14 * var(--u));
+}
+.g-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 calc(14 * var(--u));
+  break-inside: avoid;
+  background: rgba(255, 255, 255, .08);
+  opacity: 0;
+  transition: opacity .9s ease;
+}
+.g-img.on { opacity: 1; }
+.g-retour {
+  display: inline-block;
+  margin-top: calc(120 * var(--u));
+  transition: opacity .3s ease;
+}
+.g-retour:hover { opacity: .5; }
 
 /* ---------- Grain vidéo ---------- */
 #grain {

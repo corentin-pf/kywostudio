@@ -56,7 +56,7 @@
     <section id="projet" aria-live="polite">
       <div id="p-texte">
         <h2 id="p-titre"></h2>
-        <p id="p-corps"></p>
+        <div id="p-corps"></div>
       </div>
       <p id="p-bas"></p>
       <a id="p-home" href="#" aria-label="KYWO Studio, back to the menu"><svg><use href="#logo-home"/></svg></a>
@@ -64,8 +64,16 @@
 
   </main>
 
+  <!-- Suite de la page projet : détails, puis photos en deux colonnes -->
+  <section id="galerie" aria-label="Project details and images">
+    <div class="g-details"><div id="g-texte"></div><p id="g-meta" class="g-meta"></p></div>
+    <div id="g-grille" class="g-grille"></div>
+    <a id="g-retour" class="g-retour" href="#">&larr; BACK TO MENU</a>
+  </section>
+
   <div id="grain" aria-hidden="true"></div>
 
+  <script src="js/projects.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
