@@ -74,7 +74,7 @@ window.PROJECTS = {
    "text": [
     "A school project: a hybrid café-grocery built around a large central table for creatives to meet and work together. An open space split between a sober zone for focus and an expressive zone for interaction, with modular, contrasted materials."
    ],
-   "date": "",
+   "date": "APRIL 2026",
    "link": "https://drive.google.com/file/d/1kP-DNgP8sKYYna6MTFzQQXdCGK0R-LE6/view?usp=drive_link",
    "images": [
     {
@@ -182,7 +182,7 @@ window.PROJECTS = {
    "text": [
     "A three-week retail project with two classmates: building a concept imagined by another group while respecting its universe. It deepened my knowledge of ERP regulations, safety, fire prevention and accessibility, with a marketing approach to the concept."
    ],
-   "date": "",
+   "date": "SEPTEMBER 2025 - NOVEMBER 2025",
    "link": "https://drive.google.com/file/d/1B7ym2oK_lGWEjPKibhApAEM0UPwEClG1/view?usp=drive_link",
    "images": [
     {
@@ -224,7 +224,7 @@ window.PROJECTS = {
    "text": [
     "Second-year project: turning a former restaurant in Annecy into a large family villa. Generous double-height volumes, a colour-zoning concept for materials, and significant structural work (mezzanine, mixed roof, new openings)."
    ],
-   "date": "",
+   "date": "JANUARY 2025 - MAY 2025",
    "link": "https://drive.google.com/file/d/1kqSeHfeO5bd3-s1WlNQ1o_Gpj35acgpG/view?usp=drive_link",
    "images": [
     {
@@ -272,7 +272,7 @@ window.PROJECTS = {
    "text": [
     "A second-year competition project: merging two attic studios into one optimised student apartment. Sloped ceilings and roof windows meet a bold, graphic universe inspired by Zyva Studio, with vivid colours and colour zoning."
    ],
-   "date": "",
+   "date": "SEPTEMBER 2024 - DECEMBER 2024",
    "link": "https://drive.google.com/file/d/1DLE1LwqdgspKGiJaiXYcdCuzJAhGwK5u/view?usp=drive_link",
    "images": [
     {
