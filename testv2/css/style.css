@@ -289,7 +289,7 @@ html.ouvert #p-home:hover { opacity: .5; }
   position: absolute;
   left: 0; right: 0;
   display: none;
-  padding: calc(40 * var(--u)) calc(100 * var(--u)) calc(160 * var(--u)) calc(93 * var(--u));
+  padding: calc(40 * var(--u)) calc(100 * var(--u)) calc(30 * var(--u)) calc(93 * var(--u));
   font-size: calc(28 * var(--u));
   line-height: calc(33.6 * var(--u));
 }
@@ -357,6 +357,82 @@ html.nograin .g-cell::after { display: none; }
   transition: opacity .9s ease;
 }
 .g-img.on { opacity: 1; }
+
+/* ---------- « Next project », en bas à droite à la fin de chaque projet (mêmes proportions que « Full project ») ---------- */
+#g-next {
+  display: block;
+  position: relative;
+  width: 4.679em;
+  height: 1.796em;
+  line-height: 1.039em;
+  margin: calc(90 * var(--u)) 0 0 auto;
+  transition: opacity .3s ease;
+}
+#g-next[hidden] { display: none; }
+#g-next:hover { opacity: .5; }
+#g-next:focus-visible { outline: 1px solid var(--blanc); outline-offset: 5px; }
+#g-next .pf-arrow { width: .764em; height: .754em; }
+#g-next .pf-full { top: -.171em; }
+#g-next .pf-project { top: .868em; }
+
+/* ---------- About Me : coordonnées avec Instagram et LinkedIn ---------- */
+.c-saut { margin-top: 35px; }
+.ac-desk {
+  position: absolute;
+  font-style: normal;
+  font-size: 28px;
+  line-height: 35px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease, visibility .5s;
+}
+#ac-survol { right: 913px; bottom: 93px; width: 516.6px; }        /* au survol : à gauche de la photo */
+#ac-photo  { right: 129.73px; bottom: 122px; width: 702.8px; }    /* page About Me : sur la photo, 30 px de marge */
+#ac-voile {
+  position: absolute;
+  right: 99.73px; bottom: 99.73px;
+  width: 762.8px; height: 380px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.62) 45%, rgba(0,0,0,.72));
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+#stage.is-about-survol:not(.is-projet) #ac-survol,
+#stage.is-about.is-projet #ac-photo { opacity: 1; visibility: visible; }
+#stage.is-about.is-projet #ac-voile { opacity: 1; }
+
+/* ---------- Bloc « by Corentin » cliquable sur About Me ---------- */
+#stage.is-about #p-bas { cursor: pointer; transition: opacity .3s ease; }
+#stage.is-about #p-bas:hover { opacity: .5; }
+#p-bas:focus-visible { outline: 1px solid var(--blanc); outline-offset: 5px; }
+
+/* ---------- Fenêtre « About me + CV » ---------- */
+#cvpop {
+  position: fixed; inset: 0; z-index: 200;
+  display: none;
+  overflow-y: auto;
+  background: rgba(0, 0, 40, .86);
+}
+#cvpop.on { display: flex; }
+.cv-pages { display: flex; gap: 32px; margin: auto; padding: 64px 24px 24px; }
+.cv-pages figure { width: min(calc(50vw - 40px), calc((100vh - 164px) * .7071)); }
+.cv-pages img { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 2263; background: #fff; }
+.cv-dl {
+  display: flex; align-items: center; justify-content: center;
+  width: 46px; height: 46px;
+  margin-top: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform .2s ease;
+}
+.cv-dl:hover { transform: scale(1.08); }
+.cv-dl svg { width: 24px; height: 24px; fill: none; stroke: var(--bleu); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cv-lang, .cv-back { position: fixed; top: 22px; z-index: 1; padding: 4px; font-size: 17px; letter-spacing: .02em; color: #fff; }
+.cv-lang { left: 24px; }
+.cv-lang span[data-l] { opacity: .45; }
+.cv-lang span[data-l].on { opacity: 1; }
+.cv-back { right: 24px; display: none; }
+html.cv-on, html.cv-on body { overflow: hidden; }
 
 /* ---------- About Me : bouton vidéo (ordinateur) et sa fenêtre ---------- */
 .about-btn {
@@ -581,7 +657,7 @@ html.nograin .g-cell::after { display: none; }
   #stage.is-about #p-texte { order: 3; margin-top: 3.5vw; }
 
   /* --- Photos : une colonne --- */
-  #galerie { position: static; padding: 3.5vw var(--m) 28vw; }
+  #galerie { position: static; padding: 3.5vw var(--m) 4vw; }
   html.page-about #galerie { display: none; }
   .g-grille { gap: 3.5vw; }
   .g-row, .g-row.third { grid-template-columns: 1fr; gap: 3.5vw; }
@@ -604,6 +680,18 @@ html.nograin .g-cell::after { display: none; }
   #legal a { color: inherit; text-decoration: none; }
   #legal-back { padding: 0; font: inherit; color: inherit; }
   html.legal-on, html.legal-on body { overflow: hidden; }
+
+  .ac-desk, #ac-voile { display: none; }
+  .c-saut { margin-top: 1.3em; }
+  #g-next { font-size: 3.7vw; margin-top: 9vw; }
+  #galerie { padding-bottom: 4vw; }
+  .cv-pages { flex-direction: column; align-items: center; gap: 8vw; padding: 70px var(--m) 30px; margin: 0 auto; }
+  .cv-pages figure { width: 100%; }
+  #cvpop { background: rgba(0, 0, 40, .96); }
+  .cv-back { display: block; }
+  .cv-lang { left: var(--m); }
+  .cv-back { right: var(--m); }
+  .cv-lang, .cv-back { top: 14px; padding: 8px 10px; background: rgba(0, 0, 40, .85); }
 
   #p-home { left: var(--m); bottom: 4vw; width: 25vw; height: 6.8vw; }
   #p-home::before { content: ''; position: absolute; inset: -4vw -4vw; }

@@ -172,10 +172,25 @@
     graphic:  { label: 'GRAPHIC DESIGN',  projects: [] }
   };
   var DATA = window.PROJECTS || { interior: [], graphic: [] };
+  // Adresses lisibles : #interior-design/crossing-blue, #graphic-design/casino-royale
+  function slugify(t) {
+    return t.toLowerCase().replace(/ø/g, 'o').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  function adresse(cat, i) { return '#' + cat + '-design/' + CATS[cat].projects[i].slug; }
+  function lireAdresse() {                       // l'adresse affichee -> { cat, i } ou null
+    if (location.hash === '#about') return { cat: 'about', i: 0 };
+    var m = /^#(interior|graphic)-design\/([a-z0-9-]+)$/.exec(location.hash);
+    if (!m) return null;
+    for (var i = 0; i < CATS[m[1]].projects.length; i++) {
+      if (CATS[m[1]].projects[i].slug === m[2]) return { cat: m[1], i: i };
+    }
+    return null;
+  }
   Object.keys(CATS).forEach(function (cat) {
     DATA[cat].forEach(function (p) {
       CATS[cat].projects.push({
-        title: p.title.toUpperCase(),
+        title: p.title.toUpperCase(), slug: slugify(p.title), alt: p.alt,
         text: p.text, date: p.date, link: p.link, image: p.cover, images: p.images
       });
     });
@@ -188,7 +203,7 @@
       "Interior architecture is my main field, but graphic design matters just as much to the way I work. I care about the identity of a project, its composition, colours and storytelling as much as its space, from the room itself to the image that represents it. As a freelance designer, I also create branding and digital products with minimal aesthetics, strong typography and structured layouts.",
       "I'm a true jack of all trades of design: 3D, rendering, video editing, retouching, UI/UX and art direction. My goal is simple: projects with a strong identity, a unique visual language and a story to tell."
     ],
-    meta: [], image: 'assets/about/1.jpg', images: []
+    meta: [], image: 'assets/about/1.jpg', alt: 'Portrait of Corentin Pelloux Fagot in a black suit and bow tie, with the words That\'s me', images: []
   };
   var listEls = {};
   Object.keys(CATS).forEach(function (cat) {
@@ -198,7 +213,7 @@
     CATS[cat].projects.forEach(function (p, i) {
       var li = document.createElement('li');
       var a = document.createElement('a');
-      a.href = '#' + cat + '-' + (i + 1);
+      a.href = adresse(cat, i);
       a.textContent = p.title;
       a.dataset.i = i;
       li.appendChild(a);
@@ -207,6 +222,28 @@
     lists.appendChild(ul);
     listEls[cat] = ul;
   });
+
+  /* ---------------------------------------------------------------
+     Coordonnees avec Instagram et LinkedIn (About Me : au survol, sur la photo, et sur telephone)
+  --------------------------------------------------------------- */
+  function blocContact(cls) {
+    var co = contact.cloneNode(true);
+    co.removeAttribute('id'); co.className = cls;
+    [['INSTA', '@KYWOSTUDIO', 'https://www.instagram.com/kywostudio'],
+     ['LNKD', 'CORENTIN PELLOUX FAGOT', 'https://www.linkedin.com/in/corentin-pelloux-fagot-2a6111330/']].forEach(function (r, n) {
+      var a = document.createElement('a');
+      a.className = 'c-ligne' + (n ? '' : ' c-saut');
+      a.href = r[2]; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<span>' + r[0] + '</span><span class="c-val"><svg class="ico ico-arrow"><use href="#i-arrow"/></svg>' + r[1] + '</span>';
+      co.appendChild(a);
+    });
+    return co;
+  }
+  var acSurvol = blocContact('ac-desk'), acPhoto = blocContact('ac-desk');
+  acSurvol.id = 'ac-survol'; acPhoto.id = 'ac-photo';
+  var acVoile = document.createElement('div');        // ombre en bas de la photo : le texte reste lisible sur la carte blanche
+  acVoile.id = 'ac-voile';
+  stage.appendChild(acVoile); stage.appendChild(acSurvol); stage.appendChild(acPhoto);
 
   /* ---------------------------------------------------------------
      Rollover du menu
@@ -221,7 +258,7 @@
       b.setAttribute('aria-expanded', b.dataset.cat === cat && !!CATS[cat] ? 'true' : 'false');
     });
     Object.keys(listEls).forEach(function (c) { listEls[c].classList.toggle('on', c === cat); });
-    if (cat === 'about') { setProj(null); if (!isMob()) showVisuel(ABOUT.image); }
+    if (cat === 'about') { setProj(null); if (!isMob()) showVisuel(ABOUT.image, ABOUT.alt); }
     else setProj(null);
   }
 
@@ -233,12 +270,15 @@
       });
     });
     var survol = i !== null && !!curCat && !!CATS[curCat] && !isMob();
-    if (survol) showVisuel(CATS[curCat].projects[i].image);
+    if (survol) showVisuel(CATS[curCat].projects[i].image, CATS[curCat].projects[i].alt);
     else if (curCat !== 'about' || isMob()) hideVisuel();
   }
 
   /* Le grand visuel (rectangle blanc) accompagne le survol, puis reste sur la page ouverte */
-  function showVisuel(img) {
+  function showVisuel(img, alt) {
+    visuel.removeAttribute('aria-hidden');
+    visuel.setAttribute('role', 'img');
+    visuel.setAttribute('aria-label', alt || '');
     // Au simple survol d'About Me, la phrase d'accueil reste visible (seules les coordonnees s'effacent)
     stage.classList.toggle('is-about-survol', img === ABOUT.image && !stage.classList.contains('is-projet'));
     visuelImg.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
@@ -260,11 +300,16 @@
     b.addEventListener('mouseenter', function () { if (!isMob()) setCat(b.dataset.cat); });
     b.addEventListener('focus', function () { if (!isMob()) setCat(b.dataset.cat); });
   });
-  hub.addEventListener('mouseenter', function () { clearTimeout(leaveTimer); });
-  hub.addEventListener('mouseleave', function () {
-    if (isMob()) return;
+  function reste() { clearTimeout(leaveTimer); }
+  function part() {
+    if (isMob() || stage.classList.contains('is-projet')) return;
     clearTimeout(leaveTimer);
-    leaveTimer = setTimeout(function () { setCat(null); }, 120);
+    // About Me : on laisse le temps d'aller cliquer sur les coordonnees
+    leaveTimer = setTimeout(function () { setCat(null); }, curCat === 'about' ? 700 : 120);
+  }
+  [hub, acSurvol].forEach(function (el) {
+    el.addEventListener('mouseenter', reste);
+    el.addEventListener('mouseleave', part);
   });
   mobileQuery.addEventListener ? mobileQuery.addEventListener('change', fit) : mobileQuery.addListener(fit);
   lists.addEventListener('mouseover', function (e) {
@@ -288,6 +333,7 @@
   var starIco = '<svg class="ico ico-star"><use href="#i-star"/></svg>';
 
   var gGrille = document.getElementById('g-grille');
+  var gNext = document.getElementById('g-next');
 
   /* Mentions légales (ouvertes depuis About Me sur téléphone) */
   var legal = document.getElementById('legal');
@@ -332,6 +378,52 @@
     var b = box.querySelector('.g-son'); if (b) b.remove();
     vvid = null;
   }
+  /* Fenetre « About me + CV » : deux pages A4, en francais a l'ouverture, bouton FR / ENG, telechargement */
+  var cvpop = null, cvLang = 'fr';
+  var CV_PAGES = [
+    { f: 'about', fr: 'About Me (FR)', en: 'About Me (EN)', alt: { fr: 'Page de présentation de Corentin Pelloux Fagot', en: 'About me page of Corentin Pelloux Fagot' } },
+    { f: 'cv', fr: 'CV (FR)', en: 'Resume (EN)', alt: { fr: 'CV de Corentin Pelloux Fagot', en: 'Resume of Corentin Pelloux Fagot' } }
+  ];
+  function cvLangue(l) {
+    cvLang = l;
+    [].forEach.call(cvpop.querySelectorAll('figure'), function (fig, n) {
+      var d = CV_PAGES[n], base = 'assets/cv/' + d.f + '-' + l;
+      var img = fig.querySelector('img'), a = fig.querySelector('a');
+      img.src = base + '.webp'; img.alt = d.alt[l];
+      a.href = base + '.pdf'; a.download = 'Corentin Pelloux Fagot - ' + d[l] + '.pdf';
+      a.setAttribute('aria-label', 'Download ' + d[l]);
+    });
+    [].forEach.call(cvpop.querySelectorAll('.cv-lang span[data-l]'), function (s) { s.classList.toggle('on', s.dataset.l === l); });
+  }
+  function openCV() {
+    if (!cvpop) {
+      cvpop = document.createElement('div');
+      cvpop.id = 'cvpop';
+      cvpop.setAttribute('role', 'dialog'); cvpop.setAttribute('aria-label', 'About me and resume');
+      var fig = '<figure><img width="1600" height="2263" alt=""><a class="cv-dl" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></a></figure>';
+      cvpop.innerHTML = '<button type="button" class="cv-lang" aria-label="Switch language, French or English"><span data-l="fr">FR</span> / <span data-l="en">ENG</span></button>'
+        + '<button type="button" class="cv-back"><svg class="ico ico-arrow legal-arrow" aria-hidden="true"><use href="#i-arrow"/></svg>BACK</button>'
+        + '<div class="cv-pages">' + fig + fig + '</div>';
+      document.body.appendChild(cvpop);
+      cvpop.querySelector('.cv-lang').addEventListener('click', function () { cvLangue(cvLang === 'fr' ? 'en' : 'fr'); });
+      cvpop.querySelector('.cv-back').addEventListener('click', closeCV);
+      cvpop.addEventListener('click', function (e) { if (e.target === cvpop || e.target.className === 'cv-pages') closeCV(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCV(); });
+    }
+    cvLangue('fr');
+    cvpop.classList.add('on');
+    cvpop.scrollTop = 0;
+    document.documentElement.classList.add('cv-on');
+  }
+  function closeCV() {
+    if (cvpop) cvpop.classList.remove('on');
+    document.documentElement.classList.remove('cv-on');
+  }
+  pBas.addEventListener('click', function () { if (stage.classList.contains('is-about')) openCV(); });
+  pBas.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && stage.classList.contains('is-about')) { e.preventDefault(); openCV(); }
+  });
+
   var HERO_MAX = 900;          // caractères de texte gardés dans l'écran d'ouverture
 
   function paragraphs(el, list) {
@@ -422,8 +514,7 @@
     }
     // About Me sur téléphone : coordonnées en bas à droite, puis « Legal notice » tout en bas
     if (cat === 'about' && isMob()) {
-      var co = contact.cloneNode(true);
-      co.removeAttribute('id'); co.className = 'about-contact';
+      var co = blocContact('about-contact');
       var lg = document.createElement('button');
       lg.type = 'button'; lg.className = 'about-legal lg-btn'; lg.setAttribute('aria-label', 'Legal notice');
       lg.innerHTML = document.getElementById('legal-open').innerHTML;
@@ -461,12 +552,13 @@
         el.className = 'g-img';
         el.src = im.src; el.poster = im.poster; el.width = im.w; el.height = im.h;
         el.muted = true; el.loop = true; el.playsInline = true; el.preload = 'metadata';
+        el.setAttribute('aria-label', im.alt || '');
         el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
         if (im.sound) el.dataset.sound = '1';
       } else {
         el = document.createElement('img');
         el.className = 'g-img';
-        el.src = im.src; el.width = im.w; el.height = im.h; el.alt = '';
+        el.src = im.src; el.width = im.w; el.height = im.h; el.alt = im.alt || '';
         el.loading = 'lazy'; el.decoding = 'async';
       }
       var cell = document.createElement('div');
@@ -487,7 +579,14 @@
     if (p.link) pFull.href = p.link;
     function cred(l, ico, r) { return '<span class="cr"><span>' + l + '</span><span class="cr-mid">' + ico + '</span><span>' + r + '</span></span>'; }
     pBas.innerHTML = cred(c.label, arrowIco, 'KYWOSTUDIO') + cred('BY', starIco, 'CORENTIN PELLOUX FAGOT');
-    showVisuel(p.image);
+    showVisuel(p.image, p.alt);
+    // « Next project » : le suivant de la meme categorie, puis retour au premier
+    var suivant = cat !== 'about';
+    gNext.hidden = !suivant;
+    if (suivant) gNext.href = adresse(cat, (i + 1) % c.projects.length);
+    // About Me : le bloc de credits ouvre la fenetre « About me + CV »
+    if (cat === 'about') { pBas.setAttribute('role', 'button'); pBas.setAttribute('tabindex', '0'); pBas.setAttribute('aria-label', 'Open my about page and resume'); }
+    else { pBas.removeAttribute('role'); pBas.removeAttribute('tabindex'); pBas.removeAttribute('aria-label'); }
     stage.classList.toggle('is-about', cat === 'about');
     document.documentElement.classList.toggle('page-about', cat === 'about');
     document.documentElement.classList.add('ouvert');
@@ -500,6 +599,7 @@
   function hideProject() {
     closeLegal();
     closeVideo();
+    closeCV();
     stopVideos();
     pCorps.textContent = '';                         // retire la vidéo d'About Me (téléphone)
     stage.classList.remove('is-about');
@@ -515,14 +615,13 @@
   }
 
   function route() {
-    var m = /^#(interior|graphic)-(\d+)$/.exec(location.hash);
-    if (location.hash === '#about') showProject('about', 0);
-    else if (m && CATS[m[1]].projects[+m[2] - 1]) showProject(m[1], +m[2] - 1);
-    else hideProject();
+    var r = lireAdresse();
+    closeCV();
+    if (r) showProject(r.cat, r.i); else hideProject();
   }
   window.addEventListener('hashchange', route);
 
-  var cameDirect = /^#((interior|graphic)-\d+|about)$/.test(location.hash);   // page ouverte directement par son adresse
+  var cameDirect = !!lireAdresse();   // page ouverte directement par son adresse
   function retour(e) {
     e.preventDefault();
     if (location.hash && cameDirect) {               // pas d'historique du site : on revient au menu sans quitter le site
@@ -533,6 +632,8 @@
     else hideProject();
   }
   document.getElementById('p-home').addEventListener('click', retour);
+  // Projet suivant sans ajouter d'etape dans l'historique : le logo ramene toujours au menu
+  gNext.addEventListener('click', function (e) { e.preventDefault(); location.replace(gNext.getAttribute('href')); });
 
   /* ---------------------------------------------------------------
      Séquence d'intro
@@ -636,7 +737,7 @@
      Démarrage
   --------------------------------------------------------------- */
   var etat = params.get('e');
-  var hasRoute = /^#((interior|graphic)-\d+|about)$/.test(location.hash);
+  var hasRoute = !!lireAdresse();
 
   /* Téléphone : chaque mot / étoile / flèche de la phrase (#m-head) devient un élément mobile.
      Ils sont d'abord éparpillés au hasard sur la page, puis se regroupent à leur vraie place :
