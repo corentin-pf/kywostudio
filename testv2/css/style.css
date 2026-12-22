@@ -424,6 +424,11 @@ html.nograin .g-cell::after { display: none; }
     transition: opacity .8s ease;
   }
   #m-head .mh-a { display: flex; justify-content: space-between; white-space: nowrap; }
+  #m-head .mw { display: inline-block; opacity: 0; transition: opacity .6s ease; }
+  #m-head .mw.on { opacity: 1; }
+  #m-head .mw.gone { opacity: 0; transition: opacity .45s ease; }
+  #m-head .mw-extra { position: absolute; }
+  #m-head { position: relative; z-index: 5; }
   #m-head .mh-b { white-space: nowrap; }                       /* collé à la ligne du dessus : même interligne */
   #m-head .mh-c { margin-top: 1.22em; white-space: nowrap; }   /* interligne 2 fois plus grand */
   #m-head .ico-star { margin: 0 .15em; }
@@ -447,7 +452,7 @@ html.nograin .g-cell::after { display: none; }
     position: static;
     order: 3;
     width: 67vw;
-    margin: auto 0 8vw auto;
+    margin: auto 0 0 auto;
     padding-top: 12vw;
     font-size: 3.7vw;
     line-height: 1.3;
@@ -456,7 +461,8 @@ html.nograin .g-cell::after { display: none; }
   .c-ligne:nth-child(2) > span:first-child { margin-left: 0; }
 
   /* --- Page projet --- */
-  #stage.is-projet { min-height: 0; padding-top: 8vw; padding-bottom: 8vw; }
+  #stage:not(.is-projet) { padding-bottom: 6vw; }  /* coordonnées presque au bord du bas */
+  #stage.is-projet { min-height: 0; padding-top: 8vw; padding-bottom: 0; }
   #stage.is-about { padding-bottom: 40vw; }      /* de l'espace bleu sous le texte : le logo ne passe plus sur le texte */
   #stage.is-projet #m-head,
   #stage.is-projet #contact,
@@ -482,7 +488,7 @@ html.nograin .g-cell::after { display: none; }
     width: 100%;
     height: auto;
     aspect-ratio: 5 / 6;
-    margin-top: 7vw;
+    margin-top: 3.5vw;
     display: none;
   }
   #stage.is-projet #visuel { display: block; }
@@ -494,7 +500,7 @@ html.nograin .g-cell::after { display: none; }
     right: auto; top: auto;
     width: max-content;                /* comme sur ordinateur : la largeur du texte, aligné à gauche */
     align-self: flex-start;
-    margin-top: 7vw;
+    margin-top: 3.5vw;
     font-size: 3.7vw;
     line-height: 1.3;
   }
@@ -517,10 +523,10 @@ html.nograin .g-cell::after { display: none; }
   /* About Me : bloc crédits tout en haut, puis la photo, puis le texte */
   #stage.is-about #p-bas { order: 1; margin-top: 0; }
   #stage.is-about #visuel { order: 2; }
-  #stage.is-about #p-texte { order: 3; margin-top: 7vw; }
+  #stage.is-about #p-texte { order: 3; margin-top: 3.5vw; }
 
   /* --- Photos : une colonne --- */
-  #galerie { position: static; padding: 4vw var(--m) 28vw; }
+  #galerie { position: static; padding: 3.5vw var(--m) 28vw; }
   html.page-about #galerie { display: none; }
   .g-grille { gap: 3.5vw; }
   .g-row { grid-template-columns: 1fr; gap: 3.5vw; }

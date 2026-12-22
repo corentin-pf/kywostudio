@@ -458,11 +458,13 @@
   function wait(ms) { return Promise.race([sleep(ms), skipPromise]); }
 
   var introActive = false;
+  var MW = [];                 // mots de la phrase d'accueil sur téléphone (voir mobileWords)
   window.addEventListener('pointerdown', function () {
     if (!introActive || skipped) return;
     skipped = true;
     contact.classList.add('on');
     WORDS.forEach(function (w) { w.el.classList.add('on'); });
+    MW.forEach(function (w) { if (!w.extra) w.el.classList.add('on'); });
     skipResolve();
   });
   // Le rassemblement des mots garde toujours la même vitesse (clic ou non)
@@ -550,14 +552,99 @@
   var etat = params.get('e');
   var hasRoute = /^#((interior|graphic)-\d+|about)$/.test(location.hash);
 
+  /* Téléphone : chaque mot / étoile / flèche de la phrase (#m-head) devient un élément mobile.
+     Ils sont d'abord éparpillés au hasard sur la page, puis se regroupent à leur vraie place :
+     même animation que sur ordinateur, avec le vrai texte (aucun changement à la fin). */
+  var mhead = document.getElementById('m-head');
+  function mobileWords() {
+    if (MW.length) return;
+    function add(el, isNew) { el.classList.add('mw'); MW.push({ el: el, isNew: !!isNew, extra: false }); }
+    function walk(node, p) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var parts = n.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+          parts.forEach(function (s) {
+            if (!s) return;
+            if (/^\s+$/.test(s)) { frag.appendChild(document.createTextNode(s)); return; }
+            var sp = document.createElement('span'); sp.textContent = s; frag.appendChild(sp);
+            p.count = (p.count || 0) + 1;
+            add(sp, p.isC && p.count > 2);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.tagName.toLowerCase() === 'svg') {
+          add(n, false);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n, p);
+      });
+    }
+    Array.prototype.forEach.call(mhead.children, function (para) {
+      walk(para, { isC: para.classList.contains('mh-c') });
+    });
+    // une étoile et une flèche en trop : elles rejoignent les autres puis disparaissent
+    ['star', 'arrow'].forEach(function (k) {
+      var src = mhead.querySelector('svg use[href="#i-' + k + '"]').parentNode;
+      var c = src.cloneNode(true);
+      c.classList.add('mw-extra');
+      src.parentNode.insertBefore(c, src.nextSibling);
+      c.classList.add('mw');
+      MW.push({ el: c, isNew: false, extra: true });
+    });
+  }
+  function mwScatter() {
+    var W = window.innerWidth, H = Math.max(window.innerHeight, stage.offsetHeight), sy = window.scrollY;
+    MW.forEach(function (w) {
+      w.el.style.transform = '';
+      var r = w.el.getBoundingClientRect();
+      var x = 12 + Math.random() * Math.max(0, W - r.width - 24);
+      var y = 12 + Math.random() * Math.max(0, H - r.height - 24);
+      w.dx = x - r.left; w.dy = y - (r.top + sy);
+    });
+  }
+  function mwPlace(t) {
+    MW.forEach(function (w) { w.el.style.transform = t >= 1 ? '' : 'translate(' + (w.dx * (1 - t)) + 'px,' + (w.dy * (1 - t)) + 'px)'; });
+  }
+  function mwConverge(duration) {
+    return new Promise(function (resolve) {
+      var last = performance.now(), prog = 0, newShown = false, extrasGone = false;
+      function frame(now) {
+        prog += (now - last) / duration; last = now;
+        var t = Math.min(1, prog), e = ease(t);
+        mwPlace(e);
+        if (!extrasGone && t > .72) { extrasGone = true; MW.forEach(function (w) { if (w.extra) w.el.classList.add('gone'); }); }
+        if (!newShown && t > .68) {
+          newShown = true;
+          MW.filter(function (w) { return w.isNew; }).forEach(function (w, i) {
+            setTimeout(function () { w.el.classList.add('on'); }, i * 80);
+          });
+        }
+        if (t < 1) requestAnimationFrame(frame); else { mwPlace(1); resolve(); }
+      }
+      requestAnimationFrame(frame);
+    });
+  }
   async function introMobile() {
-    var mh = document.getElementById('m-head');
-    await sleep(500);  mh.classList.add('on');
-    await sleep(1000); contact.classList.add('on');
-    await sleep(900);  revealHub(true);
+    introActive = true;
+    mobileWords();
+    mhead.classList.add('on');
+    mwScatter(); mwPlace(0);
+    await wait(1000);
+    contact.classList.add('on');                      // le bloc de coordonnées apparaît d'un coup
+    await wait(1000);
+    var old = MW.filter(function (w) { return !w.isNew; });
+    if (!skipped) {
+      shuffle(old.slice()).forEach(function (w, i) {
+        setTimeout(function () { if (!skipped) w.el.classList.add(w.extra ? 'on' : 'on'); }, i * 110);
+      });
+    }
+    await wait(old.length * 110 + 600 + 2000);
+    await mwConverge(1600);
+    await wait(1000);
+    introActive = false;
+    revealHub(true);
   }
   function finalStateMobile() {
-    document.getElementById('m-head').classList.add('on');
+    mobileWords();
+    mhead.classList.add('on');
+    MW.forEach(function (w) { w.el.classList.add(w.extra ? 'gone' : 'on'); });
     contact.classList.add('on');
     revealHub(false);
   }
