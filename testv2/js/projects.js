@@ -241,21 +241,33 @@ window.PROJECTS = {
     },
     {
      "src": "assets/p/interior/prisme-urbain/03.jpg",
-     "w": 1252,
-     "h": 861,
-     "fmt": "half"
+     "w": 1400,
+     "h": 787,
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/prisme-urbain/04.jpg",
-     "w": 1400,
-     "h": 787,
-     "fmt": "half"
+     "w": 1252,
+     "h": 861,
+     "fmt": "full"
     },
     {
      "src": "assets/p/interior/prisme-urbain/05.jpg",
      "w": 1400,
      "h": 787,
      "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/prisme-urbain/06.jpg",
+     "w": 1500,
+     "h": 2000,
+     "fmt": "half"
+    },
+    {
+     "src": "assets/p/interior/prisme-urbain/07.jpg",
+     "w": 2000,
+     "h": 1125,
+     "fmt": "full"
     }
    ]
   },
