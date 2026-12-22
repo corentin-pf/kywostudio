@@ -393,6 +393,7 @@
     pBas.innerHTML = cred(c.label, arrowIco, 'KYWOSTUDIO') + cred('BY', starIco, 'CORENTIN PELLOUX FAGOT');
     showVisuel(p.image);
     stage.classList.toggle('is-about', cat === 'about');
+    document.documentElement.classList.toggle('page-about', cat === 'about');
     document.documentElement.classList.add('ouvert');
     window.scrollTo(0, 0);
     stage.classList.add('is-projet');
@@ -403,6 +404,7 @@
   function hideProject() {
     stopVideos();
     stage.classList.remove('is-about');
+    document.documentElement.classList.remove('page-about');
     document.documentElement.classList.remove('ouvert');
     window.scrollTo(0, 0);
     stage.classList.remove('is-projet');

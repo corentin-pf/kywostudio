@@ -294,6 +294,9 @@ html.ouvert #p-home:hover { opacity: .5; }
   line-height: calc(33.6 * var(--u));
 }
 html.ouvert #galerie { display: block; z-index: 101; }
+/* About Me : une seule page, pas de defilement */
+html.ouvert.page-about { overflow: hidden; }
+html.page-about #galerie { display: none; }
 .g-cell { position: relative; }
 .g-son {
   position: absolute;
