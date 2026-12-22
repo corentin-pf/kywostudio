@@ -294,6 +294,8 @@
   function openLegal() { legal.hidden = false; legal.scrollTop = 0; document.documentElement.classList.add('legal-on'); }
   function closeLegal() { legal.hidden = true; document.documentElement.classList.remove('legal-on'); }
   document.getElementById('legal-back').addEventListener('click', closeLegal);
+  document.getElementById('legal-open').addEventListener('click', openLegal);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLegal(); });
 
   /* Fenêtre vidéo (About Me, ordinateur) : 80 % de l'écran, lecture avec le son */
   var vpop = null, vvid = null;
