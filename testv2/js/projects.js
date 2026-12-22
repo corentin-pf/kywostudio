@@ -326,28 +326,22 @@ window.PROJECTS = {
    "link": "",
    "images": [
     {
-     "src": "assets/p/graphic/lyova/01.jpg",
+     "src": "assets/p/graphic/lyova/01.png",
      "w": 2000,
      "h": 1335,
-     "fmt": "half"
+     "fmt": "full"
     },
     {
      "src": "assets/p/graphic/lyova/02.jpg",
      "w": 2000,
-     "h": 1335,
-     "fmt": "half"
+     "h": 2000,
+     "fmt": "full"
     },
     {
      "src": "assets/p/graphic/lyova/03.jpg",
      "w": 2000,
      "h": 2000,
-     "fmt": "half"
-    },
-    {
-     "src": "assets/p/graphic/lyova/04.jpg",
-     "w": 2000,
-     "h": 2000,
-     "fmt": "half"
+     "fmt": "full"
     }
    ]
   },
