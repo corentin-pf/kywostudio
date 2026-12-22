@@ -307,7 +307,9 @@
     if (vpop.classList.contains('on')) return;
     var box = vpop.querySelector('.vbox');
     vvid = document.createElement('video');
-    vvid.src = bv.src; vvid.poster = bv.poster; vvid.loop = true; vvid.playsInline = true;
+    vvid.src = bv.src; vvid.poster = bv.poster; vvid.loop = false; vvid.playsInline = true;
+    vvid.addEventListener('ended', closeVideo);        // fin de la vidéo : la fenêtre se ferme
+    box.style.aspectRatio = bv.w + ' / ' + bv.h;
     box.insertBefore(vvid, box.firstChild);
     addSoundButton(box, vvid);
     vpop.classList.add('on');
@@ -408,10 +410,7 @@
       ab.type = 'button'; ab.className = 'about-btn';
       ab.setAttribute('aria-label', 'About me video');
       ab.innerHTML = '<span class="ab-1">ABOUT ME</span><span class="ab-2"><svg viewBox="0 0 83 82" aria-hidden="true"><path d="M4 82V4H83M4 4 80 80"/></svg><span>VIDEO</span></span>';
-      var hoverT;
-      ab.addEventListener('click', function () { clearTimeout(hoverT); openVideo(); });
-      ab.addEventListener('mouseenter', function () { hoverT = setTimeout(openVideo, 350); });
-      ab.addEventListener('mouseleave', function () { clearTimeout(hoverT); });
+      ab.addEventListener('click', openVideo);          // au clic seulement (le clic autorise aussi le son)
       pCorps.appendChild(ab);
     }
     // About Me sur téléphone : la vidéo de présentation (celle de Personal Branding) entre le 1er paragraphe et les suivants
