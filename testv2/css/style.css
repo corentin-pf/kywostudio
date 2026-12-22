@@ -404,6 +404,8 @@ html.nograin .g-cell::after { display: none; }
 }
 #legal[hidden] { display: none; }
 
+.legal-arrow { transform: scaleX(-1); margin: 0 .35em 0 0; }   /* la flèche du site, tournée vers la gauche */
+
 /* ---------- Grain vidéo ---------- */
 #grain {
   position: fixed;
@@ -584,7 +586,7 @@ html.nograin .g-cell::after { display: none; }
 
   /* --- Logo de retour --- */
   /* --- About Me : coordonnées et mentions légales --- */
-  .about-contact { width: 67vw; margin: 12vw 0 0 auto; font-style: normal; font-size: 3.7vw; line-height: 1.3; }
+  .about-contact { width: 76vw; margin: 12vw 0 0 auto; font-style: normal; font-size: inherit; line-height: inherit; }   /* même taille que le texte About Me */
   .about-legal { position: absolute; right: var(--m); bottom: 4vw; padding: 2vw 0; font: inherit; font-size: 2.6vw; line-height: 1; color: inherit; }
   #legal { position: fixed; inset: 0; z-index: 180; overflow-y: auto; padding: 8vw var(--m) 14vw; background: #0000ff; color: #fff; font-size: 3.7vw; line-height: 1.3; }
   #legal[hidden] { display: none; }
