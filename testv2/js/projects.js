@@ -8,7 +8,7 @@ window.PROJECTS = {
    "text": [
     "A 4th-year workshop project: a 500 m² ephemeral village for the LYØVA cycling festival in Lyon, designed in two days with three classmates. Plateaus linked by free paths, reusable timber structures and salvaged bike parts. I led the art direction and branding."
    ],
-   "date": "10 2026",
+   "date": "OCTOBER 2026",
    "images": [
     {
      "src": "assets/p/interior/lyova/01.jpg",
@@ -120,7 +120,7 @@ window.PROJECTS = {
    "text": [
     "My third-year signature project: a florist and fashion showroom in a 335 m² corner unit on rue de Rivoli, Paris. Three zones (flowers, fashion, exchange) around open volumes in brushed steel, concrete and electric blue. Includes the brand identity and the full technical study."
    ],
-   "date": "11 2025 - 04 2026",
+   "date": "NOVEMBER 2025 - APRIL 2026",
    "images": [
     {
      "src": "assets/p/interior/autum/01.jpg",
@@ -302,7 +302,7 @@ window.PROJECTS = {
    "text": [
     "An individual internship project at 3DInside: rebuilding a 3ds Max image in Twinmotion, then offering my own reinterpretation. A work on materials, lighting, composition and realistic rendering."
    ],
-   "date": "07 2025",
+   "date": "JULY 2025",
    "images": [
     {
      "src": "assets/p/interior/3dinside/01.jpg",
@@ -345,7 +345,7 @@ window.PROJECTS = {
    "text": [
     "Art direction and branding for LYØVA, an ephemeral cycling festival (4th-year workshop, 2026). A logo built on the letter Ø, a palette of three greens and a reworked IGN topographic grid as the signature motif."
    ],
-   "date": "10 2026",
+   "date": "OCTOBER 2026",
    "images": [
     {
      "src": "assets/p/graphic/lyova/01.jpg",
@@ -380,7 +380,7 @@ window.PROJECTS = {
    "text": [
     "Brand identity for Autum, a florist and fashion showroom imagined for an interior design project (2025/26). A clean, minimal layout that highlights the imagery, used to present the architectural boards."
    ],
-   "date": "11 2025 - 04 2026",
+   "date": "NOVEMBER 2025 - APRIL 2026",
    "images": [
     {
      "src": "assets/p/graphic/autum/01.jpg",
@@ -415,7 +415,7 @@ window.PROJECTS = {
    "text": [
     "Visual identity of the Casino Royale Gala 2026 for my school's student union (BDE CREAD): posters, social media, website graphics and printed decoration inspired by the movie."
    ],
-   "date": "02 2026",
+   "date": "FEBRUARY 2026",
    "images": [
     {
      "src": "assets/p/graphic/casino/01.jpg",
@@ -444,7 +444,7 @@ window.PROJECTS = {
    "text": [
     "My personal branding (2025/26): business cards, a portfolio magazine and the website of my interior design practice, in a flexible identity that stays consistent across every format."
    ],
-   "date": "09 2026",
+   "date": "SEPTEMBER 2026",
    "images": [
     {
      "src": "assets/p/graphic/branding/01.jpg",
@@ -473,7 +473,7 @@ window.PROJECTS = {
    "text": [
     "A Valentine's Day identity for the student union (BDE CREAD, 2026), centred on sensitivity and love: posters, social media and printed decoration for the school."
    ],
-   "date": "02 2026",
+   "date": "FEBRUARY 2026",
    "images": [
     {
      "src": "assets/p/graphic/st-valentin/01.jpg",
@@ -531,7 +531,7 @@ window.PROJECTS = {
    "text": [
     "A modern version of the CREAD school logo for a welcome day for first-year students (2026): stickers, reusable cups, event signage and wayfinding, in a Gen Z, sharing-oriented spirit."
    ],
-   "date": "04 2026",
+   "date": "APRIL 2026",
    "images": [
     {
      "src": "assets/p/graphic/welcome/01.jpg",
