@@ -7,6 +7,7 @@
   <title>KYWO Studio</title>
   <meta name="description" content="KYWO Studio, interior design and graphic design by Corentin Pelloux Fagot. Open since 2023.">
   <meta name="theme-color" content="#0000ff">
+  <meta name="format-detection" content="telephone=no">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,6 +26,12 @@
 
     <h1 class="sr-only">KYWO Studio, interior design and graphic design</h1>
     <p class="sr-only">The 2027 star arrow KYWO Studio is open. Interior design star graphic design arrow and more. Since 2023 and for how much long?</p>
+
+    <!-- Version téléphone : la phrase d'accueil en texte simple (cachée sur ordinateur) -->
+    <div id="m-head" class="fondu-bloc" aria-hidden="true">
+      <p>THE 2027 <svg class="ico ico-star"><use href="#i-star"/></svg> <svg class="ico ico-arrow"><use href="#i-arrow"/></svg>KYWO STUDIO IS OPEN</p>
+      <p>INTERIOR DESIGN <svg class="ico ico-star"><use href="#i-star"/></svg> GRAPHIC DESIGN <svg class="ico ico-arrow"><use href="#i-arrow"/></svg>AND MORE SINCE 2023 AND FOR HOW MUCH LONG ?</p>
+    </div>
 
     <!-- Phrase d'accueil : les mots sont créés par js/main.js -->
     <svg id="words" viewBox="0 0 1920 1080" aria-hidden="true"></svg>

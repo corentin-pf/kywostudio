@@ -25,7 +25,15 @@
      Mise à l'échelle de la scène 1920 x 1080
   --------------------------------------------------------------- */
   var galerie = document.getElementById('galerie');
+  var mobileQuery = window.matchMedia('(max-width: 820px)');
+  function isMob() { return mobileQuery.matches; }
   function fit() {
+    document.documentElement.classList.toggle('mobile', isMob());
+    if (isMob()) {                                   // téléphone : mise en page fluide, pas de scène 1920 x 1080
+      stage.style.width = ''; stage.style.transform = ''; galerie.style.top = '';
+      document.documentElement.style.setProperty('--u', '1px');
+      return;
+    }
     var vw = window.innerWidth, vh = window.innerHeight;
     var s = Math.min(vw / STAGE_W, vh / STAGE_H);
     var oy = Math.max(0, (vh - STAGE_H * s) / 2);
@@ -213,7 +221,7 @@
       b.setAttribute('aria-expanded', b.dataset.cat === cat && !!CATS[cat] ? 'true' : 'false');
     });
     Object.keys(listEls).forEach(function (c) { listEls[c].classList.toggle('on', c === cat); });
-    if (cat === 'about') { setProj(null); showVisuel(ABOUT.image); }
+    if (cat === 'about') { setProj(null); if (!isMob()) showVisuel(ABOUT.image); }
     else setProj(null);
   }
 
@@ -224,9 +232,9 @@
         a.classList.toggle('dim', i !== null && n !== i);
       });
     });
-    var survol = i !== null && !!curCat && !!CATS[curCat];
+    var survol = i !== null && !!curCat && !!CATS[curCat] && !isMob();
     if (survol) showVisuel(CATS[curCat].projects[i].image);
-    else if (curCat !== 'about') hideVisuel();
+    else if (curCat !== 'about' || isMob()) hideVisuel();
   }
 
   /* Le grand visuel (rectangle blanc) accompagne le survol, puis reste sur la page ouverte */
@@ -245,15 +253,31 @@
   }
 
   items.forEach(function (b) {
-    if (b.dataset.cat === 'about') b.addEventListener('click', function () { location.hash = 'about'; });
-    b.addEventListener('mouseenter', function () { setCat(b.dataset.cat); });
-    b.addEventListener('focus', function () { setCat(b.dataset.cat); });
+    b.addEventListener('click', function () {
+      if (b.dataset.cat === 'about') { location.hash = 'about'; return; }
+      if (isMob()) setCat(curCat === b.dataset.cat ? null : b.dataset.cat);   // téléphone : on touche pour ouvrir / fermer la liste
+    });
+    b.addEventListener('mouseenter', function () { if (!isMob()) setCat(b.dataset.cat); });
+    b.addEventListener('focus', function () { if (!isMob()) setCat(b.dataset.cat); });
   });
   hub.addEventListener('mouseenter', function () { clearTimeout(leaveTimer); });
   hub.addEventListener('mouseleave', function () {
+    if (isMob()) return;
     clearTimeout(leaveTimer);
     leaveTimer = setTimeout(function () { setCat(null); }, 120);
   });
+  // Téléphone : chaque liste de projets se glisse juste sous son bouton (accordéon)
+  function placeLists() {
+    items.forEach(function (b) {
+      var ul = listEls[b.dataset.cat];
+      if (!ul) return;
+      if (isMob()) b.parentNode.insertBefore(ul, b.nextSibling);
+      else lists.appendChild(ul);
+    });
+  }
+  placeLists();
+  (mobileQuery.addEventListener ? mobileQuery.addEventListener('change', function () { fit(); placeLists(); })
+                                : mobileQuery.addListener(function () { fit(); placeLists(); }));
   lists.addEventListener('mouseover', function (e) {
     var a = e.target.closest('a');
     if (a) setProj(+a.dataset.i);
@@ -423,9 +447,14 @@
   }
   window.addEventListener('hashchange', route);
 
+  var cameDirect = /^#((interior|graphic)-\d+|about)$/.test(location.hash);   // page ouverte directement par son adresse
   function retour(e) {
     e.preventDefault();
-    if (location.hash) history.back();
+    if (location.hash && cameDirect) {               // pas d'historique du site : on revient au menu sans quitter le site
+      cameDirect = false;
+      history.replaceState(null, '', location.pathname + location.search);
+      hideProject();
+    } else if (location.hash) history.back();
     else hideProject();
   }
   document.getElementById('p-home').addEventListener('click', retour);
@@ -532,7 +561,22 @@
   var etat = params.get('e');
   var hasRoute = /^#((interior|graphic)-\d+|about)$/.test(location.hash);
 
-  if (etat === 'scattered') {
+  async function introMobile() {
+    var mh = document.getElementById('m-head');
+    await sleep(500);  mh.classList.add('on');
+    await sleep(1000); contact.classList.add('on');
+    await sleep(900);  revealHub(true);
+  }
+  function finalStateMobile() {
+    document.getElementById('m-head').classList.add('on');
+    contact.classList.add('on');
+    revealHub(false);
+  }
+
+  if (isMob() && !etat) {
+    if (hasRoute || params.has('skip') || reduce) { finalStateMobile(); if (hasRoute) route(); }
+    else introMobile();
+  } else if (etat === 'scattered') {
     placeScattered();
     contact.classList.add('on');
     WORDS.forEach(function (w) { w.el.classList.add('on'); });

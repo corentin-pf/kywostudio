@@ -78,7 +78,7 @@ window.PROJECTS = {
    "link": "https://drive.google.com/file/d/1kP-DNgP8sKYYna6MTFzQQXdCGK0R-LE6/view?usp=drive_link",
    "images": [
     {
-     "src": "assets/p/interior/designwus/01.png",
+     "src": "assets/p/interior/designwus/01.webp",
      "w": 1400,
      "h": 1133,
      "fmt": "full"
@@ -326,7 +326,7 @@ window.PROJECTS = {
    "link": "https://kywostudio.com/graphisme/work/lyova/",
    "images": [
     {
-     "src": "assets/p/graphic/lyova/01.png",
+     "src": "assets/p/graphic/lyova/01.webp",
      "w": 2000,
      "h": 1335,
      "fmt": "full"
@@ -356,7 +356,7 @@ window.PROJECTS = {
    "link": "https://kywostudio.com/graphisme/work/autum/",
    "images": [
     {
-     "src": "assets/p/graphic/autum/01.png",
+     "src": "assets/p/graphic/autum/01.webp",
      "w": 2200,
      "h": 1469,
      "fmt": "full"
