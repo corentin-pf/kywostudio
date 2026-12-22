@@ -389,7 +389,7 @@ window.PROJECTS = {
      "src": "assets/p/graphic/casino/01.jpg",
      "w": 2200,
      "h": 1469,
-     "fmt": "half"
+     "fmt": "full"
     },
     {
      "src": "assets/p/graphic/casino/02.jpg",
