@@ -1,0 +1,21 @@
+# Garde actif le projet Supabase « kywostudio » (tableau des scores du mini-jeu) :
+# un projet gratuit se met en pause après environ une semaine sans activité.
+name: Garder le tableau des scores actif
+
+on:
+  schedule:
+    - cron: '17 6 */3 * *'      # tous les 3 jours environ
+  workflow_dispatch:            # lancement à la main depuis l'onglet Actions
+  push:
+    paths: ['.github/workflows/scores-actifs.yml']
+
+permissions: {}
+
+jobs:
+  visite:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lire le meilleur score
+        env:
+          CLE: sb_publishable_iumbLkr2uVAz5gh7i0AmRA_wOxTUiP5   # clé publique, déjà dans le code du site
+        run: curl --fail --silent --show-error --retry 3 --max-time 30 "https://xjuwziypygcclsiaidup.supabase.co/rest/v1/pong_scores?select=score&order=score.desc&limit=1" -H "apikey: $CLE"
