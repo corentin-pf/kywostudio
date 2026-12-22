@@ -506,7 +506,8 @@ html.cv-on, html.cv-on body { overflow: hidden; }
 .pg-line { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, .35); }
 .pg-score, .pg-best { position: absolute; top: calc(50% + 12px); font-size: max(13px, calc(28 * var(--u))); }
 .pg-score { left: calc(53.4 * var(--u)); }          /* aux deux bords, en miroir */
-.pg-best { right: calc(53.4 * var(--u)); opacity: .5; }
+.pg-best { right: calc(53.4 * var(--u)); opacity: .5; text-align: right; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.pg-best span:not(:first-child) { display: block; }    /* 2e et 3e scores sous le meilleur */
 .pg-son { position: absolute; left: 0; right: 0; top: calc(50% + 34px); text-align: center; font-size: max(13px, calc(28 * var(--u))); }
 .pg-pad { position: absolute; left: 0; top: 0; white-space: nowrap; }
 .pg-ball { position: absolute; left: 0; top: 0; fill: var(--blanc); overflow: visible; }

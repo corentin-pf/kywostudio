@@ -1189,6 +1189,26 @@
       };
     }
 
+    /* Tableau des scores commun à tous les visiteurs : projet Supabase « kywostudio » (rien à voir avec GWENA).
+       Clé publique : elle permet seulement de lire les scores et d'en ajouter un. Aucun nom, aucune adresse. */
+    var SCORES = 'https://xjuwziypygcclsiaidup.supabase.co/rest/v1/pong_scores';
+    var CLE = 'sb_publishable_iumbLkr2uVAz5gh7i0AmRA_wOxTUiP5';
+    var podium = [];                                          // les trois meilleurs, du plus haut au plus bas
+    try { podium = (JSON.parse(localStorage.getItem('kywo:pong-top')) || []).filter(Number).slice(0, 3); } catch (e) {}
+    function troisMeilleurs(liste) { return liste.sort(function (a, b) { return b - a; }).slice(0, 3); }
+    function garder(liste) { podium = liste; try { localStorage.setItem('kywo:pong-top', JSON.stringify(liste)); } catch (e) {} }
+    function lireScores() {
+      return fetch(SCORES + '?select=score&order=score.desc&limit=3', { headers: { apikey: CLE }, cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (l) { garder(l.map(function (x) { return x.score; })); });
+    }
+    function envoyerScore(n) {
+      if (!n) return;
+      garder(troisMeilleurs(podium.concat(n)));
+      fetch(SCORES, { method: 'POST', keepalive: true, headers: { apikey: CLE, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ score: n }) }).catch(function () {});   // hors connexion : le score reste sur l'appareil
+    }
+
     function startGame() {
       reset(); bodies = null; mouse = null; onWords = false; playStart = 0;
       var phone = isMob(), W = window.innerWidth, H = window.innerHeight;
@@ -1196,23 +1216,28 @@
       el.id = 'pong';
       el.setAttribute('role', 'application');
       el.setAttribute('aria-label', 'Mini game: tennis with a star. Press Escape to leave.');
-      el.innerHTML = '<div class="pg-line"></div><p class="pg-score">SCORE <span class="pg-n">0</span></p><p class="pg-best">BEST <span>0</span></p><p class="pg-son"></p>'
+      el.innerHTML = '<div class="pg-line"></div><p class="pg-score">SCORE <span class="pg-n">0</span></p><p class="pg-best">BEST <span>0</span><span></span><span></span></p><p class="pg-son"></p>'
         + '<p class="pg-pad pg-bot">GRAPHIC DESIGN</p><p class="pg-pad pg-me">INTERIOR DESIGN</p>'
         + '<svg class="pg-ball" viewBox="0 0 21.02 19.99" aria-hidden="true"><use href="#i-star"/></svg>';
       document.body.appendChild(el);
       var bot = el.querySelector('.pg-bot'), me = el.querySelector('.pg-me'), ball = el.querySelector('.pg-ball');
-      var scoreEl = el.querySelector('.pg-n'), bestEl = el.querySelector('.pg-best span');
-      var best = 0;                                         // meilleur score, gardé sur l'appareil du visiteur
-      try { best = +localStorage.getItem('kywo:pong') || 0; } catch (e) {}
-      bestEl.textContent = best;
+      var scoreEl = el.querySelector('.pg-n'), rangs = el.querySelectorAll('.pg-best span');
       var fs = parseFloat(getComputedStyle(me).fontSize), cap = fs * .72;
       var size = fs * .9, r = size / 2;
       ball.style.width = size + 'px'; ball.style.height = size * .95 + 'px';
       var margin = phone ? Math.max(46, H * .09) : H * .09;
       var meY = H - margin - cap, botY = margin + cap;       // face de la raquette : haut des lettres en bas, pied des lettres en haut
       var meW = me.offsetWidth, botW = bot.offsetWidth;
-      var g = { el: el, raf: 0, over: false };
+      var g = { el: el, raf: 0, over: false, envoye: false };
       var meX = W / 2, botX = W / 2, score = 0;
+      var avant = podium.slice();                             // le podium des autres parties : la partie en cours s'y glisse
+      function tableau() {
+        var l = troisMeilleurs(score ? avant.concat(score) : avant.slice());
+        for (var i = 0; i < 3; i++) rangs[i].textContent = l[i] || (i ? '' : 0);
+      }
+      tableau();
+      lireScores().then(function () { if (!g.over) { avant = podium.slice(); tableau(); } }).catch(function () {});
+      g.fin = function () { if (!g.envoye) { g.envoye = true; envoyerScore(score); } };
       var x, y, vx, vy, speed, wait, err, spin = 0, t0 = performance.now();
       var son = el.querySelector('.pg-son');
       var musique = chiptune(function () { return score; });
@@ -1226,7 +1251,7 @@
       function vitesse() { return H * Math.min(3, .55 + .0375 * score); }
       function point() {
         scoreEl.textContent = ++score;
-        if (score > best) { best = score; bestEl.textContent = best; try { localStorage.setItem('kywo:pong', best); } catch (e) {} }
+        tableau();
       }
       function serve() {                                      // toujours vers le joueur
         x = W / 2; y = H / 2; wait = 1;
@@ -1287,6 +1312,7 @@
       }
       function lose() {
         g.over = true;
+        g.fin();
         musique.perdu();
         g.timer = setTimeout(endGame, 1400);                 // le temps de lire son score
       }
@@ -1312,6 +1338,7 @@
     function endGame() {
       if (!game) return;
       var g = game; game = null;
+      g.fin();                                                // partie quittée en cours : le score compte aussi
       g.over = true; cancelAnimationFrame(g.raf); clearTimeout(g.timer);
       g.musique.stop();
       window.removeEventListener('pointermove', g.onMouse);
