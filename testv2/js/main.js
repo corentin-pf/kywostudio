@@ -671,7 +671,7 @@
     var items = base.map(function (w) { var r = w.el.getBoundingClientRect(); return { w: w, left: r.left, top: r.top + window.scrollY, width: r.width, height: r.height }; });
     var rows = [], cur = [], curW = 0;
     items.forEach(function (it) {
-      if (cur.length && curW + minGap + it.width > W - 2 * m) { rows.push(cur); cur = []; curW = 0; }
+      if (cur.length && (cur.length >= 3 || curW + minGap + it.width > W - 2 * m)) { rows.push(cur); cur = []; curW = 0; }
       curW += (cur.length ? minGap : 0) + it.width; cur.push(it);
     });
     if (cur.length) rows.push(cur);
@@ -683,7 +683,7 @@
       var x = m, rowTop = y0 + i * pitch;
       row.forEach(function (it, j) {
         x += slack * wts[j] / wsum;                                              // espace aléatoire avant le mot
-        var y = rowTop + (pitch - it.height) / 2 + (rnd() - .5) * Math.min(26, pitch - it.height);   // légère variation de hauteur, la ligne reste lisible
+        var y = rowTop + (pitch - it.height) / 2 + (rnd() - .5) * Math.min(56, pitch - it.height - 4);   // légère variation de hauteur, la ligne reste lisible
         it.w.dx = x - it.left; it.w.dy = y - it.top;
         x += it.width + minGap;
       });
