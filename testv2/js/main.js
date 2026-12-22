@@ -425,7 +425,8 @@
       var co = contact.cloneNode(true);
       co.removeAttribute('id'); co.className = 'about-contact';
       var lg = document.createElement('button');
-      lg.type = 'button'; lg.className = 'about-legal'; lg.textContent = 'LEGAL NOTICE';
+      lg.type = 'button'; lg.className = 'about-legal lg-btn'; lg.setAttribute('aria-label', 'Legal notice');
+      lg.innerHTML = document.getElementById('legal-open').innerHTML;
       lg.addEventListener('click', openLegal);
       pCorps.appendChild(co); pCorps.appendChild(lg);
     }
