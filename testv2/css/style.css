@@ -234,12 +234,16 @@ button { font: inherit; color: inherit; background: none; border: 0; text-align:
 #p-bas {
   position: absolute;
   right: 913px;                   /* collé au rectangle (762.8 + 99.73 de marge) avec un écart de 50 px */
-  text-align: right;
   top: 919.1px;
+  width: max-content;
   font-size: 28px;
   line-height: 33.6px;
   white-space: nowrap;
 }
+/* Chaque ligne : mot a gauche, mot a droite, symbole pile au centre de l'espace entre les deux */
+#p-bas .cr { display: flex; justify-content: space-between; align-items: baseline; }
+#p-bas .cr-mid { flex: 1; text-align: center; padding: 0 .45em; }
+#p-bas .cr-mid .ico { margin: 0; }
 #p-full {
   position: absolute;
   left: 93px;

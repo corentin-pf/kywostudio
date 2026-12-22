@@ -451,7 +451,8 @@
     });
     pFull.classList.toggle('on', !!p.link);
     if (p.link) pFull.href = p.link;
-    pBas.innerHTML = c.label + ' ' + arrowIco + 'KYWOSTUDIO<br>BY ' + starIco + ' CORENTIN PELLOUX FAGOT';
+    function cred(l, ico, r) { return '<span class="cr"><span>' + l + '</span><span class="cr-mid">' + ico + '</span><span>' + r + '</span></span>'; }
+    pBas.innerHTML = cred(c.label, arrowIco, 'KYWOSTUDIO') + cred('BY', starIco, 'CORENTIN PELLOUX FAGOT');
     showVisuel(p.image, cat === 'about');
     document.documentElement.classList.add('ouvert');
     window.scrollTo(0, 0);
