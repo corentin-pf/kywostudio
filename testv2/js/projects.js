@@ -122,7 +122,7 @@ window.PROJECTS = {
    "text": [
     "My third-year signature project: a florist and fashion showroom in a 335 m² corner unit on rue de Rivoli, Paris. Three zones (flowers, fashion, exchange) around open volumes in brushed steel, concrete and electric blue. Includes the brand identity and the full technical study."
    ],
-   "date": "NOVEMBER 2025 - APRIL 2026",
+   "date": "APRIL 2026",
    "link": "https://drive.google.com/file/d/10Tym7esLSN_rTSQFSYorN-x9R84XyuZw/view?usp=drive_link",
    "images": [
     {
@@ -182,7 +182,7 @@ window.PROJECTS = {
    "text": [
     "A three-week retail project with two classmates: building a concept imagined by another group while respecting its universe. It deepened my knowledge of ERP regulations, safety, fire prevention and accessibility, with a marketing approach to the concept."
    ],
-   "date": "SEPTEMBER 2025 - NOVEMBER 2025",
+   "date": "NOVEMBER 2025",
    "link": "https://drive.google.com/file/d/1B7ym2oK_lGWEjPKibhApAEM0UPwEClG1/view?usp=drive_link",
    "images": [
     {
@@ -224,7 +224,7 @@ window.PROJECTS = {
    "text": [
     "A second-year competition project: merging two attic studios into one optimised student apartment. Sloped ceilings and roof windows meet a bold, graphic universe inspired by Zyva Studio, with vivid colours and colour zoning."
    ],
-   "date": "SEPTEMBER 2024 - DECEMBER 2024",
+   "date": "DECEMBER 2024",
    "link": "https://drive.google.com/file/d/1DLE1LwqdgspKGiJaiXYcdCuzJAhGwK5u/view?usp=drive_link",
    "images": [
     {
@@ -352,7 +352,7 @@ window.PROJECTS = {
    "text": [
     "Brand identity for Autum, a florist and fashion showroom imagined for an interior design project (2025/26). A clean, minimal layout that highlights the imagery, used to present the architectural boards."
    ],
-   "date": "NOVEMBER 2025 - APRIL 2026",
+   "date": "APRIL 2026",
    "link": "",
    "images": [
     {
@@ -529,7 +529,7 @@ window.PROJECTS = {
    "text": [
     "A selection of posters and social media designs since 2024, mostly for friends and the student union: party game rules, concert tickets, a lottery night and my very first poster."
    ],
-   "date": "2024 - PRESENT",
+   "date": "PRESENT",
    "link": "",
    "images": [
     {
