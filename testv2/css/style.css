@@ -285,6 +285,8 @@ html.ouvert #p-home:hover { opacity: .5; }
 /* ---------- Un projet est survolé : phrase et coordonnées s'effacent ---------- */
 #stage.is-survol #words,
 #stage.is-survol #contact { opacity: 0; }
+/* Survol de About Me : la phrase d'accueil reste visible, seules les coordonnees s'effacent */
+#stage.is-about-survol #words { opacity: 1; }
 
 /* ---------- Page projet ouverte : l'accueil s'efface ---------- */
 #stage.is-projet #words,

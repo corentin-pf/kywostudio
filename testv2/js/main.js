@@ -243,7 +243,7 @@
   visuel.insertBefore(stackEl, visuel.querySelector('.logo-visuel'));
   var stackTimer = null, stackStep = 0, stackZ = 1;
   function stopStack() {
-    clearInterval(stackTimer); stackTimer = null; stackStep = 0; stackZ = 1;
+    clearTimeout(stackTimer); stackTimer = null; stackStep = 0; stackZ = 1;
     stackEl.textContent = '';
   }
   function addLayer(cfg) {
@@ -270,23 +270,31 @@
   }
   function startStack() {
     stopStack();
-    ABOUT.stack.concat([ABOUT.image]).forEach(function (c) { if (c.src) (new Image()).src = c.src; });
-    stackTimer = setInterval(function () {
-      if (visuel.dataset.about !== '1' || !visuel.classList.contains('on')) { stopStack(); return; }
-      if (stackStep < ABOUT.stack.length) { addLayer(ABOUT.stack[stackStep]); stackStep++; }
-      else if (stackStep === ABOUT.stack.length) { addLayer(null); stackStep++; }
-      else {                                     // la photo d'origine est revenue : on repart de zero
-        stackEl.textContent = '';
-        stackStep = 0; stackZ = 1;
-        addLayer(ABOUT.stack[0]); stackStep = 1;
-      }
-    }, 1000);
+    ABOUT.stack.forEach(function (c) { (new Image()).src = c.src; });
+    var n = ABOUT.stack.length;
+    function alive() { return visuel.dataset.about === '1' && visuel.classList.contains('on'); }
+    function next(delay, fn) {
+      stackTimer = setTimeout(function () { if (!alive()) { stopStack(); return; } fn(); }, delay);
+    }
+    // 2 s sur la photo d'origine, puis une nouvelle photo chaque seconde ; la photo d'origine
+    // revient par-dessus, reste 2 s, et la boucle d'une seconde recommence.
+    function photo() {
+      addLayer(ABOUT.stack[stackStep]); stackStep++;
+      if (stackStep < n) next(1000, photo); else next(1000, back);
+    }
+    function back() {
+      addLayer(null);
+      next(2000, function () { stackEl.textContent = ''; stackStep = 0; stackZ = 1; photo(); });
+    }
+    next(2000, photo);
   }
 
-  function showVisuel(img) {
-    var isAbout = img === ABOUT.image && !!img;
+  function showVisuel(img, page) {
+    // page = true : on est sur la page About Me (la pile de photos tourne) ; au simple survol, la photo reste fixe
+    var isAbout = !!page && img === ABOUT.image && !!img;
     visuel.dataset.about = isAbout ? '1' : '';
     if (isAbout) { if (!stackTimer) startStack(); } else stopStack();
+    stage.classList.toggle('is-about-survol', img === ABOUT.image && !page);
     visuelImg.style.backgroundImage = img ? 'url(' + img + ')' : 'none';
     visuel.classList.toggle('photo', !!img);
     visuel.classList.add('on');
@@ -294,6 +302,7 @@
   }
   function hideVisuel() {
     stage.classList.remove('is-survol');
+    stage.classList.remove('is-about-survol');
     if (!stage.classList.contains('is-projet')) visuel.classList.remove('on');
   }
 
@@ -443,7 +452,7 @@
     pFull.classList.toggle('on', !!p.link);
     if (p.link) pFull.href = p.link;
     pBas.innerHTML = c.label + ' ' + arrowIco + 'KYWOSTUDIO<br>BY ' + starIco + ' CORENTIN PELLOUX FAGOT';
-    showVisuel(p.image);
+    showVisuel(p.image, cat === 'about');
     document.documentElement.classList.add('ouvert');
     window.scrollTo(0, 0);
     stage.classList.add('is-projet');
@@ -453,6 +462,7 @@
 
   function hideProject() {
     stopVideos();
+    visuel.dataset.about = ''; stopStack();
     document.documentElement.classList.remove('ouvert');
     window.scrollTo(0, 0);
     stage.classList.remove('is-projet');
