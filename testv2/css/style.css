@@ -424,8 +424,8 @@ html.nograin .g-cell::after { display: none; }
     transition: opacity .8s ease;
   }
   #m-head .mh-a { display: flex; justify-content: space-between; white-space: nowrap; }
-  #m-head .mh-b { margin-top: 7vw; white-space: nowrap; }
-  #m-head .mh-c { margin-top: 15vw; white-space: nowrap; }
+  #m-head .mh-b { white-space: nowrap; }                       /* collé à la ligne du dessus : même interligne */
+  #m-head .mh-c { margin-top: 1.22em; white-space: nowrap; }   /* interligne 2 fois plus grand */
   #m-head .ico-star { margin: 0 .15em; }
   #m-head .ico-arrow { margin: 0 .3em 0 0; }
 
@@ -447,7 +447,7 @@ html.nograin .g-cell::after { display: none; }
     position: static;
     order: 3;
     width: 67vw;
-    margin: auto 0 26vw auto;
+    margin: auto 0 8vw auto;
     padding-top: 12vw;
     font-size: 3.7vw;
     line-height: 1.3;
@@ -456,7 +456,8 @@ html.nograin .g-cell::after { display: none; }
   .c-ligne:nth-child(2) > span:first-child { margin-left: 0; }
 
   /* --- Page projet --- */
-  #stage.is-projet { min-height: 0; padding-bottom: 8vw; }
+  #stage.is-projet { min-height: 0; padding-top: 8vw; padding-bottom: 8vw; }
+  #stage.is-about { padding-bottom: 40vw; }      /* de l'espace bleu sous le texte : le logo ne passe plus sur le texte */
   #stage.is-projet #m-head,
   #stage.is-projet #contact,
   #stage.is-projet #hub { display: none; }
@@ -491,24 +492,32 @@ html.nograin .g-cell::after { display: none; }
     position: static;
     order: 3;
     right: auto; top: auto;
-    width: auto;
+    width: max-content;                /* comme sur ordinateur : la largeur du texte, aligné à gauche */
+    align-self: flex-start;
     margin-top: 7vw;
     font-size: 3.7vw;
     line-height: 1.3;
   }
+  /* FULL PROJECT : mêmes proportions que sur ordinateur (tout en em), aligné à droite au-dessus de l'image suivante */
   #p-full {
     position: relative;
     order: 4;
     left: auto; top: auto;
-    margin-top: 8vw;
-    height: 11vw;
+    align-self: flex-end;
+    margin-top: 9vw;
     font-size: 3.7vw;
-    line-height: 4.4vw;
-    width: 24vw;
+    width: 4.679em;
+    height: 1.796em;
+    line-height: 1.039em;
   }
-  .pf-arrow { width: 3.6vw; height: 3.6vw; }
-  .pf-full { top: -.6vw; }
-  .pf-project { top: 3.9vw; }
+  .pf-arrow { width: .764em; height: .754em; }
+  .pf-full { top: -.171em; }
+  .pf-project { top: .868em; }
+
+  /* About Me : bloc crédits tout en haut, puis la photo, puis le texte */
+  #stage.is-about #p-bas { order: 1; margin-top: 0; }
+  #stage.is-about #visuel { order: 2; }
+  #stage.is-about #p-texte { order: 3; margin-top: 7vw; }
 
   /* --- Photos : une colonne --- */
   #galerie { position: static; padding: 4vw var(--m) 28vw; }
