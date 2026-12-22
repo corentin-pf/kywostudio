@@ -323,7 +323,7 @@ window.PROJECTS = {
     "Art direction and branding for LYØVA, an ephemeral cycling festival (4th-year workshop, 2026). A logo built on the letter Ø, a palette of three greens and a reworked IGN topographic grid as the signature motif."
    ],
    "date": "OCTOBER 2026",
-   "link": "",
+   "link": "https://kywostudio.com/graphisme/work/lyova/",
    "images": [
     {
      "src": "assets/p/graphic/lyova/01.png",
@@ -353,7 +353,7 @@ window.PROJECTS = {
     "Brand identity for Autum, a florist and fashion showroom imagined for an interior design project (2025/26). A clean, minimal layout that highlights the imagery, used to present the architectural boards."
    ],
    "date": "NOVEMBER 2025 - APRIL 2026",
-   "link": "",
+   "link": "https://kywostudio.com/graphisme/work/autum/",
    "images": [
     {
      "src": "assets/p/graphic/autum/01.png",
@@ -383,7 +383,7 @@ window.PROJECTS = {
     "Visual identity of the Casino Royale Gala 2026 for my school's student union (BDE CREAD): posters, social media, website graphics and printed decoration inspired by the movie."
    ],
    "date": "FEBRUARY 2026",
-   "link": "",
+   "link": "https://kywostudio.com/graphisme/work/casino/",
    "images": [
     {
      "src": "assets/p/graphic/casino/01.jpg",
@@ -443,7 +443,7 @@ window.PROJECTS = {
     "A Valentine's Day identity for the student union (BDE CREAD, 2026), centred on sensitivity and love: posters, social media and printed decoration for the school."
    ],
    "date": "FEBRUARY 2026",
-   "link": "",
+   "link": "https://kywostudio.com/graphisme/work/st-valentin/",
    "images": [
     {
      "src": "assets/p/graphic/st-valentin/01.jpg",
@@ -473,7 +473,7 @@ window.PROJECTS = {
     "A selection of posters and social media designs since 2024, mostly for friends and the student union: party game rules, concert tickets, a lottery night and my very first poster."
    ],
    "date": "2024 - PRESENT",
-   "link": "",
+   "link": "https://kywostudio.com/graphisme/work/random-design/",
    "images": [
     {
      "src": "assets/p/graphic/random-design/01.jpg",
@@ -503,7 +503,7 @@ window.PROJECTS = {
     "A modern version of the CREAD school logo for a welcome day for first-year students (2026): stickers, reusable cups, event signage and wayfinding, in a Gen Z, sharing-oriented spirit."
    ],
    "date": "APRIL 2026",
-   "link": "",
+   "link": "https://kywostudio.com/graphisme/work/welcome/",
    "images": [
     {
      "src": "assets/p/graphic/welcome/01.jpg",
