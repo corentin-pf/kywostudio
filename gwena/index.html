@@ -10759,11 +10759,11 @@ function parentSteps() {
     { t: "Les cours", d: "L’onglet <b>Cours</b> donne accès à tous les résumés, cours, cartes mentales et schémas, pour savoir ce que ton enfant révise.", v: '<div class="tv-go">📚</div>' },
     { s: 9, t: "Notifications et récap 🔔", d: "Tu choisis <b>tes horaires</b> : l’heure de la notification si le défi du jour n’est pas fait, et le <b>jour et l’heure du récap de la semaine</b>, qui s’affiche alors quand tu ouvres l’appli (et reste disponible sur la page Suivi). Modifiable à tout moment dans ton menu.",
       v: '<div class="tv-notif"><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>🔥 Défi du jour pas encore fait</b><span>Léa n’a pas encore fait le défi du jour. Il reste jusqu’à minuit pour garder la série !</span></div><small>20:00</small></div></div>' },
-{ s: 11, t: "Choisis ton design 🎨", d: "Deux designs au choix, avec exactement les mêmes fonctions : <b>clair et classique</b> ou <b>noir et couleurs vives</b>. Change quand tu veux dans ton menu (rond avec ton initiale) → <b>Design</b>.",
+{ s: 11, t: "Choisis ton design 🎨", d: "Deux designs au choix, avec exactement les mêmes fonctions : <b>clair et classique</b> ou <b>noir et couleurs vives</b>. Change quand tu veux dans ton menu (rond avec ton initiale) → <b>Personnaliser</b>.",
       v: '<div class="tv-dz"><img src="/gwena/design-1.jpg" alt=""><img src="/gwena/design-2.jpg" alt=""></div>' },
 { s: 13, t: "Les couleurs de ton enfant", d: "Chaque élève choisit la couleur de ses matières. Ton appli prend automatiquement <b>les couleurs de l’enfant que tu regardes</b> : elles changent quand tu passes d’un enfant à l’autre.",
       v: '<div class="tv-cz">' + PAL.map(function (p) { return '<i style="background:' + p[2] + '"></i>'; }).join("") + '</div>' },
-    { s: 19, t: "Une question ? 💬", d: "Une question, une idée, un souci avec l’appli ? Dans ton menu → <b>Aide et questions</b> : tu y trouves comment joindre Corentin, le créateur de GWENA, par e-mail.", v: '<div class="tv-go">💬</div>' },
+    { s: 19, t: "Une question ? 💬", d: "Une question, une idée, un souci avec l’appli ? Dans ton menu → <b>Aide et infos</b> : tu y trouves comment joindre Corentin, le créateur de GWENA, par e-mail.", v: '<div class="tv-go">💬</div>' },
     { s: 10, t: "Installe GWENA comme une vraie appli", d: "Sur iPhone comme sur Android : GWENA s’ouvre alors en plein écran avec son icône. <b>Indispensable sur iPhone</b> pour recevoir les notifications.", v: installHtml() },
     tutoEnd()
   ];
@@ -11167,6 +11167,7 @@ var ARI = {
   link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   aide: '<svg viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8.5 10h7M8.5 13h4.5"/></svg>',
   lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.5"/></svg>',
+  undo: '<svg viewBox="0 0 24 24"><path d="M8.5 5 4.5 9l4 4"/><path d="M4.5 9H14a5.5 5.5 0 0 1 0 11H8"/></svg>',
   legal: '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8.5h5M8.5 12.5h7M8.5 16h5"/></svg>',
   mail: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
   tuto: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>'
@@ -11180,32 +11181,52 @@ function openAccount(focusAdmin) {
   sheet.querySelector(".wk-body").innerHTML = '<div class="acc"><button type="button" class="acc-av-btn" id="acc-av" aria-label="' + (avatarUrl() ? "Modifier ma photo de profil" : "Ajouter une photo de profil") + '"><b class="acc-av' + (avatarUrl() ? " has-img" : "") + '">' + avHtml() + '</b>' + (avatarUrl() ? "" : '<span class="av-plus" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9"/></svg></span>') + '</button><div><h3>' + esc(USER.name) + '</h3><p class="wk-d">Compte en ligne · tous tes appareils</p></div></div>' +
     '<p class="wk-e acc-sync" id="acc-sync"></p>' + swBlock() +
     (PARENT ? kidsBlock() : '<div class="acc-streak"><span class="flame' + (streakInfo().today ? "" : " off") + '">' + FLAME + '</span><div><b>' + plural(streakInfo().n, "jour") + ' de suite</b><span>Record : ' + plural(streakInfo().best, "jour") + '</span></div></div>' + defiCal(5) + parentsBlock()) + pushBlock() +
-    '<p class="acc-lab">Personnalisation</p><div class="acc-list">' +
-      accRow("btn-design", "design", "Design", DA2 ? "Noir" : "Clair") +
-      (PARENT ? "" : accRow("btn-colors", "colors", "Couleurs des matières", colDots(null, 3))) +
-      '<button type="button" class="acc-row" id="btn-sound" role="switch" aria-checked="' + soundOn() + '"><span class="ar-ic">' + ARI.sound + '</span><span class="ar-t">Sons</span><span class="ar-sw"><i></i></span></button>' +
-    '</div>' +
-    (PARENT ? "" : '<p class="acc-lab">Mes révisions</p><div class="acc-list">' + accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet") + '</div>') +
-    '<p class="acc-lab">Compte et aide</p><div class="acc-list">' + payRow() +
+    '<div class="acc-list">' +
+      (PARENT ? "" : accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet")) +
+      accRow("btn-perso", "colors", "Personnaliser", PARENT ? "" : colDots(null, 3)) +
+      payRow() +
       accRow("btn-secours", "mail", "Adresse de secours", '<span id="sec-v">' + secoursLabel() + '</span>') +
-      accRow("btn-tuto", "tuto", "Revoir le tutoriel", "") +
-      accRow("btn-aide", "aide", "Aide et questions", "") +
-      accRow("btn-legal", "legal", "Informations légales", "") +
+      accRow("btn-infos", "aide", "Aide et infos", "") +
     '</div><button type="button" class="acc-out" id="btn-logout">Se déconnecter</button>';
   document.getElementById("acc-av").onclick = showAvatarMenu;
   document.getElementById("btn-logout").onclick = function () { this.disabled = true; this.textContent = "Déconnexion…"; logout(); };
   syncBadge(); pushNow().then(syncBadge); bindPush(sheet.querySelector(".wk-body"));
-  document.getElementById("btn-tuto").onclick = function () { closeWk(); showTuto(false, true); };
   if (PARENT) loadKidsBlock(); else loadParentsBlock();
-  document.getElementById("btn-design").onclick = function () { closeWk(); showDesignPicker(false); };
-  if (!PARENT) document.getElementById("btn-colors").onclick = function () { closeWk(); showColorPicker(false); };
+  document.getElementById("btn-perso").onclick = showPerso;
   document.getElementById("btn-secours").onclick = function () { showSecours(); };
-  document.getElementById("btn-aide").onclick = function () { showAide(); };
-  document.getElementById("btn-legal").onclick = function () { showLegal(); };
+  document.getElementById("btn-infos").onclick = showInfos;
+  if (document.getElementById("btn-acces")) document.getElementById("btn-acces").onclick = showAcces;
   loadSecours();
   loadSw();
-  if (ADMIN) { var ab = document.createElement("div"); ab.innerHTML = adminBlock(); var acc = sheet.querySelector(".wk-body .acc-push") || sheet.querySelector(".wk-body #btn-sound"); acc.parentNode.insertBefore(ab.firstChild, acc); loadAdmin(focusAdmin); loadPwResets(); }
-  document.getElementById("btn-sound").onclick = function () { var on = !soundOn(); rawSet("brevet:sound", on ? 1 : 0); this.setAttribute("aria-checked", on); if (on) softTap(); };
+  if (ADMIN) { var ab = document.createElement("div"); ab.innerHTML = adminBlock(); var acc = sheet.querySelector(".wk-body .acc-push"); acc.parentNode.insertBefore(ab.firstChild, acc); loadAdmin(focusAdmin); loadPwResets(); }
+}
+/* sous-menus : une ligne du menu ouvre une petite fenêtre qui regroupe plusieurs réglages.
+   acts : identifiant du bouton → action (la fenêtre se ferme avant, sauf si l'action renvoie true) */
+function showGroup(titre, html, acts) {
+  if (document.querySelector(".grp-ov")) return;
+  var ov = document.createElement("div"); ov.className = "rc-ov grp-ov"; document.body.appendChild(ov); document.body.classList.add("wk-open");
+  var close = function () { ov.remove(); if (!sheet || sheet.hidden) document.body.classList.remove("wk-open"); };
+  ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="' + titre + '"><div class="rc-top"><span class="rc-k">' + titre + '</span><button type="button" class="rc-x" data-gr="close" aria-label="Fermer">✕</button></div>' + html + '</div>';
+  ov.onclick = function (e) {
+    if (e.target === ov || e.target.closest("[data-gr=close]")) return close();
+    var b = e.target.closest(".acc-row"); if (!b) return;
+    if (b.getAttribute("role") === "switch") return acts[b.id](b);
+    close(); if (acts && acts[b.id]) acts[b.id](b);
+  };
+}
+function showPerso() {
+  showGroup("Personnaliser", '<div class="acc-list">' + accRow("btn-design", "design", "Design", DA2 ? "Noir" : "Clair") +
+    (PARENT ? "" : accRow("btn-colors", "colors", "Couleurs des matières", colDots(null, 3))) +
+    '<button type="button" class="acc-row" id="btn-sound" role="switch" aria-checked="' + soundOn() + '"><span class="ar-ic">' + ARI.sound + '</span><span class="ar-t">Sons</span><span class="ar-sw"><i></i></span></button></div>', {
+    "btn-design": function () { closeWk(); showDesignPicker(false); },
+    "btn-colors": function () { closeWk(); showColorPicker(false); },
+    "btn-sound": function (b) { var on = !soundOn(); rawSet("brevet:sound", on ? 1 : 0); b.setAttribute("aria-checked", on); if (on) softTap(); }
+  });
+}
+function showInfos() {
+  showGroup("Aide et infos", '<div class="acc-list">' + accRow("btn-aide", "mail", "Écrire à Corentin", "") + accRow("btn-tuto", "tuto", "Revoir le tutoriel", "") + accRow("btn-legal", "legal", "Informations légales", "") + '</div>', {
+    "btn-aide": showAide, "btn-legal": showLegal, "btn-tuto": function () { closeWk(); showTuto(false, true); }
+  });
 }
 
 
@@ -11254,7 +11275,15 @@ function nbLocked() { return CH.filter(function (c) { return c.locked; }).length
 function payPrix() { var c = OFFRE ? OFFRE.prix_cents : 1500; return (c % 100 ? (c / 100).toFixed(2).replace(".", ",") : c / 100) + " €"; }
 function payFin(d) { return new Date(new Date(d || (OFFRE && OFFRE.offre_fin) || "2027-07-31T22:00:00Z").getTime() - 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
 function payBan() { var n = PAY ? nbLocked() : 0; return n ? '<button type="button" class="pay-ban" data-pay><i aria-hidden="true">🔓</i><span><b>Accès complet</b><small>' + n + ' chapitres de plus, jusqu’au ' + payFin() + '</small></span></button>' : ""; }
-function payRow() { return !PAY ? "" : nbLocked() ? accRow("btn-pay", "lock", "Accès complet", "À débloquer").replace("<button ", "<button data-pay ") : '<div class="acc-row"><span class="ar-ic">' + ARI.lock + '</span><span class="ar-t">Accès complet</span><span class="ar-v">' + (OFFRE && OFFRE.fin ? "Jusqu’au " + payFin(OFFRE.fin) : "Ouvert") + '</span></div>'; }
+function payOffre() { return accRow("btn-pay", "lock", "Accès complet", "À débloquer").replace("<button ", "<button data-pay "); }
+function payRow() { return !PAY ? "" : nbLocked() && !retractRows() ? payOffre() : accRow("btn-acces", "lock", "Accès complet", nbLocked() ? "" : "Ouvert"); }
+/* accès déjà acheté : sa durée, et l'annulation tant qu'elle est possible */
+function showAcces() {
+  showGroup("Accès complet", '<div class="acc-list">' + (nbLocked() ? payOffre() : "") + retractRows() + '</div>' +
+    (nbLocked() ? "" : '<p class="nt-lead">Tous les chapitres sont ouverts' + (OFFRE && OFFRE.fin ? " jusqu’au " + payFin(OFFRE.fin) : "") + '. Les nouveautés et corrections sont comprises.</p>'));
+}
+/* rétractation : une ligne par achat encore annulable (délai calculé par le serveur, voir payant/sql/1b-retractation.sql) */
+function retractRows() { return !PAY || !OFFRE || !OFFRE.retract ? "" : OFFRE.retract.map(function (r) { return accRow("", "undo", "Renoncer au contrat ici", PARENT ? esc(r.prenom || "") : "", "retractation.html?c=" + encodeURIComponent(r.code)); }).join(""); }
 function viewLocked(c) {
   var s = S[c.sub];
   return '<section class="chead"><div class="wrap"><nav class="crumb"><a href="#">Matières</a><span>/</span><a href="#' + s.id + '">' + s.name + '</a></nav>' +
@@ -11309,13 +11338,13 @@ function showPay() {
     var ouverte = OFFRE && OFFRE.ouverte, total = function (k) { return CH.reduce(function (a, c) { return a + (c.locked ? c.nb[k] : 0); }, 0); };
     ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Accès complet"><div class="rc-top"><span class="rc-k">🔓 Accès complet</span><button type="button" class="rc-x" data-py="close" aria-label="Fermer">✕</button></div>' +
       '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus dans les 6 matières</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li><li>Les comptes des parents sont compris</li><li>Toutes les nouveautés et corrections ajoutées d’ici le ' + payFin() + ', sans supplément</li></ul>' +
-      '<div class="pay-evo"><b>GWENA évolue avec vos retours 💬</b><p>J’améliore l’appli au fil de vos idées et de vos remarques. Une question, un problème, une erreur dans un cours ? Je réponds à chaque message (menu → Aide et questions).</p><small>Corentin, créateur de GWENA</small></div>' +
+      '<div class="pay-evo"><b>GWENA évolue avec vos retours 💬</b><p>J’améliore l’appli au fil de vos idées et de vos remarques. Une question, un problème, une erreur dans un cours ? Je réponds à chaque message (menu → Aide et infos).</p><small>Corentin, créateur de GWENA</small></div>' +
       '<div class="pay-prix"><b>' + payPrix() + '</b><span>par élève, une seule fois, sans abonnement<br>Accès jusqu’au ' + payFin() + '</span></div>' +
       (!OFFRE ? '<p class="nt-lead">Connecte-toi à internet pour ouvrir la page de paiement.</p>'
         : !ouverte ? '<p class="nt-lead">Les ventes ne sont pas ouvertes pour l’instant.</p>'
         : PARENT ? (!kids ? '<p class="nt-lead">Chargement…</p>' : kids.length ? kids.map(function (k) { return '<div class="pay-kid"><b>' + esc(k.name || "?") + '</b><button type="button" class="btn btn-fill" data-py="go" data-k="' + k.child_id + '">Page de paiement</button></div>'; }).join("") : '<p class="nt-lead">Relie d’abord le compte de ton enfant depuis la page Suivi : l’accès est lié à son compte.</p>')
         : '<div class="pay-btns"><button type="button" class="btn btn-fill" data-py="send">Envoyer la page d’information à un adulte</button><button type="button" class="btn" data-py="go">Ouvrir la page de paiement ici</button></div>') +
-      '<p class="auth-err" hidden></p><p class="pay-note">Le paiement est réservé à un adulte. Une fois payé, le compte s’ouvre tout seul. Remboursement sur simple demande pendant 14 jours.</p></div>';
+      '<p class="auth-err" hidden></p><p class="pay-note">Le paiement est réservé à un adulte. Une fois payé, le compte s’ouvre tout seul. Pendant 14 jours, l’achat peut être annulé en ligne et remboursé.</p></div>';
   }
   function lien(k) { if (links[k || ""]) return Promise.resolve(links[k || ""]); return rpc("creer_lien_paiement", k ? { p_enfant: k } : {}).then(function (c) { return (links[k || ""] = payUrl(c)); }); }
   var rate = function () { var er = ov.querySelector(".auth-err"); if (er) { er.hidden = false; er.textContent = "Impossible de préparer la page de paiement. Vérifie ta connexion, puis réessaie."; } };
@@ -11370,9 +11399,9 @@ function showLegal() {
     '<div class="rc-top"><span class="rc-k">Informations légales</span><button type="button" class="rc-x" data-lg="close" aria-label="Fermer">✕</button></div>' +
     '<div class="aide-l">' +
       page("confidentialite.html", "lock", "Confidentialité", "Ce que GWENA enregistre, et comment tout supprimer") +
-      (PAY ? page("conditions.html", "legal", "Conditions de vente", "Prix, durée de l’accès, remboursement") : "") +
+      (PAY ? page("conditions.html", "legal", "Conditions de vente", "Vendeur, prix, durée de l’accès, garanties") + page("retractation.html", "undo", "Renoncer au contrat ici", "Annuler un achat, pendant 14 jours") : "") +
     '</div>' +
-    '<p class="legal-p"><b>Éditeur</b><br>Corentin Pelloux Fagot, Lyon, France<br>Contact : menu → Aide et questions</p>' +
+    '<p class="legal-p"><b>Éditeur</b><br>Corentin Pelloux Fagot, Lyon, France<br>Contact : menu → Aide et infos' + (PAY ? "<br>SIRET et adresse : page « Conditions de vente »" : "") + '</p>' +
     '<p class="legal-p"><b>Hébergement</b><br>Application : GitHub, Inc., San Francisco, États-Unis<br>Comptes et progression : Supabase, serveurs en Irlande</p></div>';
   ov.onclick = function (e) { if (e.target === ov || e.target.closest("[data-lg=close]")) close(); };
 }
@@ -12023,11 +12052,11 @@ function tutoSteps() {
       v: '<div class="tv-notif"><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>🔥 12 jours de suite !</b><span>C’est l’heure du défi du jour pour garder ta flamme allumée.</span></div><small>15:00</small></div><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>⏰ Plus que quelques heures !</b><span>Ta série de 12 jours s’éteint à minuit.</span></div><small>19:00</small></div></div>' },
     { k: "👤 Ton compte", s: 7, t: "Un parent peut te suivre 👨‍👩‍👧", d: "Dans le rond avec ton initiale, touche <b>« Inviter un parent »</b> : un code s’affiche. Ton parent le tape dans son compte GWENA pour voir tes séries et tes progrès, <b>sans rien pouvoir modifier</b>. Tu peux le retirer quand tu veux.",
       v: '<div class="tv-code"><small>Code à donner à ton parent</small><b>K7P 2QX</b><span>Valable 24 h, une seule fois</span></div>' },
-    { k: "👤 Ton compte", s: 11, t: "Choisis ton design 🎨", d: "Deux designs au choix, avec exactement les mêmes fonctions : <b>clair et classique</b> ou <b>noir et couleurs vives</b>. Change quand tu veux dans ton menu (rond avec ton initiale) → <b>Design</b>.",
+    { k: "👤 Ton compte", s: 11, t: "Choisis ton design 🎨", d: "Deux designs au choix, avec exactement les mêmes fonctions : <b>clair et classique</b> ou <b>noir et couleurs vives</b>. Change quand tu veux dans ton menu (rond avec ton initiale) → <b>Personnaliser</b>.",
       v: '<div class="tv-dz"><img src="/gwena/design-1.jpg" alt=""><img src="/gwena/design-2.jpg" alt=""></div>' },
-    { k: "👤 Ton compte", s: 12, t: "Les couleurs de tes matières", d: "Choisis une couleur par matière parmi dix. Elle change partout : accueil, cours, flashcards, quiz. Dans ton menu → <b>Couleurs des matières</b>.",
+    { k: "👤 Ton compte", s: 12, t: "Les couleurs de tes matières", d: "Choisis une couleur par matière parmi dix. Elle change partout : accueil, cours, flashcards, quiz. Dans ton menu → <b>Personnaliser</b>.",
       v: '<div class="tv-cz">' + PAL.map(function (p) { return '<i style="background:' + p[2] + '"></i>'; }).join("") + '</div>' },
-    { k: "👤 Ton compte", s: 19, t: "Une question ? 💬", d: "Une question, une idée, un souci avec l’appli ? Dans ton menu → <b>Aide et questions</b> : tu y trouves comment joindre Corentin, le créateur de GWENA, par e-mail.", v: '<div class="tv-go">💬</div>' },
+    { k: "👤 Ton compte", s: 19, t: "Une question ? 💬", d: "Une question, une idée, un souci avec l’appli ? Dans ton menu → <b>Aide et infos</b> : tu y trouves comment joindre Corentin, le créateur de GWENA, par e-mail.", v: '<div class="tv-go">💬</div>' },
     { k: "📱 Sur ton téléphone", s: 10, t: "Installe GWENA comme une vraie appli", d: "Sur iPhone comme sur Android : GWENA s’ouvre alors en plein écran avec son icône. <b>Indispensable sur iPhone</b> pour recevoir tes rappels.",
       v: installHtml() },
     { k: "📱 Sur ton téléphone", s: 17, t: "Même sans réseau", d: "Une fois ouverte avec internet, GWENA marche aussi <b>hors connexion</b> : cours, flashcards, quiz et défi du jour. Ta progression est gardée sur ton téléphone et envoyée dès que le réseau revient.",
@@ -12050,7 +12079,7 @@ function showTuto(onlyNew, manual) {
     steps = steps.filter(function (x) { return (x.s || 1) > seen; });
     if (!steps.length) { store.set("tutoDone", TUTO_V); return; }
     steps = [{ t: "Quoi de neuf ?", d: "L’appli s’est enrichie depuis ta dernière visite. Voici " + (steps.length > 1 ? "les " + steps.length + " nouveautés" : "la nouveauté") + " en quelques secondes.", v: '<div class="tv-go">✨</div>' }].concat(steps)
-      .concat([{ t: "C’est tout !", d: "Tu peux revoir le tutoriel complet à tout moment : touche le rond avec ton initiale, puis « Revoir le tutoriel ».", v: '<div class="tv-go">🎯</div>' }]);
+      .concat([{ t: "C’est tout !", d: "Tu peux revoir le tutoriel complet à tout moment : touche le rond avec ton initiale, puis « Aide et infos ».", v: '<div class="tv-go">🎯</div>' }]);
   }
   var i = 0, drawn = false, box = document.createElement("div");
   box.className = "tuto"; document.body.appendChild(box); document.body.classList.add("wk-open");
