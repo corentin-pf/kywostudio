@@ -1318,6 +1318,7 @@ a.count:active{transform:scale(.98)}
 .aide-c b{font-size:16px;overflow-wrap:anywhere}
 .aide-c:active{background:var(--soft)}
 .aide-sig{margin:0;font-size:14px;color:var(--mute);font-weight:600;text-align:right}
+.legal-p{margin:0;font-size:14px;line-height:1.5;color:var(--mute)}.legal-p b{color:var(--fg)}
 .da2 .aide-c{border:0;background:#151517}
 .da2 .aide-c .ar-ic{background:#fff;color:#000;border-radius:50%}
 
@@ -9830,6 +9831,7 @@ function plural(n, w) { return n + " " + w + (n > 1 ? "s" : ""); }
 
 function chapPct(c) {
   var cs = cardsOf(c), k = cs.filter(function (x) { return known[x.id] === 1; }).length;
+  if (!cs.length) return 0; /* chapitre à débloquer (version payante) */
   return Math.round(k / cs.length * 50 + (scores[c.id] || 0) / 2);
 }
 function subPct(id) { var l = B[id]; return Math.round(l.reduce(function (a, c) { return a + chapPct(c); }, 0) / l.length); }
@@ -10227,8 +10229,8 @@ function viewHome2() {
     '<p class="d2-hi">' + JOURS[t.getDay()] + ' ' + t.getDate() + (USER ? ' · ' + esc(USER.name.split(" ")[0]).toUpperCase() : "") + '</p>' +
     '<div class="d2-days"><b>AUJOURD’HUI</b>' + [1, 2, 3, 4].map(function (k) { return '<span>' + addDays(t, k).getDate() + '</span>'; }).join("") + '</div>' +
     '<a class="d2-blk d2-defi' + (st.today ? " is-done" : "") + '" href="#defi"><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">' + FLAME + ' ' + st.n + (st.n > 1 ? " JOURS" : " JOUR") + '</span><span class="d2-n">' + (st.today ? sc + "/10" : "10 Q") + '</span></a>' +
-    weekStrip() +
-    '<a class="d2-blk d2-count" href="#examen"><span class="d2-t">J-' + j + '</span><span class="d2-n">BREVET · 24 JUIN</span></a>' +
+    weekStrip() + payBan() +
+    '<a class="d2-blk d2-count"href="#examen"><span class="d2-t">J-' + j + '</span><span class="d2-n">BREVET · 24 JUIN</span></a>' +
     '<p class="d2-lab">MATIÈRES</p>' +
     SUBJECTS.map(function (s) { var p = subPct(s.id); return '<a class="d2-blk d2-sb' + (p >= 80 ? " is-done" : "") + '" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="d2-t">' + shortName(s).toUpperCase() + '</span><span class="d2-n">' + p + '%</span></a>'; }).join("") +
   '</section>';
@@ -10240,7 +10242,7 @@ function viewSubject2(s) {
     '<h1 class="d2-h">' + shortName(s).toUpperCase() + '</h1>' +
     '<p class="d2-hi">' + plural(list.length, "chapitre").toUpperCase() + (PARENT ? "" : ' · ' + p + ' % MAÎTRISÉ') + '</p>' +
     '<div class="d2-two"><a class="d2-blk d2-mini" href="#flashcards-' + s.id + '"><span class="d2-t">FLASHCARDS</span></a><a class="d2-blk d2-mini" href="#quiz-' + s.id + '"><span class="d2-t">QUIZ</span></a></div>' +
-    list.map(function (c) { var cp = chapPct(c); return '<a class="d2-blk d2-chap' + (!PARENT && cp >= 80 ? " is-done" : "") + '" href="#' + c.id + '"><span class="d2-num">' + pad(c.n) + '</span><span class="d2-t">' + c.title + '</span>' + (PARENT ? "" : '<span class="d2-n">' + cp + '%</span>') + '</a>'; }).join("") +
+    list.map(function (c) { var cp = chapPct(c); return '<a class="d2-blk d2-chap' + (!PARENT && cp >= 80 ? " is-done" : "") + (c.locked ? " is-locked" : "") + '" href="#' + c.id + '"><span class="d2-num">' + pad(c.n) + '</span><span class="d2-t">' + c.title + '</span>' + (c.locked ? '<span class="d2-n" aria-label="À débloquer">🔒</span>' : PARENT ? "" : '<span class="d2-n">' + cp + '%</span>') + '</a>'; }).join("") +
   '</section>';
 }
 var ICO_MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14M5 15h9"/></svg>', ICO_SRCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>', ICO_X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
@@ -10271,13 +10273,13 @@ function setupDA2() {
 }
 function viewHome() {
   if (DA2) return viewHome2();
-  var nCards = flat(CH, cardsOf).length, nQ = flat(CH, quizOf).length, nDg = CH.reduce(function (a, c) { return a + c.schema.length; }, 0);
+  var nb = function (k) { return CH.reduce(function (a, c) { return a + (c.locked ? c.nb[k] : c[k].length); }, 0); }, nCards = nb("cards"), nQ = nb("quiz"), nDg = nb("schema");
   return '' +
   '<section class="wrap hero">' +
     '<div><p class="eyebrow">' + (USER ? 'Bonjour ' + esc(USER.name) + ' · ' : '') + 'Brevet · Session 2027</p>' +
     '<h1>Tout le programme de 3<sup style="font-size:.45em">e</sup></h1>' +
     '<p class="lead hero-lead">Résumés, cours complets, schémas, flashcards et quiz pour les six matières de l’examen.</p>' +
-    defiCard() + '</div>' +
+    defiCard() + payBan() + '</div>' +
     countHtml() +
   '</section>' +
   '<section class="wrap sec"><div class="sec-h"><h2>Matières</h2><span>' + CH.length + ' chapitres</span></div><div class="tiles">' +
@@ -10304,7 +10306,7 @@ function viewSubject(s) {
   '<section class="wrap sec"><div class="sec-h"><h2>Programme</h2><span>Ordre conseillé</span></div><ol class="chaps">' +
     list.map(function (c) {
       var cp = chapPct(c);
-      return '<li><a class="chap-row" href="#' + c.id + '"><span class="num">' + pad(c.n) + '</span><span class="ct"><span class="tag">' + c.tag + '</span><b>' + c.title + '</b><span class="sum">' + strip(c.resume[0]) + '</span></span><span class="mini">' + cp + ' %<span class="track"><i style="width:' + cp + '%"></i></span></span><span class="arrow">→</span></a></li>';
+      return '<li><a class="chap-row' + (c.locked ? " is-locked" : "") + '" href="#' + c.id + '"><span class="num">' + pad(c.n) + '</span><span class="ct"><span class="tag">' + c.tag + '</span><b>' + c.title + '</b><span class="sum">' + strip(c.resume[0]) + '</span></span><span class="mini">' + cp + ' %<span class="track"><i style="width:' + cp + '%"></i></span></span><span class="arrow">' + (c.locked ? '<i class="pay-lock" role="img" aria-label="À débloquer">🔒</i>' : "→") + '</span></a></li>';
     }).join("") +
   '</ol></section>';
 }
@@ -10371,7 +10373,7 @@ function chips(base, f, ch, count) {
   if (f !== "all") {
     var list = B[f];
     out += '<p class="chips-l">Chapitre</p><div class="chips chaps-pick" style="--sub:' + col(f) + ';--ink:' + ink(f) + '"><a class="chip' + (!ch ? " on" : "") + '" href="#' + base + '-' + f + '">Tous les chapitres <small>' + list.reduce(function (a, c) { return a + count(c); }, 0) + '</small></a>' +
-      list.map(function (c) { return '<a class="chip' + (ch === c.id ? " on" : "") + '" href="#' + base + '-' + c.id + '"><b>' + pad(c.n) + '</b> ' + c.title + ' <small>' + count(c) + '</small></a>'; }).join("") + '</div>';
+      list.map(function (c) { return '<a class="chip' + (ch === c.id ? " on" : "") + '" href="#' + base + '-' + c.id + '"><b>' + pad(c.n) + '</b> ' + c.title + ' <small>' + (c.locked ? "🔒" : count(c)) + '</small></a>'; }).join("") + '</div>';
   }
   return out;
 }
@@ -10546,7 +10548,7 @@ function setupParent() {
   var ft = document.querySelector(".foot span:last-child"); if (ft) ft.textContent = "Compte parent · suivi en lecture seule.";
 }
 function viewCours() {
-  return '<section class="wrap page-h"><p class="eyebrow">Lecture seule</p><h1>Cours</h1><p class="lead">Tous les résumés, cours, cartes mentales et schémas du programme de 3<sup>e</sup>, pour savoir ce que ton enfant révise.</p></section>' +
+  return '<section class="wrap page-h"><p class="eyebrow">Lecture seule</p><h1>Cours</h1><p class="lead">Tous les résumés, cours, cartes mentales et schémas du programme de 3<sup>e</sup>, pour savoir ce que ton enfant révise.</p>' + payBan() + '</section>' +
     '<section class="wrap sec"><div class="tiles">' + SUBJECTS.map(function (s) {
       return '<a class="tile" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="tile-code">' + s.code + '</span><span class="tile-name">' + s.name + '</span><span class="tile-meta">' + plural(B[s.id].length, "chapitre") + '</span></a>';
     }).join("") + '</div></section>';
@@ -10567,7 +10569,7 @@ function bindLinkForm(root, done) {
       setTimeout(function () { if (done) done(); }, 900);
     }, function (err) {
       var t = String(err && err.message || "");
-      say(/invalide/.test(t) ? "Code invalide ou expiré. Demande à ton enfant d’en créer un nouveau." : /essais/.test(t) ? "Trop d’essais. Réessaie dans une heure." : /parents/.test(t) ? "Ce compte n’est pas un compte parent." : "Impossible de vérifier le code. Vérifie ta connexion.");
+      say(/invalide/.test(t) ? "Code invalide ou expiré. Demande à ton enfant d’en créer un nouveau." : /essais/.test(t) ? "Trop d’essais. Réessaie dans une heure." : /deux parents/.test(t) ? "Deux parents suivent déjà cet enfant : c’est le maximum." : /parents/.test(t) ? "Ce compte n’est pas un compte parent." : "Impossible de vérifier le code. Vérifie ta connexion.");
     }).then(function () { b.disabled = false; b.textContent = "Relier"; });
   };
 }
@@ -10672,7 +10674,7 @@ function refreshKidCols() {
   getToken().then(function (t) { return sbReq("/rest/v1/progress?select=c:data->colors&user_id=eq." + id, { token: t }); })
     .then(function (rows) { setKidCols(id, rows && rows[0] ? rows[0].c : null); }, function () {});
 }
-function chapPctD(c, kn, sc) { var cs = cardsOf(c), k = cs.filter(function (x) { return kn[x.id] === 1; }).length; return Math.round(k / cs.length * 50 + (sc[c.id] || 0) / 2); }
+function chapPctD(c, kn, sc) { var cs = cardsOf(c), k = cs.filter(function (x) { return kn[x.id] === 1; }).length; if (!cs.length) return 0; return Math.round(k / cs.length * 50 + (sc[c.id] || 0) / 2); }
 function viewSuivi(d, upd) {
   var kid = KIDS.filter(function (k) { return k.child_id === KID; })[0] || {}, nm = esc(kid.name || "Ton enfant"), first = nm.split(" ")[0];
   var days = d.defiDays || {}, kn = d.known || {}, sc = d.scores || {}, miss = d.missed || {}, words = d.words || [];
@@ -11164,6 +11166,8 @@ var ARI = {
   share: '<svg viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M8.5 10.5H7a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5h-1.5"/></svg>',
   link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
   aide: '<svg viewBox="0 0 24 24"><path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5h-7l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8.5 10h7M8.5 13h4.5"/></svg>',
+  lock: '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 7.7-1.5"/></svg>',
+  legal: '<svg viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8.5h5M8.5 12.5h7M8.5 16h5"/></svg>',
   mail: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
   tuto: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.3 2.2c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>'
 };
@@ -11182,10 +11186,11 @@ function openAccount(focusAdmin) {
       '<button type="button" class="acc-row" id="btn-sound" role="switch" aria-checked="' + soundOn() + '"><span class="ar-ic">' + ARI.sound + '</span><span class="ar-t">Sons</span><span class="ar-sw"><i></i></span></button>' +
     '</div>' +
     (PARENT ? "" : '<p class="acc-lab">Mes révisions</p><div class="acc-list">' + accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet") + '</div>') +
-    '<p class="acc-lab">Compte et aide</p><div class="acc-list">' +
+    '<p class="acc-lab">Compte et aide</p><div class="acc-list">' + payRow() +
       accRow("btn-secours", "mail", "Adresse de secours", '<span id="sec-v">' + secoursLabel() + '</span>') +
       accRow("btn-tuto", "tuto", "Revoir le tutoriel", "") +
       accRow("btn-aide", "aide", "Aide et questions", "") +
+      accRow("btn-legal", "legal", "Informations légales", "") +
     '</div><button type="button" class="acc-out" id="btn-logout">Se déconnecter</button>';
   document.getElementById("acc-av").onclick = showAvatarMenu;
   document.getElementById("btn-logout").onclick = function () { this.disabled = true; this.textContent = "Déconnexion…"; logout(); };
@@ -11196,6 +11201,7 @@ function openAccount(focusAdmin) {
   if (!PARENT) document.getElementById("btn-colors").onclick = function () { closeWk(); showColorPicker(false); };
   document.getElementById("btn-secours").onclick = function () { showSecours(); };
   document.getElementById("btn-aide").onclick = function () { showAide(); };
+  document.getElementById("btn-legal").onclick = function () { showLegal(); };
   loadSecours();
   loadSw();
   if (ADMIN) { var ab = document.createElement("div"); ab.innerHTML = adminBlock(); var acc = sheet.querySelector(".wk-body .acc-push") || sheet.querySelector(".wk-body #btn-sound"); acc.parentNode.insertBefore(ab.firstChild, acc); loadAdmin(focusAdmin); loadPwResets(); }
@@ -11239,6 +11245,101 @@ function shareApp() {
   else flashMsg(SHARE_URL);
 }
 
+/* ---------- version payante (seulement si la page est construite par payant/build.sh, qui pose window.GWENA_PAY ; sinon rien ne s'affiche) ----------
+   La page ne contient que les chapitres gratuits. Les autres (c.locked) sont des fiches vides : leur contenu est dans le coffre privé
+   Supabase « cours », lisible seulement par les comptes qui ont l'accès complet. Il est gardé sur l'appareil (cache « gwcours », infos dans
+   brevet:pack) et remis en place par payant/charge.js avant le démarrage de l'appli. */
+var PAY = window.GWENA_PAY || null, OFFRE = null, payT = null, paySyncing = null;
+function nbLocked() { return CH.filter(function (c) { return c.locked; }).length; }
+function payPrix() { var c = OFFRE ? OFFRE.prix_cents : 1500; return (c % 100 ? (c / 100).toFixed(2).replace(".", ",") : c / 100) + " €"; }
+function payFin(d) { return new Date(new Date(d || (OFFRE && OFFRE.offre_fin) || "2027-07-31T22:00:00Z").getTime() - 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
+function payBan() { var n = PAY ? nbLocked() : 0; return n ? '<button type="button" class="pay-ban" data-pay><i aria-hidden="true">🔓</i><span><b>Accès complet</b><small>' + n + ' chapitres de plus, jusqu’au ' + payFin() + '</small></span></button>' : ""; }
+function payRow() { return !PAY ? "" : nbLocked() ? accRow("btn-pay", "lock", "Accès complet", "À débloquer").replace("<button ", "<button data-pay ") : '<div class="acc-row"><span class="ar-ic">' + ARI.lock + '</span><span class="ar-t">Accès complet</span><span class="ar-v">' + (OFFRE && OFFRE.fin ? "Jusqu’au " + payFin(OFFRE.fin) : "Ouvert") + '</span></div>'; }
+function viewLocked(c) {
+  var s = S[c.sub];
+  return '<section class="chead"><div class="wrap"><nav class="crumb"><a href="#">Matières</a><span>/</span><a href="#' + s.id + '">' + s.name + '</a></nav>' +
+    '<div class="chead-row"><div class="chead-n">' + pad(c.n) + '</div><div class="chead-t"><span class="tag">' + c.tag + '</span><h1>' + c.title + '</h1></div></div></div></section>' +
+    '<section class="wrap pay-ch"><h2>🔒 Chapitre de l’accès complet</h2><blockquote>' + c.resume[0] + '</blockquote>' +
+    '<ul class="pay-l"><li>' + c.nb.cours + ' parties de cours et la carte mentale</li><li>' + plural(c.nb.schema, "schéma") + '</li>' + (PARENT ? "" : '<li>' + c.nb.cards + ' flashcards et ' + c.nb.quiz + ' questions de quiz</li>') + '</ul>' +
+    '<div class="pay-btns"><button type="button" class="btn btn-fill" data-pay>Voir l’accès complet</button><a class="btn" href="#' + B[c.sub][0].id + '">Ouvrir le chapitre gratuit</a></div></section>';
+}
+function dropPack() { if (LS) LS.removeItem("brevet:pack"); return window.caches ? caches.delete("gwcours").catch(function () {}) : Promise.resolve(); }
+/* demande l'offre au serveur, puis met les cours de l'appareil en accord avec elle */
+function paySync() {
+  if (!PAY || !USER || navigator.onLine === false) return Promise.resolve();
+  if (paySyncing) return paySyncing;
+  return (paySyncing = rpc("mon_offre").then(function (o) {
+    if (!o) return;
+    OFFRE = o;
+    if (!o.acces) { if (PAY.la) return dropPack().then(function () { location.reload(); }); return; }
+    var fin = new Date(o.fin).getTime(), m = rawGet("brevet:pack", null);
+    if (PAY.la === PAY.v) { if (m && m.fin !== fin) { m.fin = fin; rawSet("brevet:pack", m); } return; }
+    return getPack(fin);
+  }).then(function () { paySyncing = null; }, function () { paySyncing = null; }));
+}
+function getPack(fin) {
+  var first = !PAY.la, box = null, essai = "gw:essai:" + PAY.v, n = 0;
+  try { n = +sessionStorage.getItem(essai) || 0; } catch (e) {}
+  if (n >= 2) { flashMsg("Accès complet ouvert, mais les cours ne se gardent pas sur cet appareil. Ferme puis rouvre l’appli."); return; }
+  if (first) { box = document.createElement("div"); box.className = "pay-dl"; box.setAttribute("role", "status"); box.textContent = "🔓 Téléchargement des cours complets…"; document.body.appendChild(box); }
+  return getToken().then(function (t) { return fetch(SB_URL + "/storage/v1/object/authenticated/cours/" + PAY.f, { headers: { apikey: SB_KEY, Authorization: "Bearer " + t } }); })
+    .then(function (r) { if (!r.ok) throw new Error("http"); return r.text(); })
+    .then(function (t) { if (!JSON.parse(t).B) throw new Error("vide"); return caches.open("gwcours").then(function (c) { return c.put("/gwcours", new Response(t, { headers: { "Content-Type": "application/json" } })); }); })
+    .then(function () {
+      rawSet("brevet:pack", { uid: USER.id, v: PAY.v, fin: fin });
+      if (!first) return; /* mise à jour des cours : prise en compte à la prochaine ouverture */
+      try { sessionStorage.setItem(essai, n + 1); } catch (e) {}
+      rawSet("brevet:bravo", USER.id); location.reload();
+    }).catch(function () { if (box) { box.textContent = "Les cours complets n’ont pas pu être téléchargés. Vérifie ta connexion, puis rouvre l’appli."; setTimeout(function () { box.remove(); }, 6000); } });
+}
+function startPay() {
+  if (PAY.la) try { sessionStorage.removeItem("gw:essai:" + PAY.v); } catch (e) {} /* cours bien gardés : le garde-fou anti-boucle repart de zéro */
+  paySync();
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") paySync(); });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-pay]")) { e.preventDefault(); if (!sheet.hidden) closeWk(); showPay(); } });
+  if (PAY.la && rawGet("brevet:bravo", null) === USER.id) { LS.removeItem("brevet:bravo"); setTimeout(function () { flashMsg("🎉 Accès complet ouvert : tous les chapitres sont là !"); if (!PARENT) confetti(document.body); }, 700); }
+}
+function payUrl(code) { return new URL("payer.html?c=" + code, location.href.split("#")[0]).href; }
+/* fenêtre « Accès complet ». Textes neutres exprès : la loi interdit de pousser un enfant à demander un achat à ses parents. */
+function showPay() {
+  if (!PAY || document.querySelector(".pay-ov")) return;
+  var ov = document.createElement("div"); ov.className = "rc-ov pay-ov"; document.body.appendChild(ov); document.body.classList.add("wk-open");
+  var close = function () { clearInterval(payT); ov.remove(); if (sheet.hidden) document.body.classList.remove("wk-open"); }, links = {};
+  function draw(kids) {
+    var ouverte = OFFRE && OFFRE.ouverte, total = function (k) { return CH.reduce(function (a, c) { return a + (c.locked ? c.nb[k] : 0); }, 0); };
+    ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Accès complet"><div class="rc-top"><span class="rc-k">🔓 Accès complet</span><button type="button" class="rc-x" data-py="close" aria-label="Fermer">✕</button></div>' +
+      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus dans les 6 matières</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li><li>Les comptes des parents sont compris</li><li>Toutes les nouveautés et corrections ajoutées d’ici le ' + payFin() + ', sans supplément</li></ul>' +
+      '<div class="pay-evo"><b>GWENA évolue avec vos retours 💬</b><p>J’améliore l’appli au fil de vos idées et de vos remarques. Une question, un problème, une erreur dans un cours ? Je réponds à chaque message (menu → Aide et questions).</p><small>Corentin, créateur de GWENA</small></div>' +
+      '<div class="pay-prix"><b>' + payPrix() + '</b><span>par élève, une seule fois, sans abonnement<br>Accès jusqu’au ' + payFin() + '</span></div>' +
+      (!OFFRE ? '<p class="nt-lead">Connecte-toi à internet pour ouvrir la page de paiement.</p>'
+        : !ouverte ? '<p class="nt-lead">Les ventes ne sont pas ouvertes pour l’instant.</p>'
+        : PARENT ? (!kids ? '<p class="nt-lead">Chargement…</p>' : kids.length ? kids.map(function (k) { return '<div class="pay-kid"><b>' + esc(k.name || "?") + '</b><button type="button" class="btn btn-fill" data-py="go" data-k="' + k.child_id + '">Page de paiement</button></div>'; }).join("") : '<p class="nt-lead">Relie d’abord le compte de ton enfant depuis la page Suivi : l’accès est lié à son compte.</p>')
+        : '<div class="pay-btns"><button type="button" class="btn btn-fill" data-py="send">Envoyer la page d’information à un adulte</button><button type="button" class="btn" data-py="go">Ouvrir la page de paiement ici</button></div>') +
+      '<p class="auth-err" hidden></p><p class="pay-note">Le paiement est réservé à un adulte. Une fois payé, le compte s’ouvre tout seul. Remboursement sur simple demande pendant 14 jours.</p></div>';
+  }
+  function lien(k) { if (links[k || ""]) return Promise.resolve(links[k || ""]); return rpc("creer_lien_paiement", k ? { p_enfant: k } : {}).then(function (c) { return (links[k || ""] = payUrl(c)); }); }
+  var rate = function () { var er = ov.querySelector(".auth-err"); if (er) { er.hidden = false; er.textContent = "Impossible de préparer la page de paiement. Vérifie ta connexion, puis réessaie."; } };
+  ov.onclick = function (e) {
+    if (e.target === ov) return close();
+    var b = e.target.closest("[data-py]"); if (!b) return;
+    var a = b.dataset.py;
+    if (a === "close") return close();
+    b.disabled = true;
+    lien(b.dataset.k).then(function (u) {
+      b.disabled = false;
+      if (a === "go") { location.href = u; return; }
+      var txt = "Voici la page d’information sur l’accès complet à GWENA, l’appli de révision du brevet de " + USER.name.split(" ")[0] + " : contenu, prix et conditions. " + u;
+      var copie = function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { flashMsg("Message et lien copiés ✓"); }, function () { flashMsg(u); }); else flashMsg(u); };
+      if (navigator.share) navigator.share({ title: "GWENA", text: txt }).catch(function (er) { if (!er || er.name !== "AbortError") copie(); }); else copie();
+    }, function () { b.disabled = false; rate(); });
+  };
+  draw(null);
+  var maj = function () { return paySync().then(function () { if (!ov.isConnected) return; if (PARENT && OFFRE) return rpc("mes_enfants").then(function (k) { draw(k || []); }); draw(null); }).catch(rate); };
+  maj();
+  if (!PARENT) lien().catch(function () {}); /* lien prêt d'avance : le menu « Partager » doit s'ouvrir dès le toucher */
+  clearInterval(payT); payT = setInterval(function () { if (document.visibilityState === "visible") paySync(); }, 8000);
+}
+
 /* ---------- aide et questions : comment joindre Corentin (créateur de GWENA) ---------- */
 var CONTACT_MAIL = "cpellouxfagot69@gmail.com", CONTACT_TEL = "";
 function showAide() {
@@ -11257,6 +11358,23 @@ function showAide() {
     '</div>' +
     '<p class="aide-sig">Corentin, créateur de GWENA</p></div>';
   ov.onclick = function (e) { if (e.target === ov || e.target.closest("[data-ai=close]")) close(); };
+}
+
+/* ---------- informations légales : toujours accessibles depuis le menu (conditions de vente : version payante seulement) ---------- */
+function showLegal() {
+  if (document.querySelector(".legal-ov")) return;
+  var ov = document.createElement("div"); ov.className = "rc-ov legal-ov"; document.body.appendChild(ov); document.body.classList.add("wk-open");
+  var close = function () { ov.remove(); if (!sheet || sheet.hidden) document.body.classList.remove("wk-open"); };
+  var page = function (href, ic, t, d) { return '<a class="aide-c" href="./' + href + '" target="_blank" rel="noopener"><span class="ar-ic">' + ARI[ic] + '</span><span><b>' + t + '</b><small>' + d + '</small></span></a>'; };
+  ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Informations légales">' +
+    '<div class="rc-top"><span class="rc-k">Informations légales</span><button type="button" class="rc-x" data-lg="close" aria-label="Fermer">✕</button></div>' +
+    '<div class="aide-l">' +
+      page("confidentialite.html", "lock", "Confidentialité", "Ce que GWENA enregistre, et comment tout supprimer") +
+      (PAY ? page("conditions.html", "legal", "Conditions de vente", "Prix, durée de l’accès, remboursement") : "") +
+    '</div>' +
+    '<p class="legal-p"><b>Éditeur</b><br>Corentin Pelloux Fagot, Lyon, France<br>Contact : menu → Aide et questions</p>' +
+    '<p class="legal-p"><b>Hébergement</b><br>Application : GitHub, Inc., San Francisco, États-Unis<br>Comptes et progression : Supabase, serveurs en Irlande</p></div>';
+  ov.onclick = function (e) { if (e.target === ov || e.target.closest("[data-lg=close]")) close(); };
 }
 
 /* ---------- adresse de secours : seule adresse où part le code « Mot de passe oublié » (table recovery, SQL secours.sql) ---------- */
@@ -11914,8 +12032,8 @@ function tutoSteps() {
       v: installHtml() },
     { k: "📱 Sur ton téléphone", s: 17, t: "Même sans réseau", d: "Une fois ouverte avec internet, GWENA marche aussi <b>hors connexion</b> : cours, flashcards, quiz et défi du jour. Ta progression est gardée sur ton téléphone et envoyée dès que le réseau revient.",
       v: '<div class="tv-off"><span class="off-bar is-off"><b>Hors connexion</b><span>Tu peux réviser : ta progression sera envoyée au retour du réseau.</span></span></div>' },
-    tutoEnd()
-  ];
+  ].concat(PAY && nbLocked() ? [{ k: "🔓 Accès complet", t: "Les chapitres avec un cadenas", d: "Le premier chapitre de chaque matière est ouvert à tous. Les autres, marqués 🔒, s’ouvrent avec l’accès complet, payé une seule fois par un adulte. Tout est expliqué dans ton menu → <b>Accès complet</b>.",
+      v: '<div class="tv-go">🔓</div>' }] : [], [tutoEnd()]);
 }
 /* dernière étape du tutoriel : mot de bienvenue signé, avec les confettis du défi du jour */
 function tutoEnd() {
@@ -12301,7 +12419,11 @@ function route() {
     if (h === "cours") { app.innerHTML = viewCours(); setNav("cours"); document.title = "Cours · GWENA"; window.scrollTo(0, 0); return; }
   }
   app.style.setProperty("--sub", "var(--fg)"); app.style.removeProperty("--ink");
-  if (S[h]) {
+  var lk = CHI[h] || (/^(flashcards|quiz)$/.test(parts[0]) && CHI[parts.slice(1).join("-")]);
+  if (lk && lk.locked) {
+    app.style.setProperty("--sub", col(lk.sub)); app.style.setProperty("--ink", ink(lk.sub)); app.innerHTML = viewLocked(lk); setNav("home");
+    document.title = lk.title + " · GWENA";
+  } else if (S[h]) {
     app.style.setProperty("--sub", col(h)); app.style.setProperty("--ink", ink(h)); app.innerHTML = viewSubject(S[h]); setNav("home");
     document.title = S[h].name + " · GWENA";
   } else if (CHI[h]) {
@@ -12400,6 +12522,7 @@ function startApp() {
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushNow(true); else pullNow().then(function (ch) { if (ch) { reloadState(); if (!document.querySelector(".df-body, .opt.is-right, .fc")) route(); } }); });
   window.addEventListener("online", function () { pushNow(); });
   setTimeout(refreshPush, 2500);
+  if (PAY) startPay();
   window.addEventListener("pagehide", function () { pushNow(true); });
   paintAvatars(); route(); var tv = +store.get("tutoDone") || 0;
   /* première ouverture : design, puis couleurs des matières, puis tutoriel (le choix du design peut recharger la page) */
