@@ -1325,7 +1325,7 @@ a.count:active{transform:scale(.98)}
 /* vidéo de présentation (écran de connexion) */
 .auth-promo{display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px 10px 10px;border:1.5px solid var(--hair);border-radius:var(--r);background:none;color:var(--fg);font:inherit;text-align:left;cursor:pointer}
 .auth-promo:active{background:var(--soft)}
-.ap-thumb{position:relative;flex:none;width:58px;height:78px;border-radius:12px;background:#111 url(promo.jpg) center 30%/cover;display:grid;place-items:center;overflow:hidden}
+.ap-thumb{position:relative;flex:none;width:58px;height:78px;border-radius:12px;background:#111 url(promo.jpg?v=10) center top/cover;display:grid;place-items:center;overflow:hidden}
 .ap-thumb i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);color:#000;font-style:normal;font-size:12px;display:grid;place-items:center;padding-left:2px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .ap-t{display:flex;flex-direction:column;gap:3px;min-width:0}
 .ap-t b{font-size:16px;font-weight:800;line-height:1.2}
@@ -10179,7 +10179,7 @@ document.addEventListener("click", function (e) {
   var di = t.closest(".dimg");
   if (di) { e.preventDefault(); e.stopPropagation(); openImg(di.dataset.file, di.dataset.cap); return; }
   var dc = t.closest("[data-close]");
-  if (dc) { e.preventDefault(); closeWk(); var hr = dc.tagName === "A" && dc.getAttribute("href"); if (hr && hr.charAt(0) === "#" && hr !== location.hash) location.hash = hr; }
+  if (dc) { e.preventDefault(); closeWk(); var hr = dc.tagName === "A" && dc.getAttribute("href"); if (hr && hr.charAt(0) !== "#") location.href = hr; /* autre page (rétractation) */ else if (hr && hr !== location.hash) location.hash = hr; }
 }, true);
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !sheet.hidden) closeWk();
@@ -10228,8 +10228,9 @@ function viewHome2() {
   return '<section class="wrap d2">' +
     '<p class="d2-hi">' + JOURS[t.getDay()] + ' ' + t.getDate() + (USER ? ' · ' + esc(USER.name.split(" ")[0]).toUpperCase() : "") + '</p>' +
     '<div class="d2-days"><b>AUJOURD’HUI</b>' + [1, 2, 3, 4].map(function (k) { return '<span>' + addDays(t, k).getDate() + '</span>'; }).join("") + '</div>' +
+    (defiLocked() ? '<button type="button" class="d2-blk d2-defi is-locked" data-pay><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">ACCÈS COMPLET</span><span class="d2-n" aria-label="À débloquer">🔒</span></button>' + payBan() :
     '<a class="d2-blk d2-defi' + (st.today ? " is-done" : "") + '" href="#defi"><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">' + FLAME + ' ' + st.n + (st.n > 1 ? " JOURS" : " JOUR") + '</span><span class="d2-n">' + (st.today ? sc + "/10" : "10 Q") + '</span></a>' +
-    weekStrip() + payBan() +
+    weekStrip() + payBan()) +
     '<a class="d2-blk d2-count"href="#examen"><span class="d2-t">J-' + j + '</span><span class="d2-n">BREVET · 24 JUIN</span></a>' +
     '<p class="d2-lab">MATIÈRES</p>' +
     SUBJECTS.map(function (s) { var p = subPct(s.id); return '<a class="d2-blk d2-sb' + (p >= 80 ? " is-done" : "") + '" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="d2-t">' + shortName(s).toUpperCase() + '</span><span class="d2-n">' + p + '%</span></a>'; }).join("") +
@@ -10769,12 +10770,13 @@ function parentSteps() {
   ];
 }
 window.addEventListener("hashchange", function () { if (location.hash === "#acces" && ADMIN) { history.replaceState(null, "", location.pathname); openAccount(true); } });
-/* vidéo de présentation (écran de connexion) : plein écran, avec le son ; verticale sur téléphone, horizontale sur grand écran */
+/* vidéo de présentation (écran de connexion et partage) : plein écran, avec le son ; verticale partout (la V10 n'existe pas en horizontal).
+   À chaque nouvelle vidéo, changer le numéro ici et dans app.css (.ap-thumb) : sinon les appareils gardent l'ancienne. */
+var PROMO = "promo-v.mp4?v=10", PROMO_IMG = "promo.jpg?v=10";
 function showPromo(onSignup) {
   if (document.querySelector(".promo-ov")) return;
-  var wide = innerWidth > innerHeight && innerWidth >= 700;
-  var ov = document.createElement("div"); ov.className = "promo-ov" + (wide ? " wide" : ""); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Vidéo de présentation de GWENA");
-  ov.innerHTML = '<video class="promo-v" src="' + (wide ? "promo-h.mp4" : "promo-v.mp4") + '" poster="promo.jpg" playsinline controls autoplay preload="auto"></video>' +
+  var ov = document.createElement("div"); ov.className = "promo-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-modal", "true"); ov.setAttribute("aria-label", "Vidéo de présentation de GWENA");
+  ov.innerHTML = '<video class="promo-v" src="' + PROMO + '" poster="' + PROMO_IMG + '" playsinline controls autoplay preload="auto"></video>' +
     '<button type="button" class="promo-x" data-pv="close" aria-label="Fermer la vidéo">✕</button>' +
     '<div class="promo-end" hidden><button type="button" class="btn btn-fill" data-pv="signup">Créer mon compte</button><button type="button" class="btn" data-pv="again">Revoir la vidéo</button></div>';
   document.body.appendChild(ov); document.body.classList.add("wk-open");
@@ -10875,7 +10877,7 @@ function showLogin() {
       '<div class="auth-logo">' + GLOGO + 'GWENA</div>' +
       '<h1>' + (isNew ? "Créer ton compte" : "Bon retour !") + '</h1>' +
       '<p class="auth-lead">' + (!isNew ? "Connecte-toi pour retrouver ta progression, sur n’importe quel appareil." : role === "parent" ? "Suis les révisions de ton enfant : séries, flashcards, quiz et erreurs, en lecture seule." : "Un prénom et un mot de passe suffisent. Ton compte marche sur tous tes appareils.") + '</p>' +
-      '<button type="button" class="auth-promo" data-promo><span class="ap-thumb"><i aria-hidden="true">▶</i></span><span class="ap-t"><b>Découvrir GWENA en vidéo</b><small>30 secondes · avec le son 🔊</small></span></button>' +
+      '<button type="button" class="auth-promo" data-promo><span class="ap-thumb"><i aria-hidden="true">▶</i></span><span class="ap-t"><b>Découvrir GWENA en vidéo</b><small>36 secondes · avec le son 🔊</small></span></button>' +
       (olds.length ? '<p class="auth-new"><b>Nouveau : les comptes sont en ligne.</b> Crée ton compte avec le même prénom (' + olds.map(function (u) { return esc(u.name); }).join(", ") + ') : ta progression de cet appareil sera reprise automatiquement.</p>' : "") +
       '<div class="seg auth-seg"><button type="button" data-mode="login" class="' + (isNew ? "" : "on") + '">Se connecter</button><button type="button" data-mode="new" class="' + (isNew ? "on" : "") + '">Créer un compte</button></div>' +
       '<form id="auth-form" novalidate>' +
@@ -11180,7 +11182,7 @@ function openAccount(focusAdmin) {
   sheet.hidden = false; document.body.classList.add("wk-open");
   sheet.querySelector(".wk-body").innerHTML = '<div class="acc"><button type="button" class="acc-av-btn" id="acc-av" aria-label="' + (avatarUrl() ? "Modifier ma photo de profil" : "Ajouter une photo de profil") + '"><b class="acc-av' + (avatarUrl() ? " has-img" : "") + '">' + avHtml() + '</b>' + (avatarUrl() ? "" : '<span class="av-plus" aria-hidden="true"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9"/></svg></span>') + '</button><div><h3>' + esc(USER.name) + '</h3><p class="wk-d">Compte en ligne · tous tes appareils</p></div></div>' +
     '<p class="wk-e acc-sync" id="acc-sync"></p>' + swBlock() +
-    (PARENT ? kidsBlock() : '<div class="acc-streak"><span class="flame' + (streakInfo().today ? "" : " off") + '">' + FLAME + '</span><div><b>' + plural(streakInfo().n, "jour") + ' de suite</b><span>Record : ' + plural(streakInfo().best, "jour") + '</span></div></div>' + defiCal(5) + parentsBlock()) + pushBlock() +
+    (PARENT ? kidsBlock() : defiLocked() && !streakInfo().total ? parentsBlock() : '<div class="acc-streak"><span class="flame' + (streakInfo().today ? "" : " off") + '">' + FLAME + '</span><div><b>' + plural(streakInfo().n, "jour") + ' de suite</b><span>Record : ' + plural(streakInfo().best, "jour") + '</span></div></div>' + defiCal(5) + parentsBlock()) + pushBlock() +
     '<div class="acc-list">' +
       (PARENT ? "" : accRow("", "carnet", "Mon carnet de mots", String(store.get("words", []).length), "#carnet")) +
       accRow("btn-perso", "colors", "Personnaliser", PARENT ? "" : colDots(null, 3)) +
@@ -11231,7 +11233,7 @@ function showInfos() {
 
 
 /* ---------- partager GWENA : un seul bouton → menu « Partager » du téléphone avec un message, le lien et la vidéo ---------- */
-var SHARE_URL = "https://kywostudio.com/gwena/";
+var SHARE_URL = window.GWENA_PAY ? "https://gwena.kywostudio.com/" : "https://kywostudio.com/gwena/";
 function shareText() {
   return PARENT
     ? "Bonjour ! 👋 Je vous partage GWENA, une appli qui aide nos ados à réviser le brevet : cours, flashcards, quiz et un défi de 5 minutes par jour 🔥 Et un suivi parent pour voir leurs progrès sans être sur leur dos 😉 Rejoignez-nous ! 👉 " + SHARE_URL
@@ -11241,8 +11243,10 @@ function shareText() {
 var shareFile = null, shareLoading = null;
 function prepShareFile() {
   if (shareFile || shareLoading || !(navigator.share && navigator.canShare && window.File)) return;
-  var get = function () { return fetch("promo-v.mp4").then(function (r) { if (!r.ok) throw new Error("http"); return r; }); };
-  shareLoading = (window.caches ? caches.open("gwena-v1-promo").then(function (c) { return c.match("promo-v.mp4").then(function (m) { return m || get().then(function (r) { c.put("promo-v.mp4", r.clone()).catch(function () {}); return r; }); }); }).catch(get) : get())
+  var get = function () { return fetch(PROMO).then(function (r) { if (!r.ok) throw new Error("http"); return r; }); };
+  shareLoading = (window.caches ? caches.open("gwena-v1-promo").then(function (c) { return c.match(PROMO).then(function (m) { return m || get().then(function (r) {
+    var cp = r.clone(); c.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return c.delete(k); })); }).then(function () { return c.put(PROMO, cp); }).catch(function () {}); // l'ancienne vidéo laisse la place
+    return r; }); }); }).catch(get) : get())
     .then(function (r) { return r.blob(); })
     .then(function (b) { var f = new File([b], "GWENA.mp4", { type: "video/mp4" }); if (navigator.canShare({ files: [f] })) shareFile = f; })
     .catch(function () {}).then(function () { shareLoading = null; });
@@ -11272,6 +11276,13 @@ function shareApp() {
    brevet:pack) et remis en place par payant/charge.js avant le démarrage de l'appli. */
 var PAY = window.GWENA_PAY || null, OFFRE = null, payT = null, paySyncing = null;
 function nbLocked() { return CH.filter(function (c) { return c.locked; }).length; }
+/* le défi du jour fait partie de l'accès complet : sans lui, un cadenas, et aucun rappel « fais ton défi » */
+function defiLocked() { return !!PAY && !PARENT && nbLocked() > 0; }
+function viewDefiLocked() {
+  return '<section class="wrap pay-ch"><nav class="crumb"><a href="#">← Accueil</a></nav><h2>🔒 Le défi du jour fait partie de l’accès complet</h2>' +
+    '<ul class="pay-l"><li>10 exercices variés chaque jour, environ 5 minutes</li><li>Des questions sur tout le programme, dans les 6 matières</li><li>Un historique des défis réussis</li></ul>' +
+    '<div class="pay-btns"><button type="button" class="btn btn-fill" data-pay>Voir l’accès complet</button><a class="btn" href="#quiz">Faire un quiz gratuit</a></div></section>';
+}
 function payPrix() { var c = OFFRE ? OFFRE.prix_cents : 1500; return (c % 100 ? (c / 100).toFixed(2).replace(".", ",") : c / 100) + " €"; }
 function payFin(d) { return new Date(new Date(d || (OFFRE && OFFRE.offre_fin) || "2027-07-31T22:00:00Z").getTime() - 1000).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }); }
 function payBan() { var n = PAY ? nbLocked() : 0; return n ? '<button type="button" class="pay-ban" data-pay><i aria-hidden="true">🔓</i><span><b>Accès complet</b><small>' + n + ' chapitres de plus, jusqu’au ' + payFin() + '</small></span></button>' : ""; }
@@ -11300,6 +11311,7 @@ function paySync() {
   return (paySyncing = rpc("mon_offre").then(function (o) {
     if (!o) return;
     OFFRE = o;
+    if (!o.acces && !PARENT && rawGet("brevet:push", null) === USER.id) disablePush().catch(function () {}); /* accès refermé : plus de rappels pour un défi fermé */
     if (!o.acces) { if (PAY.la) return dropPack().then(function () { location.reload(); }); return; }
     var fin = new Date(o.fin).getTime(), m = rawGet("brevet:pack", null);
     if (PAY.la === PAY.v) { if (m && m.fin !== fin) { m.fin = fin; rawSet("brevet:pack", m); } return; }
@@ -11337,14 +11349,14 @@ function showPay() {
   function draw(kids) {
     var ouverte = OFFRE && OFFRE.ouverte, total = function (k) { return CH.reduce(function (a, c) { return a + (c.locked ? c.nb[k] : 0); }, 0); };
     ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Accès complet"><div class="rc-top"><span class="rc-k">🔓 Accès complet</span><button type="button" class="rc-x" data-py="close" aria-label="Fermer">✕</button></div>' +
-      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus dans les 6 matières</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li><li>Les comptes des parents sont compris</li><li>Toutes les nouveautés et corrections ajoutées d’ici le ' + payFin() + ', sans supplément</li></ul>' +
-      '<div class="pay-evo"><b>GWENA évolue avec vos retours 💬</b><p>J’améliore l’appli au fil de vos idées et de vos remarques. Une question, un problème, une erreur dans un cours ? Je réponds à chaque message (menu → Aide et infos).</p><small>Corentin, créateur de GWENA</small></div>' +
+      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus ' + (PARENT ? "et le défi du jour" : "dans les 6 matières") + '</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li>' + (PARENT ? "" : '<li>Le défi du jour : 10 exercices variés</li>') + '<li>Comptes parents et nouveautés compris</li></ul>' +
+      '<p class="pay-evo">💬 <b>GWENA évolue avec vos retours.</b> Une idée, une erreur ? Corentin, son créateur, répond à chaque message.</p>' +
       '<div class="pay-prix"><b>' + payPrix() + '</b><span>par élève, une seule fois, sans abonnement<br>Accès jusqu’au ' + payFin() + '</span></div>' +
       (!OFFRE ? '<p class="nt-lead">Connecte-toi à internet pour ouvrir la page de paiement.</p>'
         : !ouverte ? '<p class="nt-lead">Les ventes ne sont pas ouvertes pour l’instant.</p>'
         : PARENT ? (!kids ? '<p class="nt-lead">Chargement…</p>' : kids.length ? kids.map(function (k) { return '<div class="pay-kid"><b>' + esc(k.name || "?") + '</b><button type="button" class="btn btn-fill" data-py="go" data-k="' + k.child_id + '">Page de paiement</button></div>'; }).join("") : '<p class="nt-lead">Relie d’abord le compte de ton enfant depuis la page Suivi : l’accès est lié à son compte.</p>')
         : '<div class="pay-btns"><button type="button" class="btn btn-fill" data-py="send">Envoyer la page d’information à un adulte</button><button type="button" class="btn" data-py="go">Ouvrir la page de paiement ici</button></div>') +
-      '<p class="auth-err" hidden></p><p class="pay-note">Le paiement est réservé à un adulte. Une fois payé, le compte s’ouvre tout seul. Pendant 14 jours, l’achat peut être annulé en ligne et remboursé.</p></div>';
+      '<p class="auth-err" hidden></p><p class="pay-note">Paiement réservé à un adulte. Achat annulable en ligne et remboursé pendant 14 jours.</p></div>';
   }
   function lien(k) { if (links[k || ""]) return Promise.resolve(links[k || ""]); return rpc("creer_lien_paiement", k ? { p_enfant: k } : {}).then(function (c) { return (links[k || ""] = payUrl(c)); }); }
   var rate = function () { var er = ov.querySelector(".auth-err"); if (er) { er.hidden = false; er.textContent = "Impossible de préparer la page de paiement. Vérifie ta connexion, puis réessaie."; } };
@@ -11587,11 +11599,12 @@ function showNotifSetup(mandatory, done) {
 /* à l'ouverture : adresse de secours (obligatoire), puis horaires de notification */
 function ensureSetup() { ensureSecours(ensureNotif); }
 function ensureNotif() {
-  if (!USER || notifPrefs()) return;
+  if (!USER || notifPrefs() || defiLocked()) return;
   if (document.querySelector(".tuto, .rc-ov")) { setTimeout(ensureNotif, 1500); return; }
   showNotifSetup(true, function () { if (PARENT) showRecap(false); });
 }
 function pushBlock() {
+  if (defiLocked() && rawGet("brevet:push", null) !== USER.id) return '<div class="acc-push" id="acc-push" style="display:none"></div>';
   var on = pushSupported() && Notification.permission === "granted" && rawGet("brevet:push", null) === (USER && USER.id);
   var h = '<div class="acc-push" id="acc-push"><b>' + (PARENT ? "🔔 Notifications" : "🔔 Rappels du défi") + '</b><div class="nt-hours"><span>🕒 ' + (notifPrefs() ? notifText(notifPrefs()).replace(/^à /, "À ").replace(/, seulement si.*$/, "") : "Aucun horaire choisi") + '</span><button type="button" class="link" data-notif-edit>Modifier les horaires</button></div>';
   if (!pushSupported() && IS_IOS && !STANDALONE) return h + '<p>Sur iPhone, les notifications marchent quand GWENA est installée sur l’écran d’accueil. Installe-la, ouvre-la depuis son icône et reviens ici.</p>' + installHtml() + '</div>';
@@ -12035,7 +12048,7 @@ function tutoSteps() {
   if (PARENT) return parentSteps();
   var tiles = '<div class="tv-tiles">' + SUBJECTS.map(function (s) { return '<span style="background:' + col(s.id) + '"><b>' + s.code + '</b><i>' + s.name.split(" ")[0] + '</i></span>'; }).join("") + '</div>';
   return [
-    { t: "Bienvenue" + (USER ? ", " + esc(USER.name) : "") + " !", d: "GWENA regroupe tout le programme de 3e : <b>52 chapitres</b> dans les 6 matières de l’examen. Voici un tour rapide en 4 parties : <b>réviser un chapitre</b>, <b>le défi du jour</b>, <b>ton compte</b> et <b>ton téléphone</b>.", v: tiles },
+    { t: "Bienvenue" + (USER ? ", " + esc(USER.name) : "") + " !", d: "GWENA regroupe tout le programme de 3e : <b>52 chapitres</b> dans les 6 matières de l’examen. Voici un tour rapide en " + (defiLocked() ? "3 parties : <b>réviser un chapitre</b>" : "4 parties : <b>réviser un chapitre</b>, <b>le défi du jour</b>") + ", <b>ton compte</b> et <b>ton téléphone</b>.", v: tiles },
     { k: "📚 Réviser un chapitre", t: "Choisis une matière, puis un chapitre", d: "Sur l’accueil, touche une case de couleur. Les chapitres s’affichent dans l’ordre du programme, avec une barre qui montre ta progression.",
       v: '<div class="tv-list"><span style="--sub:var(--hg)"><b>01</b> La Première Guerre mondiale<i></i></span><span style="--sub:var(--hg)"><b>02</b> Démocraties et totalitarismes<i style="width:40%"></i></span><span style="--sub:var(--hg)"><b>03</b> La Seconde Guerre mondiale<i style="width:15%"></i></span></div>' },
     { k: "📚 Réviser un chapitre", t: "Les 6 onglets d’un chapitre", d: "",
@@ -12059,9 +12072,9 @@ function tutoSteps() {
     { k: "👤 Ton compte", s: 19, t: "Une question ? 💬", d: "Une question, une idée, un souci avec l’appli ? Dans ton menu → <b>Aide et infos</b> : tu y trouves comment joindre Corentin, le créateur de GWENA, par e-mail.", v: '<div class="tv-go">💬</div>' },
     { k: "📱 Sur ton téléphone", s: 10, t: "Installe GWENA comme une vraie appli", d: "Sur iPhone comme sur Android : GWENA s’ouvre alors en plein écran avec son icône. <b>Indispensable sur iPhone</b> pour recevoir tes rappels.",
       v: installHtml() },
-    { k: "📱 Sur ton téléphone", s: 17, t: "Même sans réseau", d: "Une fois ouverte avec internet, GWENA marche aussi <b>hors connexion</b> : cours, flashcards, quiz et défi du jour. Ta progression est gardée sur ton téléphone et envoyée dès que le réseau revient.",
+    { k: "📱 Sur ton téléphone", s: 17, t: "Même sans réseau", d: "Une fois ouverte avec internet, GWENA marche aussi <b>hors connexion</b> : cours, flashcards" + (defiLocked() ? " et quiz" : ", quiz et défi du jour") + ". Ta progression est gardée sur ton téléphone et envoyée dès que le réseau revient.",
       v: '<div class="tv-off"><span class="off-bar is-off"><b>Hors connexion</b><span>Tu peux réviser : ta progression sera envoyée au retour du réseau.</span></span></div>' },
-  ].concat(PAY && nbLocked() ? [{ k: "🔓 Accès complet", t: "Les chapitres avec un cadenas", d: "Le premier chapitre de chaque matière est ouvert à tous. Les autres, marqués 🔒, s’ouvrent avec l’accès complet, payé une seule fois par un adulte. Tout est expliqué dans ton menu → <b>Accès complet</b>.",
+  ].filter(function (x) { return !defiLocked() || x.k !== "🔥 Chaque jour"; }).concat(PAY && nbLocked() ? [{ k: "🔓 Accès complet", t: "Les chapitres avec un cadenas", d: "Le premier chapitre de chaque matière est ouvert à tous. Les autres et le <b>défi du jour</b> (10 exercices variés), marqués 🔒, s’ouvrent avec l’accès complet, payé une seule fois par un adulte. Tout est expliqué dans ton menu → <b>Accès complet</b>.",
       v: '<div class="tv-go">🔓</div>' }] : [], [tutoEnd()]);
 }
 /* dernière étape du tutoriel : mot de bienvenue signé, avec les confettis du défi du jour */
@@ -12130,6 +12143,7 @@ function defiCal(weeks, dd) {
   return '<div class="dcal"><div class="dcal-h">' + WD.map(function (l) { return "<span>" + l + "</span>"; }).join("") + '</div><div class="dcal-g">' + cells.join("") + '</div><p class="dcal-s">' + plural(nDone, "défi") + ' réussi' + (nDone > 1 ? "s" : "") + ' sur les ' + weeks + ' dernières semaines</p></div>';
 }
 function defiCard() {
+  if (defiLocked()) return '<button type="button" class="defi defi-lock" data-pay><i aria-hidden="true">🔒</i><span><b>Défi du jour</b><small>10 exercices variés chaque jour, avec l’accès complet</small></span></button>';
   var s = streakInfo(), days = defiDays(), sc = days[dayKey()];
   return '<div class="defi' + (s.today ? " is-done" : "") + '">' +
     '<div class="defi-top"><span class="flame' + (s.today ? "" : " off") + '">' + FLAME + '</span><div class="defi-n"><b>' + s.n + '</b><span>' + (s.n > 1 ? "jours de suite" : "jour de suite") + '</span></div><span class="defi-best">Record<br><b>' + s.best + '</b></span></div>' +
@@ -12506,6 +12520,8 @@ function route() {
   } else if (parts[0] === "carnet") {
     app.innerHTML = viewCarnet(); setNav(""); document.title = "Mon carnet · GWENA";
     bindCarnet(parts[1] === "revision");
+  } else if (h === "defi" && defiLocked()) {
+    app.innerHTML = viewDefiLocked(); setNav("home"); document.title = "Défi du jour · GWENA";
   } else if (h === "defi") {
     app.innerHTML = '<section class="wrap defi-page" id="defi"></section>'; setNav("home"); document.title = "Défi du jour · GWENA";
     document.body.classList.add("defi-mode"); mountDefi(document.getElementById("defi"));
