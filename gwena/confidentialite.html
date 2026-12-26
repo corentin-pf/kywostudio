@@ -9,7 +9,8 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; background: #fff; color: #0b0b0c; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    @font-face{font-family:Fleches;font-weight:100 900;unicode-range:U+2190,U+2192,U+2194;src:url(data:font/woff;base64,d09GRgABAAAAAALEAAoAAAAAAzgAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC0AAABgZzRnj2NtYXAAAAGgAAAANAAAAEQhp0ONZ2x5ZgAAAeAAAABsAAAAtg4W85VoZWFkAAAA9AAAADYAAAA2MZPeiGhoZWEAAAEsAAAAHgAAACQHjgM9aG10eAAAAZQAAAAKAAAACgRMADxsb2NhAAAB1AAAAAoAAAAKAHUANG1heHAAAAFMAAAAGAAAACAACAASbmFtZQAAAkwAAABPAAAAYFFSgL1wb3N0AAACnAAAACUAAAA6WEw2vgABAAAAAQAAqKApk18PPPUAAwPoAAAAAOdUzYUAAAAA51TNhQA8AAUDmAKZAAAAAwACAAAAAAAAeJxjYGRgYN7xXxtIXmGwYbBhnsEAFEEBjABkmAPTAAB4nGNgZGBgYGEQYGBmAAEmBjQAAAKiABt4nGNgZr7COIGBlYGFgTigAGPYAwEDg+IExSnMO/5rMzAw72C4iqkWACutB4wAAAAD1AAAADwAPAA8AAB4nGNgYGBiYGBgBmIRIMkIplkYDIA0BxAC5RQnKE5SnPL/P4J1r+he/r18sFowAAATnwyRAAAAAAAaADQAWwAAeJxjYGKwYWBlnsE0k4GZgZOBQdhUUZRZnZHRnNGGme+PIyPnv++OjF6MijEx/54AeYycjv+2MWDRo8oozsjI3gXUs4TRy/Hfd6BCkCY9MAdoBlAlsh5+ZJsUIXqZDsDtQzUEYTPMNADTdi6IeJwliMEJwCAQBEcjSD6pIHWkBAuwA5FDH/dS7D9nMgvDsEDgwbFxxM8bbx05cOG057L97a3upFK7zCxtaRkkFKHSzZNsbiz7CuMFQOsL2AB4nGNgYsAPWBgYGJkYmRlZWIsy0zNKWHJS00pYkvJLMgAunQWWAAAA) format("woff")}
+    body { font-family: Fleches, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     .page { max-width: 640px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top, 0px)) 22px 64px; }
     .retour { display: inline-block; color: #6b6b72; text-decoration: none; font-weight: 600; font-size: 14px; margin-bottom: 28px; }
     .logo { font-weight: 800; letter-spacing: .02em; font-size: 15px; margin-bottom: 6px; }
@@ -103,7 +104,8 @@
 
     <h2>Combien de temps</h2>
     <p>
-      Les données sont gardées tant que le compte existe. Sur simple demande par e-mail
+      Les données sont gardées tant que le compte est utilisé. Un compte resté 2 ans sans être ouvert est supprimé,
+      avec toute sa progression. Sur simple demande par e-mail
       (de l'élève ou d'un parent), le compte et toutes ses données sont supprimés définitivement.
     </p>
 

@@ -21,6 +21,8 @@
 body{margin:0}
 img{max-width:100%}
 [hidden]{display:none!important}
+/* flèches ← → ↔ : généré par outils-police/fleches.py */
+@font-face{font-family:Fleches;font-weight:100 900;unicode-range:U+2190,U+2192,U+2194;src:url(data:font/woff;base64,d09GRgABAAAAAALEAAoAAAAAAzgAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC0AAABgZzRnj2NtYXAAAAGgAAAANAAAAEQhp0ONZ2x5ZgAAAeAAAABsAAAAtg4W85VoZWFkAAAA9AAAADYAAAA2MZPeiGhoZWEAAAEsAAAAHgAAACQHjgM9aG10eAAAAZQAAAAKAAAACgRMADxsb2NhAAAB1AAAAAoAAAAKAHUANG1heHAAAAFMAAAAGAAAACAACAASbmFtZQAAAkwAAABPAAAAYFFSgL1wb3N0AAACnAAAACUAAAA6WEw2vgABAAAAAQAAqKApk18PPPUAAwPoAAAAAOdUzYUAAAAA51TNhQA8AAUDmAKZAAAAAwACAAAAAAAAeJxjYGRgYN7xXxtIXmGwYbBhnsEAFEEBjABkmAPTAAB4nGNgZGBgYGEQYGBmAAEmBjQAAAKiABt4nGNgZr7COIGBlYGFgTigAGPYAwEDg+IExSnMO/5rMzAw72C4iqkWACutB4wAAAAD1AAAADwAPAA8AAB4nGNgYGBiYGBgBmIRIMkIplkYDIA0BxAC5RQnKE5SnPL/P4J1r+he/r18sFowAAATnwyRAAAAAAAaADQAWwAAeJxjYGKwYWBlnsE0k4GZgZOBQdhUUZRZnZHRnNGGme+PIyPnv++OjF6MijEx/54AeYycjv+2MWDRo8oozsjI3gXUs4TRy/Hfd6BCkCY9MAdoBlAlsh5+ZJsUIXqZDsDtQzUEYTPMNADTdi6IeJwliMEJwCAQBEcjSD6pIHWkBAuwA5FDH/dS7D9nMgvDsEDgwbFxxM8bbx05cOG057L97a3upFK7zCxtaRkkFKHSzZNsbiz7CuMFQOsL2AB4nGNgYsAPWBgYGJkYmRlZWIsy0zNKWHJS00pYkvJLMgAunQWWAAAA) format("woff")}
 /* Layout : pensé d'abord pour le téléphone. Cartes aux coins arrondis façon fenêtres macOS/iOS, filets noirs nets,
    barre d'onglets en bas sur mobile. Le noir et blanc porte tout ; la couleur ne sert qu'à repérer la matière. */
 :root{
@@ -33,8 +35,8 @@ img{max-width:100%}
   --r-xs:8px; --r-sm:12px; --r:16px; --r-lg:22px;
   --bw:1.5px;
   --hh:68px;
-  --font:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --font:Fleches,"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --mono:Fleches,ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --sub:var(--fg);
   --link:#1558d6;
 }
@@ -642,7 +644,7 @@ mark{background:color-mix(in srgb, #ffd60a 55%, transparent);color:inherit;borde
 .mm-wrap{border:var(--bw) solid var(--hair);border-radius:var(--r-lg);background:#fffdf8;overflow:auto;-webkit-overflow-scrolling:touch;max-height:78vh}
 .mm-in{margin:0 auto}
 .mm-svg{display:block;width:100%;height:auto}
-.mm-svg text{font:600 14px "Helvetica Neue",Helvetica,Arial,sans-serif;fill:#1b1b1f}
+.mm-svg text{font:600 14px Fleches,"Helvetica Neue",Helvetica,Arial,sans-serif;fill:#1b1b1f}
 .mm-svg .mm-bt{font-size:17px;font-weight:800}
 .mm-svg .mm-ico{font-size:24px}
 .mm-svg .mm-tg{fill:#fff;font-size:16px;font-weight:800}
