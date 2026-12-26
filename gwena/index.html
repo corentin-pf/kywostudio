@@ -27,7 +27,7 @@ img{max-width:100%}
   --bg:#ffffff; --fg:#0b0b0c; --mute:#6b6b72; --soft:#f2f2f5; --hair:#e2e2e7; --raise:#ffffff;
   --on:#ffffff; --on-dim:rgba(255,255,255,.32);
   --fr:#FF1F3D; --ma:#0057FF; --hg:#FF7A00; --svt:#00C04B; --pc:#A600FF; --te:#00B3D6;
-  --fr-ink:#fff; --ma-ink:#fff; --hg-ink:#fff; --svt-ink:#fff; --pc-ink:#fff; --te-ink:#fff;
+  --fr-ink:#fff; --ma-ink:#fff; --hg-ink:#000; --svt-ink:#000; --pc-ink:#fff; --te-ink:#000;
   --ok:#178A3E; --ko:#E5302A;
   --shadow:0 1px 2px rgba(0,0,0,.06), 0 4px 14px rgba(0,0,0,.06);
   --r-xs:8px; --r-sm:12px; --r:16px; --r-lg:22px;
@@ -128,7 +128,7 @@ p{margin:0}
 .band-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
 .band-meta span{border:var(--bw) solid var(--on);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
 .band .btn{background:var(--on);color:#0b0b0c;border-color:var(--on)}
-.band .btn.ghost{background:transparent;color:var(--on)}
+.band .btn.ghost{background:transparent;color:var(--ink,var(--on));border-color:currentColor}
 .crumb{display:flex;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700}
 .crumb a{text-decoration:none;opacity:.85}
 .crumb span{opacity:.5}
@@ -216,7 +216,7 @@ p{margin:0}
 .flow li{position:relative;flex:1 1 0;min-width:140px;border:var(--bw) solid var(--fg);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:6px}
 .flow li:not(:last-child)::after{content:"→";position:absolute;right:-25px;top:50%;transform:translateY(-50%);font-weight:800;font-size:20px;color:var(--sub)}
 .flow-n{width:26px;height:26px;border-radius:8px;background:var(--sub);color:var(--ink,var(--on));display:grid;place-items:center;font-size:13px;font-weight:800}
-.flow b{font-size:16px;font-weight:800;line-height:1.2}
+.flow b{font-size:16px;font-weight:800;line-height:1.2;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
 .flow span{font-size:13px;color:var(--mute);line-height:1.4}
 
 .tl{list-style:none;margin:0;padding:0 0 0 4px;border-left:3px solid var(--sub)}
@@ -513,7 +513,7 @@ footer{margin-top:56px;border-top:var(--bw) solid var(--fg)}
 .chips-l + .chips{margin-top:8px}
 .chip small{font-weight:600;opacity:.6;font-variant-numeric:tabular-nums}
 .chaps-pick .chip b{font-variant-numeric:tabular-nums;color:var(--sub)}
-.chaps-pick .chip.on b{color:var(--on)}
+.chaps-pick .chip.on b{color:var(--ink,var(--on))}
 @media (max-width:760px){ .page-h .lead{display:none} .page-h h1{font-size:2.4rem;margin:8px 0 4px} .chips-l{margin-top:12px} }
 
 /* ---------- Mots illustrés et pop-up ---------- */
@@ -756,7 +756,7 @@ mark{background:color-mix(in srgb, #ffd60a 55%, transparent);color:inherit;borde
 .defi{margin-top:24px;border:var(--bw) solid var(--fg);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(160deg,rgba(255,138,31,.10),transparent 55%)}
 .defi-top{display:flex;align-items:center;gap:12px}
 .defi-n{display:flex;flex-direction:column;line-height:1}
-.defi-n b{font-size:40px;font-weight:800;letter-spacing:-.04em;color:#FF7A00;font-variant-numeric:tabular-nums}
+.defi-n b{font-size:40px;font-weight:800;letter-spacing:-.04em;color:#D95F00;font-variant-numeric:tabular-nums}
 .defi:not(.is-done) .defi-n b{color:var(--fg)}
 .defi-n span{font-size:14px;font-weight:700;color:var(--mute);margin-top:4px}
 .defi-best{margin-left:auto;text-align:center;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
@@ -768,9 +768,9 @@ mark{background:color-mix(in srgb, #ffd60a 55%, transparent);color:inherit;borde
 .ws.ws-on i{background:#FFE6CC}
 .ws i .flame-svg{width:16px;height:20px}
 .ws.ws-today i{border-color:#FF7A00}
-.ws.ws-today small{color:#FF7A00}
+.ws.ws-today small{color:#B85000}
 .ws.ws-fut i{opacity:.5}
-.defi-btn{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:#00C04B;color:#fff;border-radius:16px;padding:14px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #009A3B;transition:transform .08s,box-shadow .08s}
+.defi-btn{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;background:#00C04B;color:#000;border-radius:16px;padding:14px;font-weight:800;font-size:17px;box-shadow:0 4px 0 #009A3B;transition:transform .08s,box-shadow .08s}
 .defi-btn small{font-weight:600;font-size:12px;opacity:.9}
 .defi-btn:active{transform:translateY(4px);box-shadow:0 0 0 #009A3B}
 .defi-btn.ghost{background:var(--bg);color:var(--fg);border:2px solid var(--hair);box-shadow:0 4px 0 var(--hair);font-size:15px}
@@ -866,7 +866,7 @@ body.defi-mode .tabbar,body.defi-mode footer{display:none}
 @keyframes qpulse{50%{transform:scale(1.08)}}
 /* pied et retour */
 .df-foot{margin-top:auto;position:sticky;bottom:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
-.df-check{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:800;background:#00C04B;color:#fff;box-shadow:0 4px 0 #009A3B;cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.df-check{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:16px;padding:16px;font:inherit;font-size:17px;font-weight:800;background:#00C04B;color:#000;box-shadow:0 4px 0 #009A3B;cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s}
 .df-check:active{transform:translateY(4px);box-shadow:none}
 .df-check:disabled{background:var(--soft);color:var(--mute);box-shadow:0 4px 0 var(--hair);cursor:default;transform:none}
 .df-fb{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:18px max(16px,env(safe-area-inset-left,0px)) calc(18px + env(safe-area-inset-bottom,0px));animation:fbup .3s cubic-bezier(.2,.9,.3,1.15)}
@@ -884,7 +884,7 @@ body.defi-mode .tabbar,body.defi-mode footer{display:none}
 .df-fb-t{font-size:15px;line-height:1.45;color:#1b1b1f;max-height:28vh;overflow:auto}
 .df-more{display:block;color:#4b4b52;font-size:14px;margin-top:4px}
 .df-next{border:0;border-radius:16px;padding:15px;font:inherit;font-size:17px;font-weight:800;color:#fff;cursor:pointer;transition:transform .08s}
-.df-fb.ok .df-next{background:#00C04B;box-shadow:0 4px 0 #009A3B}
+.df-fb.ok .df-next{color:#000;background:#00C04B;box-shadow:0 4px 0 #009A3B}
 .df-fb.ko .df-next{background:var(--ko);box-shadow:0 4px 0 #C20D28}
 .df-next:active{transform:translateY(4px);box-shadow:none}
 .df-override{border:0;background:none;color:#E0102E;font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;align-self:flex-start;padding:0}
@@ -897,7 +897,7 @@ body.defi-mode .tabbar,body.defi-mode footer{display:none}
 @keyframes flamein{from{transform:scale(0) rotate(-20deg)}}
 @keyframes bump{40%{transform:scale(1.25)}}
 .de-n{position:absolute;left:0;right:0;bottom:16px;font-size:40px;font-weight:900;color:#8A3A00;font-variant-numeric:tabular-nums}
-.df-end h2{font-size:28px;font-weight:800;color:#FF7A00}
+.df-end h2{font-size:28px;font-weight:800;color:#D95F00}
 .de-msg{font-size:16px;color:var(--mute)}
 .de-msg b{color:var(--fg)}
 .de-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
@@ -913,9 +913,9 @@ body.defi-mode .tabbar,body.defi-mode footer{display:none}
 .dcal-h span{font-size:11px;font-weight:800;color:var(--mute);text-align:center;padding-bottom:4px}
 .dc{aspect-ratio:1;border-radius:10px;background:var(--soft);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
 .dc b{font-size:13px;font-weight:700;color:var(--mute)}
-.dc small{font-size:9px;font-weight:800;color:#fff;opacity:.95}
+.dc small{font-size:9px;font-weight:800;color:#000}
 .dc.dc-on{background:linear-gradient(160deg,#FF9A1F,#FF7A00)}
-.dc.dc-on b{color:#fff}
+.dc.dc-on b{color:#000}
 .dc.dc-today{box-shadow:inset 0 0 0 2px #FF7A00}
 .dc.dc-fut{opacity:.35}
 .dcal-s{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
@@ -945,7 +945,7 @@ body.defi-mode .tabbar,body.defi-mode footer{display:none}
 .tv-defi-wk span{display:flex;flex-direction:column;align-items:center;gap:3px}
 .tv-defi-wk small{font-size:10px;font-weight:800;color:var(--mute)}
 .tv-defi-wk i{width:26px;height:26px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:14px}
-.tv-defi-btn{background:#00C04B;color:#fff;border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:14px;box-shadow:0 3px 0 #009A3B}
+.tv-defi-btn{background:#00C04B;color:#000;border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:14px;box-shadow:0 3px 0 #009A3B}
 main#app{overflow-x:clip}
 /* défi : variantes sombres */
 @media (prefers-color-scheme:dark){
@@ -1023,7 +1023,7 @@ main#app{overflow-x:clip}
 .adm-row > div:first-child{display:flex;flex-direction:column;min-width:0}
 .adm-row > div:first-child b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .adm-row > div:first-child span{font-size:12px;color:var(--mute)}
-.adm-row.is-pending > div:first-child span{color:var(--hg);font-weight:700}
+.adm-row.is-pending > div:first-child span{color:#B85000;font-weight:700}
 .adm-b{display:flex;gap:6px;align-items:center;flex:none}
 .adm-b .btn{min-height:36px;padding:6px 12px;font-size:13px}
 .adm-b .link{font-size:13px}
@@ -1073,7 +1073,7 @@ main#app{overflow-x:clip}
 .sv-sub{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;text-decoration:none;border:1.5px solid var(--hair);border-left:6px solid var(--sub);border-radius:var(--r-sm);padding:10px 12px}
 .sv-sub b{font-size:15px}
 .sv-sub span{display:block;font-size:12px;color:var(--mute)}
-.sv-sub strong{font-size:20px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+.sv-sub strong{font-size:20px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
 .sv-bar{grid-column:1 / -1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
 .sv-bar em{display:block;height:100%;background:var(--sub);border-radius:3px}
 .sv-stats{margin-top:0}
@@ -1350,6 +1350,15 @@ a.count:active{transform:scale(.98)}
 #boot.out{opacity:0;pointer-events:none}
 #boot .boot-g{width:min(42vw,190px);height:min(42vw,190px);display:block;animation:bootspin 1.9s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes bootspin{0%{transform:rotate(0)}60%{transform:rotate(720deg)}100%{transform:rotate(720deg)}}
+
+/* zones à toucher plus hautes pour les petits liens de retour */
+.crumb a{padding:8px 0;margin:-8px 0}
+/* texte écrit dans la couleur d'une matière sur fond blanc : foncé pour rester lisible (orange, vert, cyan…). Le design 2, sur fond noir, garde la couleur vive. */
+body:not(.da2) .chap-row .num,body:not(.da2) .chaps-pick .chip:not(.on) b{color:color-mix(in srgb,var(--sub) 62%,#000)}
+body:not(.da2) .df-kind em{filter:brightness(.62)}
+.fc-back .wk,.fc-back .dk{color:inherit!important;text-decoration-color:currentColor}
+.btn-sub{color:var(--ink,var(--on))}
+body:not(.da2) .defi-push-on{background:#B85000;border-color:#B85000;color:#fff}
 /* ===================================================================
    GWENA · direction artistique n° 2 (test sur /gwena-da2/)
    Noir permanent, gros titres très gras, blocs pleins de couleur vive,
@@ -1393,7 +1402,7 @@ body.da2{background:#000;color:#fff}
 .d2-count .d2-n{font-size:13px;font-weight:800;letter-spacing:.06em}
 
 /* matière */
-.d2-back{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--mute);text-decoration:none;margin-top:6px}
+.d2-back{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--mute);text-decoration:none;margin-top:-4px;padding:10px 0;align-self:flex-start}
 .d2-h{font-size:clamp(44px,15vw,84px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--sub);margin:8px 0 4px;word-break:break-word}
 .d2-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}
 .d2-mini{min-height:58px;padding:12px 18px;justify-content:center;--sub:#fff}
@@ -1529,6 +1538,14 @@ body.defi-mode .fab-bar,body.wk-open .fab-bar,body.locked .fab-bar,body.d2-nav-o
 .da2 .off-bar span{color:rgba(0,0,0,.65)}
 .da2 .tv-off .off-bar{border-radius:22px}
 .d2-share{position:fixed;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+
+/* carte jaune du suivi parent : tout en noir, sinon le record (blanc) et la série (orange) ne se lisent pas */
+.da2 .sv-card .defi-n b,.da2 .sv-card .defi-best b{color:#000}
+.da2 .ws.ws-today small,.da2 .df-end h2,.da2 .adm-row.is-pending > div:first-child span{color:#FF7A00}
+.da2 .sv-card .ws.ws-today small{color:#000}
+/* fondu noir derrière les deux boutons ronds : le texte de la page s'efface dessous au lieu de passer derrière */
+.fab-bar::before{content:"";position:absolute;left:0;right:0;top:-26px;bottom:calc(-16px - env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);pointer-events:none}
+.fab-bar .fab{position:relative}
 </style>
 </head>
 <body>
@@ -1976,7 +1993,7 @@ BREVET.ma = [
     { h: "Au brevet", p: "Exercices fréquents : compléter un tableau de valeurs, lire une image sur un graphique, comparer deux tarifs (abonnement + prix unitaire = fonction affine), utiliser un tableur." }
   ],
   schema: [
-    { type: "svg", title: "Une droite linéaire et une droite affine", svg: `<svg viewBox="0 0 400 300" role="img" aria-label="Graphique avec f(x)=2x et g(x)=-x+3"><g class="grid"><line x1="100" y1="10" x2="100" y2="290"/><line x1="150" y1="10" x2="150" y2="290"/><line x1="250" y1="10" x2="250" y2="290"/><line x1="300" y1="10" x2="300" y2="290"/><line x1="10" y1="50" x2="390" y2="50"/><line x1="10" y1="100" x2="390" y2="100"/><line x1="10" y1="200" x2="390" y2="200"/><line x1="10" y1="250" x2="390" y2="250"/></g><line class="s" x1="10" y1="150" x2="390" y2="150"/><line class="s" x1="200" y1="290" x2="200" y2="10"/><path class="ink" d="M390 150 l-9 -5 v10 z M200 10 l-5 9 h10 z"/><line class="as" x1="130" y1="290" x2="270" y2="10"/><line class="s" x1="150" y1="25" x2="350" y2="225" style="stroke-width:3"/><circle class="ink" cx="200" cy="75" r="5"/><text x="210" y="70" class="m">b = 3</text><text x="278" y="30" class="at">f(x) = 2x</text><text x="290" y="212">g(x) = −x + 3</text><text x="186" y="168" class="m">O</text><text x="225" y="168" class="m sm">1</text><text x="206" y="129" class="m sm">1</text><line class="s" x1="225" y1="145" x2="225" y2="155"/><line class="s" x1="195" y1="125" x2="205" y2="125"/></svg>`, cap: "Une unité = 25 px. f passe par l’origine (linéaire). g coupe l’axe vertical en 3 (affine) et descend car a = −1." }
+    { type: "svg", title: "Une droite linéaire et une droite affine", svg: `<svg viewBox="0 0 400 300" role="img" aria-label="Graphique avec f(x)=2x et g(x)=-x+3"><g class="grid"><line x1="100" y1="10" x2="100" y2="290"/><line x1="150" y1="10" x2="150" y2="290"/><line x1="250" y1="10" x2="250" y2="290"/><line x1="300" y1="10" x2="300" y2="290"/><line x1="10" y1="50" x2="390" y2="50"/><line x1="10" y1="100" x2="390" y2="100"/><line x1="10" y1="200" x2="390" y2="200"/><line x1="10" y1="250" x2="390" y2="250"/></g><line class="s" x1="10" y1="150" x2="390" y2="150"/><line class="s" x1="200" y1="290" x2="200" y2="10"/><path class="ink" d="M390 150 l-9 -5 v10 z M200 10 l-5 9 h10 z"/><line class="as" x1="130" y1="290" x2="270" y2="10"/><line class="s" x1="150" y1="25" x2="350" y2="225" style="stroke-width:3"/><circle class="ink" cx="200" cy="75" r="5"/><text x="210" y="70" class="m">b = 3</text><text x="278" y="30" class="at">f(x) = 2x</text><text x="290" y="212">g(x) = −x + 3</text><text x="186" y="168" class="m">O</text><text x="225" y="168" class="m sm">1</text><text x="206" y="129" class="m sm">1</text><line class="s" x1="225" y1="145" x2="225" y2="155"/><line class="s" x1="195" y1="125" x2="205" y2="125"/></svg>`, cap: "f passe par l’origine (linéaire). g coupe l’axe vertical en 3 (affine) et descend car a = −1." }
   ],
   cards: [
     ["Forme d’une fonction linéaire ?", "f(x) = ax. Droite passant par l’origine."],
@@ -2134,8 +2151,8 @@ BREVET.ma = [
   ],
   quiz: [
     ["Lequel est un nombre premier ?", ["29", "21", "27", "1"], "29 n’est divisible que par 1 et 29. 21 = 3 × 7 et 27 = 3 × 9."],
-    ["Décomposition de 90 ?", ["2 × 3² × 5", "2 × 45", "9 × 10", "2² × 3 × 5"], "90 = 2 × 45 = 2 × 3 × 15 = 2 × 3 × 3 × 5."],
-    ["Simplifier 18/24", ["3/4", "9/12", "2/3", "6/8"], "18 = 2 × 3² et 24 = 2³ × 3. On simplifie par 6 : 3/4."]
+    ["Décomposition de 90 en facteurs premiers ?", ["2 × 3² × 5", "2 × 45", "9 × 10", "2² × 3 × 5"], "90 = 2 × 45 = 2 × 3 × 15 = 2 × 3 × 3 × 5."],
+    ["Simplifier 18/24 le plus possible", ["3/4", "9/12", "2/3", "6/8"], "18 = 2 × 3² et 24 = 2³ × 3. On simplifie par 6 : 3/4."]
   ]
 },
 {
@@ -2227,7 +2244,7 @@ BREVET.hg = [
   cours: [
     { h: "L’URSS de Staline", l: ["Lénine prend le pouvoir en 1917 ; Staline lui succède après 1924.", "Collectivisation forcée des terres, planification de l’économie.", "Terreur : le <b>goulag</b> (camps de travail forcé), les grandes purges de 1936-1938.", "Culte de la personnalité : Staline est présenté comme le « petit père des peuples »."] },
     { h: "L’Allemagne nazie", l: ["Hitler devient chancelier le <b>30 janvier 1933</b>, puis élimine toute opposition.", "Idéologie raciste et antisémite : les <b>lois de Nuremberg</b> (1935) excluent les Juifs de la nation.", "La <b>Nuit de Cristal</b> (novembre 1938) : violences contre les Juifs.", "Embrigadement de la jeunesse (Jeunesses hitlériennes), propagande de Goebbels, police politique (Gestapo)."], k: "Les deux régimes ont des idéologies différentes mais des méthodes communes de contrôle total de la société." },
-    { h: "La France du Front populaire", p: "Face à la crise et à la menace de l’extrême droite (émeutes du 6 février 1934), les partis de gauche s’unissent. Le Front populaire remporte les élections de 1936. Léon Blum devient président du Conseil : <b>accords de Matignon</b>, congés payés (2 semaines), semaine de 40 heures, hausse des salaires." }
+    { h: "La France du Front populaire", p: "Face à la crise et à la menace de l’extrême droite (émeutes du 6 février 1934), les partis de gauche s’unissent. Le Front populaire remporte les élections de 1936. Léon Blum devient président du Conseil : <b>accords de Matignon</b> (hausse des salaires), puis lois sur les congés payés (2 semaines) et la semaine de 40 heures." }
   ],
   schema: [
     { type: "grid", title: "Les caractéristiques d’un régime totalitaire", items: [
@@ -2305,7 +2322,7 @@ BREVET.hg = [
 {
   id: "hg-france-occupee", tag: "Histoire", title: "La France défaite et occupée",
   resume: [
-    "En <b>juin 1940</b>, la France est vaincue. Le maréchal <b>Pétain</b> signe l’armistice et obtient les pleins pouvoirs.",
+    "En <b>juin 1940</b>, la France est vaincue. Le maréchal <b>Pétain</b> demande l’armistice et obtient les pleins pouvoirs.",
     "Le <b>régime de Vichy</b> met fin à la République, mène une politique de <b>collaboration</b> et participe à la persécution des Juifs.",
     "La <b>Résistance</b> s’organise : l’appel du 18 juin du général <b>de Gaulle</b>, la France libre, les réseaux intérieurs unifiés par <b>Jean Moulin</b>.",
     "À la Libération (1944), la République est rétablie. Les femmes obtiennent le <b>droit de vote</b>."
@@ -2318,7 +2335,7 @@ BREVET.hg = [
   schema: [
     { type: "timeline", title: "La France de 1940 à 1945", items: [
       { d: "18 juin 1940", t: "Appel du général de Gaulle" },
-      { d: "22 juin 1940", t: "Armistice signé par Pétain" },
+      { d: "22 juin 1940", t: "Armistice demandé par Pétain" },
       { d: "10 juillet 1940", t: "Pleins pouvoirs à Pétain", x: "Fin de la IIIe République." },
       { d: "Oct. 1940", t: "Statut des Juifs et entrevue de Montoire" },
       { d: "Juillet 1942", t: "Rafle du Vél’d’Hiv" },
@@ -2448,13 +2465,13 @@ BREVET.hg = [
 {
   id: "hg-territoires", tag: "Géographie", title: "Dynamiques territoriales de la France",
   resume: [
-    "Plus de 80 % des Français vivent dans l’<b>aire d’attraction d’une ville</b> : un pôle (ville-centre et banlieue) et une couronne (périurbain).",
+    "Plus de 9 Français sur 10 vivent dans l’<b>aire d’attraction d’une ville</b> : un pôle (ville-centre et banlieue) et une couronne (périurbain).",
     "La <b>périurbanisation</b> étale les villes et multiplie les <b>mobilités pendulaires</b> (domicile-travail).",
     "Les <b>espaces productifs</b> (industrie, agriculture, tourisme, services) sont de plus en plus liés à la mondialisation.",
     "Les <b>espaces de faible densité</b> connaissent des difficultés mais aussi des dynamiques nouvelles."
   ],
   cours: [
-    { h: "Les aires urbaines", l: ["Le <b>pôle</b> : la ville-centre et ses banlieues, avec les emplois et les services.", "La <b>couronne périurbaine</b> : communes plus éloignées, souvent pavillonnaires.", "La <b>métropolisation</b> : concentration des populations, des activités et des pouvoirs dans les grandes villes (Paris, Lyon, Marseille, Toulouse…)."] },
+    { h: "Les aires d’attraction des villes", l: ["Le <b>pôle</b> : la ville-centre et ses banlieues, avec les emplois et les services.", "La <b>couronne périurbaine</b> : communes plus éloignées, souvent pavillonnaires.", "La <b>métropolisation</b> : concentration des populations, des activités et des pouvoirs dans les grandes villes (Paris, Lyon, Marseille, Toulouse…)."] },
     { h: "Les espaces productifs", l: ["Industriels : zones portuaires (Le Havre, Marseille-Fos), technopôles (Sophia-Antipolis, Saclay).", "Agricoles : grandes plaines céréalières (Beauce), vignobles, élevage. La France est une grande puissance agricole.", "Touristiques : la France est l’une des premières destinations touristiques au monde.", "De services : les centres d’affaires des métropoles (La Défense)."], k: "Un espace productif est un espace où l’on crée des richesses." },
     { h: "Les espaces de faible densité", p: "Ce sont des espaces ruraux ou montagnards, peu peuplés. Certains perdent des services (écoles, médecins). D’autres attirent de nouveaux habitants (néoruraux, télétravail), des touristes ou des activités liées à l’environnement." }
   ],
@@ -3474,14 +3491,14 @@ ins("pc", "pc-matiere", {
     "Les éléments chimiques qui nous constituent ont été fabriqués dans les étoiles : « nous sommes des poussières d’étoiles »."
   ],
   cours: [
-    { h: "Les planètes", l: ["<b>Telluriques</b> (rocheuses), proches du Soleil : Mercure, Vénus, Terre, Mars.", "<b>Gazeuses</b>, plus lointaines et plus grosses : Jupiter, Saturne, Uranus, Neptune.", "Moyen mnémotechnique : « <b>M</b>e <b>V</b>oici <b>T</b>oute <b>M</b>ouillée, <b>J</b>’ai <b>S</b>uivi <b>U</b>n <b>N</b>uage »."] },
+    { h: "Les planètes", l: ["<b>Telluriques</b> (rocheuses), proches du Soleil : Mercure, Vénus, Terre, Mars.", "<b>Géantes</b>, plus lointaines et plus grosses : Jupiter et Saturne (géantes gazeuses), Uranus et Neptune (géantes de glace).", "Moyen mnémotechnique : « <b>M</b>e <b>V</b>oici <b>T</b>oute <b>M</b>ouillée, <b>J</b>’ai <b>S</b>uivi <b>U</b>n <b>N</b>uage »."] },
     { h: "Les distances", l: ["Terre-Soleil : environ 150 millions de km (1 unité astronomique).", "L’année-lumière (≈ 9,5 × 10¹² km) sert pour les étoiles et les galaxies.", "Proxima du Centaure, l’étoile la plus proche après le Soleil, est à environ 4,2 années-lumière."], k: "Regarder loin, c’est regarder dans le passé : on voit une étoile telle qu’elle était quand sa lumière est partie." },
     { h: "Formation", p: "Le système solaire s’est formé il y a environ 4,6 milliards d’années à partir d’un nuage de gaz et de poussières. Les planètes tournent autour du Soleil sous l’effet de la <b>gravitation</b>." }
   ],
   schema: [
     { type: "flow", title: "Du Soleil vers l’extérieur", steps: [
       { t: "Mercure", d: "Tellurique" }, { t: "Vénus", d: "Tellurique" }, { t: "Terre", d: "Tellurique" }, { t: "Mars", d: "Tellurique" },
-      { t: "Jupiter", d: "Gazeuse, la plus grosse" }, { t: "Saturne", d: "Gazeuse, anneaux" }, { t: "Uranus", d: "Gazeuse" }, { t: "Neptune", d: "Gazeuse, la plus lointaine" }
+      { t: "Jupiter", d: "Gazeuse, la plus grosse" }, { t: "Saturne", d: "Gazeuse, anneaux" }, { t: "Uranus", d: "Géante de glace" }, { t: "Neptune", d: "Géante de glace, la plus lointaine" }
     ] }
   ],
   cards: [
@@ -3509,7 +3526,7 @@ ins("svt", "svt-terre", {
   ],
   cours: [
     { h: "Météo et climat", l: ["Météo : températures, précipitations, vents à un endroit et un moment donnés.", "Climat : climats polaire, tempéré, tropical, désertique…", "Les grands courants atmosphériques et océaniques répartissent l’énergie solaire sur le globe."] },
-    { h: "Le réchauffement climatique", l: ["Les gaz à effet de serre (CO₂, CH₄, vapeur d’eau) retiennent une partie de la chaleur émise par la Terre.", "Combustion du pétrole, du charbon et du gaz, déforestation, élevage augmentent leur concentration.", "La température moyenne a augmenté d’environ 1,2 °C depuis l’ère préindustrielle (GIEC)."], k: "Le GIEC est le groupe d’experts qui fait la synthèse des connaissances scientifiques sur le climat." },
+    { h: "Le réchauffement climatique", l: ["Les gaz à effet de serre (CO₂, CH₄, vapeur d’eau) retiennent une partie de la chaleur émise par la Terre.", "Combustion du pétrole, du charbon et du gaz, déforestation, élevage augmentent leur concentration.", "La température moyenne a augmenté d’environ 1,4 °C depuis l’ère préindustrielle (bilan 2025)."], k: "Le GIEC est le groupe d’experts qui fait la synthèse des connaissances scientifiques sur le climat." },
     { h: "Ressources et écosystèmes", p: "Les écosystèmes rendent des services (pollinisation, eau potable, sols fertiles). Les ressources peuvent être renouvelables (bois, eau, énergie solaire) ou non (pétrole, minerais). Une gestion durable évite de les épuiser : économies d’énergie, transports sobres, protection des milieux." }
   ],
   schema: [
@@ -3620,10 +3637,10 @@ BREVET_EXTRA = {
 "hg-totalitarismes": [
   ["Que sont les Jeunesses hitlériennes ?", ["une organisation d’embrigadement de la jeunesse", "un parti d’opposition", "un mouvement de résistance", "une école républicaine"], "Le régime nazi encadre les jeunes dès 10 ans."],
   ["La « Grande Terreur » de 1936-1938 a lieu…", ["en URSS sous Staline", "en Allemagne sous Hitler", "en Italie sous Mussolini", "en France sous Blum"], "Purges massives contre les opposants réels ou supposés."],
-  ["En 1936, le Front populaire accorde deux semaines de congés payés.", ["Vrai", "Faux"], "Mesure phare des accords de Matignon."]
+  ["En 1936, le Front populaire accorde deux semaines de congés payés.", ["Vrai", "Faux"], "Loi de juin 1936, votée juste après les accords de Matignon."]
 ],
 "hg-2gm": [
-  ["Quel massacre est commis par les SS en juin 1944 en France ?", ["Oradour-sur-Glane", "la rafle du Vél’d’Hiv", "Verdun", "Dien Bien Phu"], "642 habitants massacrés le 10 juin 1944."],
+  ["Quel massacre est commis par les SS en juin 1944 en France ?", ["Oradour-sur-Glane", "la rafle du Vél’d’Hiv", "Verdun", "Dien Bien Phu"], "643 victimes, le 10 juin 1944."],
   ["Où sont jugés les principaux dirigeants nazis ?", ["à Nuremberg", "à La Haye", "à Riom", "à Versailles"], "Procès de 1945-1946, qui définit le crime contre l’humanité."],
   ["Environ combien de Juifs sont assassinés pendant la Shoah ?", ["6 millions", "600 000", "60 millions", "1 million"], "Environ six millions."]
 ],
@@ -3655,7 +3672,7 @@ BREVET_EXTRA = {
 "hg-ue": [
   ["Combien de pays fondent la CECA en 1951 ?", ["6", "12", "27", "3"], "France, RFA, Italie, Belgique, Pays-Bas, Luxembourg."],
   ["Le Brexit désigne…", ["la sortie du Royaume-Uni de l’UE", "l’entrée de la Croatie", "la création de l’euro", "l’espace Schengen"], "Effectif le 31 janvier 2020."],
-  ["Les DROM font partie de l’Union européenne.", ["Vrai", "Faux"], "Ce sont des régions ultrapériphériques de l’UE."]
+  ["En Guadeloupe et à La Réunion, on paie en euros.", ["Vrai", "Faux"], "Les DROM font partie de l’UE et de la zone euro."]
 ],
 "hg-emc": [
   ["Que commémore le 14 juillet ?", ["la prise de la Bastille et la fête de la Fédération", "l’armistice de 1918", "la Libération de Paris", "la naissance de la Ve République"], "14 juillet 1789 et 14 juillet 1790."],
@@ -3710,7 +3727,7 @@ BREVET_EXTRA = {
 "pc-mouvement": [
   ["Une voiture roule à 90 km/h pendant 2 h 30. Distance ?", ["225 km", "180 km", "36 km", "92,5 km"], "d = 90 × 2,5 = 225 km."],
   ["Une balle lâchée sans vitesse a un mouvement…", ["rectiligne accéléré", "rectiligne uniforme", "circulaire uniforme", "ralenti"], "Sa vitesse augmente pendant la chute."],
-  ["Dans le référentiel terrestre, la trajectoire de la Lune est…", ["presque circulaire", "rectiligne", "immobile", "en zigzag"], "La Lune tourne autour de la Terre."]
+  ["Dans le référentiel géocentrique, la trajectoire de la Lune est…", ["presque circulaire", "rectiligne", "immobile", "en zigzag"], "La Lune tourne autour de la Terre."]
 ],
 "pc-forces": [
   ["Sur la Lune, le poids d’un astronaute est environ…", ["6 fois plus faible que sur Terre", "identique", "6 fois plus fort", "nul"], "g Lune ≈ 1,6 N/kg contre 9,8 N/kg sur Terre."],
@@ -3729,7 +3746,7 @@ BREVET_EXTRA = {
 ],
 "pc-signaux": [
   ["Pourquoi n’entend-on pas de son dans l’espace ?", ["le son ne se propage pas dans le vide", "il fait trop froid", "la lumière couvre le son", "les astronautes portent un casque"], "Le son a besoin d’un milieu matériel."],
-  ["La lumière du Soleil met environ … pour atteindre la Terre.", ["8 minutes", "8 secondes", "8 heures", "8 jours"], "150 millions de km ÷ 300 000 km/s ≈ 500 s."],
+  ["Le Soleil est à 150 millions de km. Quel calcul donne le temps mis par sa lumière pour arriver ?", ["150 000 000 ÷ 300 000", "150 000 000 × 300 000", "300 000 ÷ 150 000 000", "150 000 000 ÷ 340"], "t = d ÷ v ≈ 500 s, soit un peu plus de 8 minutes."],
   ["Un son grave a une fréquence élevée.", ["Faux", "Vrai"], "Grave = basse fréquence ; aigu = haute fréquence."]
 ],
 "te-besoin": [
@@ -4205,7 +4222,7 @@ BREVET_DICO = {
   "dénominateurs?": ["Nombre placé sous la barre d’une fraction.", "Dans 3/7, le dénominateur est 7."],
   "numérateurs?": ["Nombre placé au-dessus de la barre d’une fraction.", "Dans 3/7, le numérateur est 3."],
   /* Histoire-géographie-EMC */
-  "mobilisation|mobilisés?": ["Appel des soldats et de toutes les ressources d’un pays pour la guerre.", "En août 1914, 8 millions de Français sont mobilisés."],
+  "mobilisation|mobilisés?": ["Appel des soldats et de toutes les ressources d’un pays pour la guerre.", "En France, environ 8 millions d’hommes sont mobilisés pendant toute la guerre de 1914-1918."],
   "propagande": ["Ensemble des moyens pour imposer des idées à la population.", "Les affiches de propagande glorifient le chef."],
   "censure": ["Contrôle et interdiction de ce qui peut être publié ou dit.", "Les lettres des soldats étaient soumises à la censure."],
   "embrigadement|embrigader": ["Fait d’encadrer et de contrôler les esprits, surtout des jeunes.", "Les régimes totalitaires embrigadent la jeunesse."],
@@ -4641,7 +4658,7 @@ Object.assign(BREVET_MAPS, {
     ["Jeunesse", ["Mai 68", "Majorité à 18 ans"]],
     ["Crise", ["Choc pétrolier 1973", "Chômage"]] ] },
   "hg-territoires": { c: "Territoires français", b: [
-    ["Aires urbaines", ["Pôle", "Couronne", "80 % des Français"]],
+    ["Aires d’attraction", ["Pôle", "Couronne", "9 Français sur 10"]],
     ["Métropoles", ["Paris ville mondiale", "Lyon, Marseille…"]],
     ["Périurbanisation", ["Étalement", "Mobilités pendulaires", "Voiture"]],
     ["Espaces productifs", ["Industrie, ports", "Agriculture", "Tourisme", "Technopôles"]],
@@ -4701,7 +4718,7 @@ Object.assign(BREVET_MAPS, {
   "svt-climat": { c: "Climat", b: [
     ["Météo / climat", ["Court terme", "Moyenne sur 30 ans"]],
     ["Effet de serre", ["Naturel : vital", "CO₂, méthane"]],
-    ["Réchauffement", ["+1,2 °C", "Activités humaines", "GIEC"]],
+    ["Réchauffement", ["+1,4 °C", "Activités humaines", "GIEC"]],
     ["Conséquences", ["Fonte des glaces", "Montée des océans", "Canicules"]],
     ["Agir", ["Atténuer", "S’adapter", "Accord de Paris"]] ] },
   "svt-nutrition": { c: "Nutrition", b: [
@@ -4722,7 +4739,7 @@ Object.assign(BREVET_MAPS, {
     ["Origine", ["Big Bang", "13,8 milliards d’années", "Expansion"]],
     ["Galaxies", ["Voie lactée", "Milliards d’étoiles"]],
     ["Système solaire", ["Soleil", "8 planètes", "4,6 milliards d’années"]],
-    ["Planètes", ["Telluriques", "Géantes gazeuses"]],
+    ["Planètes", ["Telluriques", "Gazeuses et de glace"]],
     ["Distances", ["Unité astronomique", "Année-lumière"]] ] },
   "pc-transformations": { c: "Transformations chimiques", b: [
     ["Principe", ["Réactifs → produits", "Atomes conservés", "Masse conservée"]],
@@ -4896,7 +4913,7 @@ BREVET_CLAIR = {
 "« Dont » remplace un complément introduit par…": "Le pronom relatif « dont » remplace un complément introduit par quelle préposition ?",
 "Différence nature / fonction ?": "Quelle est la différence entre la nature et la fonction d’un mot ?",
 "COD ou COI ?": "Quelle est la différence entre un COD et un COI ?",
-"Les 4 types de phrases ?": "Quels sont les 4 types de phrases ?",
+"Les 3 types de phrases ?": "Quels sont les 3 types de phrases ?",
 "Phrase non verbale : exemple ?": "Donne un exemple de phrase non verbale (sans verbe conjugué).",
 "Passé simple de « être », 3e pers. pluriel ?": "Conjugue « être » au passé simple, à la 3e personne du pluriel.",
 "Passé simple d’« avoir », 1re pers. sing. ?": "Conjugue « avoir » au passé simple, à la 1re personne du singulier.",
@@ -5128,7 +5145,7 @@ BREVET_CLAIR = {
 "GPRF ?": "Qu’est-ce que le GPRF ?",
 "Ordonnance sur le vote des femmes ?": "À quelle date une ordonnance accorde-t-elle le droit de vote aux femmes ?",
 "Création de la Sécurité sociale ?": "Quand la Sécurité sociale est-elle créée ?",
-"Nationalisations de 1945 ?": "Quelles entreprises sont nationalisées en 1945 ?",
+"Nationalisations de 1945-1946 ?": "Quelles entreprises sont nationalisées en 1945-1946 ?",
 "Durée de la guerre froide ?": "De quelle année à quelle année dure la guerre froide ?",
 "Doctrine Truman ?": "Qu’est-ce que la doctrine Truman ?",
 "Plan Marshall ?": "Qu’est-ce que le plan Marshall ?",
@@ -5377,7 +5394,7 @@ BREVET_CLAIR = {
 "Frise : quelle transformation répète le motif ?": "Dans une frise, quelle transformation permet de répéter le motif ?",
 "Rosace : quelle transformation ?": "Quelle transformation permet de construire une rosace ?",
 "Rotation de 360° ?": "Que se passe-t-il quand on fait tourner un point de 360° ?",
-"Symétrie centrale = rotation de…": "Une symétrie centrale correspond à une rotation de quel angle ?",
+"Demi-tour autour d’un point : quelle transformation ?": "Quelle transformation correspond à un demi-tour autour d’un point ?",
 "Aire d’un triangle ?": "Quelle est la formule de l’aire d’un triangle ?",
 "Aire d’un parallélogramme ?": "Quelle est la formule de l’aire d’un parallélogramme ?",
 "Périmètre d’un cercle ?": "Quelle est la formule du périmètre d’un cercle ?",
@@ -6095,7 +6112,7 @@ BREVET_COURS["fr-narration"] = {
       dg: { type: "flow", title: "Le schéma narratif", steps: [ { t: "Situation initiale", d: "Qui ? Où ? Quand ? Équilibre" }, { t: "Élément perturbateur", d: "Un événement rompt l’équilibre" }, { t: "Péripéties", d: "Actions, obstacles, rebondissements" }, { t: "Dénouement", d: "Résolution du problème" }, { t: "Situation finale", d: "Nouvel équilibre" } ] },
       p2: ["Le narrateur peut ralentir le récit (description, pause) ou l’accélérer (<b>ellipse</b> : « Dix ans passèrent » ; <b>sommaire</b> : résumé de plusieurs années en quelques lignes). Il peut aussi revenir en arrière (<b>retour en arrière</b>, ou analepse) ou anticiper (<b>anticipation</b>, ou prolepse)."] },
     { h: "Le discours rapporté",
-      tab: { h: ["Discours", "Marques", "Exemple"], r: [["Direct", "guillemets, tirets, verbe de parole, temps et pronoms d’origine", "Il dit : « Je viendrai demain. »"], ["Indirect", "subordonnée après un verbe de parole, pronoms et temps transformés", "Il dit qu’il viendrait le lendemain."], ["Indirect libre", "pas de verbe introducteur ni de guillemets, paroles fondues dans le récit", "Il viendrait le lendemain, c’était promis."], ["Narrativisé", "les paroles sont résumées", "Il promit de venir."]] },
+      tab: { h: ["Discours", "Marques", "Exemple"], r: [["Direct", "guillemets, tirets, verbe de parole, temps et pronoms d’origine", "Il a dit : « Je viendrai demain. »"], ["Indirect", "subordonnée après un verbe de parole, pronoms et temps transformés", "Il a dit qu’il viendrait le lendemain."], ["Indirect libre", "pas de verbe introducteur ni de guillemets, paroles fondues dans le récit", "Il viendrait le lendemain, c’était promis."], ["Narrativisé", "les paroles sont résumées", "Il promit de venir."]] },
       p2: ["Transformations du direct à l’indirect au passé : présent → imparfait ; futur → conditionnel ; passé composé → plus-que-parfait ; « demain » → « le lendemain » ; « ici » → « là » ; « je » → « il »."] },
     { h: "Les registres",
       tab: { h: ["Registre", "Effet recherché", "Procédés"], r: [["Lyrique", "exprimer des sentiments personnels", "première personne, ponctuation expressive, images"], ["Épique", "admirer des exploits", "hyperboles, héros, combats, pluriels"], ["Tragique", "montrer un destin inévitable", "fatalité, mort, impuissance"], ["Pathétique", "susciter la pitié", "souffrance, champ lexical de la douleur"], ["Comique", "faire rire", "jeux de mots, exagération, quiproquos"], ["Satirique / ironique", "critiquer en se moquant", "antiphrase, caricature"], ["Fantastique", "faire hésiter entre réel et surnaturel", "doute, peur, modalisateurs (sembler, peut-être)"], ["Réaliste", "représenter la réalité telle qu’elle est", "descriptions précises, vie quotidienne"]] } },
@@ -6254,7 +6271,7 @@ BREVET_COURS["hg-2gm"] = {
       tab: { h: ["Période", "Situation"], r: [["1939-1941", "Victoires de l’Axe : Pologne, France, Balkans ; l’Allemagne domine l’Europe ; le Japon avance en Asie."], ["1942-1943", "Tournant : victoire américaine à Midway (juin 1942), britannique à El-Alamein (novembre 1942), soviétique à <b>Stalingrad</b> (février 1943)."], ["1944-1945", "Reculs de l’Axe : débarquements en Normandie (6 juin 1944) et en Provence (15 août 1944) ; l’Armée rouge avance à l’Est ; capitulation allemande le <b>8 mai 1945</b>."], ["Août-sept. 1945", "Bombes atomiques sur <b>Hiroshima</b> (6 août) et <b>Nagasaki</b> (9 août) ; capitulation du Japon le 2 septembre 1945."]] } },
     { h: "Une guerre d’anéantissement",
       p: ["La Seconde Guerre mondiale est une <b>guerre d’anéantissement</b> : chaque camp cherche à détruire totalement l’ennemi, y compris sa population civile. Les civils représentent plus de la moitié des quelque <b>60 millions de morts</b>."],
-      l: ["Bombardements massifs des villes : Londres (le « Blitz »), Coventry, Hambourg, Dresde, Tokyo.", "Massacres de populations : à l’Est, les nazis tuent des millions de Soviétiques et de Polonais considérés comme des « sous-hommes » ; en France, massacre d’<b>Oradour-sur-Glane</b> (642 morts, 10 juin 1944).", "Exploitation des pays occupés : pillage, travail forcé.", "Utilisation de l’arme atomique : environ 70 000 morts immédiats à Hiroshima, et des dizaines de milliers d’autres ensuite."] },
+      l: ["Bombardements massifs des villes : Londres (le « Blitz »), Coventry, Hambourg, Dresde, Tokyo.", "Massacres de populations : à l’Est, les nazis tuent des millions de Soviétiques et de Polonais considérés comme des « sous-hommes » ; en France, massacre d’<b>Oradour-sur-Glane</b> (643 morts, 10 juin 1944).", "Exploitation des pays occupés : pillage, travail forcé.", "Utilisation de l’arme atomique : environ 70 000 morts immédiats à Hiroshima, et des dizaines de milliers d’autres ensuite."] },
     { h: "La Shoah, génocide des Juifs d’Europe",
       p: ["Les nazis veulent exterminer les Juifs d’Europe. Les étapes de la persécution :"],
       dg: { type: "flow", title: "Les étapes du génocide", steps: [
@@ -6276,7 +6293,7 @@ BREVET_COURS["hg-2gm"] = {
 BREVET_COURS["hg-france-occupee"] = {
   cours: [
     { h: "La défaite de 1940",
-      p: ["En mai-juin 1940, l’offensive allemande brise l’armée française en six semaines. Des millions de civils fuient sur les routes (l’« exode »). Le maréchal <b>Philippe Pétain</b>, héros de Verdun, devient chef du gouvernement et signe l’<b>armistice</b> le <b>22 juin 1940</b>.",
+      p: ["En mai-juin 1940, l’offensive allemande brise l’armée française en six semaines. Des millions de civils fuient sur les routes (l’« exode »). Le maréchal <b>Philippe Pétain</b>, héros de Verdun, devient chef du gouvernement et demande l’<b>armistice</b>, signé le <b>22 juin 1940</b>.",
           "La France est découpée : une <b>zone occupée</b> au nord et sur la côte atlantique, sous contrôle allemand ; une <b>zone libre</b> au sud, jusqu’en novembre 1942 (date à laquelle les Allemands l’envahissent aussi). L’Alsace-Moselle est annexée. Près de 1,8 million de soldats sont prisonniers en Allemagne."] },
     { h: "Le régime de Vichy",
       p: ["Le <b>10 juillet 1940</b>, les parlementaires réunis à Vichy votent les <b>pleins pouvoirs</b> à Pétain : c’est la fin de la IIIe République. Pétain devient chef de l’<b>État français</b>, un régime autoritaire : plus d’élections, culte du chef, censure, répression des opposants.",
@@ -6390,8 +6407,8 @@ BREVET_COURS["hg-societe"] = {
 BREVET_COURS["hg-territoires"] = {
   cours: [
     { h: "Une France très urbaine",
-      p: ["Environ 80 % des Français vivent en ville ou sous l’influence d’une ville. L’Insee définit des <b>aires d’attraction des villes</b>, composées d’un <b>pôle</b> (ville-centre et banlieue, qui concentrent emplois et services) et d’une <b>couronne</b> (communes dont beaucoup d’habitants travaillent dans le pôle)."],
-      dg: { type: "svg", title: "Organisation d’une aire urbaine", svg: `<svg viewBox="0 0 420 300" role="img" aria-label="Cercles concentriques d’une aire urbaine"><circle cx="210" cy="150" r="140" class="a" style="opacity:.12"/><circle cx="210" cy="150" r="140" class="s" style="stroke-dasharray:6 5"/><circle cx="210" cy="150" r="90" class="a" style="opacity:.25"/><circle cx="210" cy="150" r="90" class="s"/><circle cx="210" cy="150" r="40" class="a"/><text x="210" y="155" text-anchor="middle" class="w">centre</text><text x="210" y="88" text-anchor="middle" class="sm">banlieue</text><text x="210" y="40" text-anchor="middle" class="sm">couronne périurbaine</text><text x="210" y="218" text-anchor="middle" class="m sm">pôle = centre + banlieue</text></svg>` },
+      p: ["Plus de 9 Français sur 10 vivent en ville ou sous l’influence d’une ville. L’Insee définit des <b>aires d’attraction des villes</b>, composées d’un <b>pôle</b> (ville-centre et banlieue, qui concentrent emplois et services) et d’une <b>couronne</b> (communes dont beaucoup d’habitants travaillent dans le pôle)."],
+      dg: { type: "svg", title: "Organisation d’une aire d’attraction d’une ville", svg: `<svg viewBox="0 0 420 300" role="img" aria-label="Cercles concentriques d’une aire d’attraction"><circle cx="210" cy="150" r="140" class="a" style="opacity:.12"/><circle cx="210" cy="150" r="140" class="s" style="stroke-dasharray:6 5"/><circle cx="210" cy="150" r="90" class="a" style="opacity:.25"/><circle cx="210" cy="150" r="90" class="s"/><circle cx="210" cy="150" r="40" class="a"/><text x="210" y="155" text-anchor="middle" class="w">centre</text><text x="210" y="88" text-anchor="middle" class="sm">banlieue</text><text x="210" y="40" text-anchor="middle" class="sm">couronne périurbaine</text><text x="210" y="218" text-anchor="middle" class="m sm">pôle = centre + banlieue</text></svg>` },
       p2: ["La <b>métropolisation</b> concentre les populations, les activités de commandement (sièges sociaux, universités, recherche) et les réseaux de transport dans les grandes villes : Paris, Lyon, Marseille, Toulouse, Lille, Bordeaux, Nantes. Paris est une <b>ville mondiale</b>."] },
     { h: "Périurbanisation et mobilités",
       p: ["Depuis les années 1970, de nombreux ménages s’installent dans les communes autour des villes, en maison individuelle : c’est la <b>périurbanisation</b>. Ils y trouvent plus d’espace et des logements moins chers.",
@@ -6417,7 +6434,7 @@ BREVET_COURS["hg-ue"] = {
           "Ces territoires sont marqués par l’<b>éloignement</b> de la métropole, l’insularité (sauf la Guyane), un chômage élevé, des prix plus chers et des risques naturels (cyclones, volcans, séismes). Ils sont des <b>régions ultrapériphériques</b> de l’UE et reçoivent des aides spécifiques. Grâce à eux, la France possède le deuxième <b>espace maritime</b> du monde (zone économique exclusive)."] },
     { h: "La construction européenne",
       dg: { type: "timeline", title: "Les grandes étapes", items: [
-        { d: "1951", t: "CECA (charbon et acier)", x: "6 pays : France, RFA, Italie, Belgique, Pays-Bas, Luxembourg" }, { d: "1957", t: "Traité de Rome", x: "Communauté économique européenne (CEE), marché commun" }, { d: "1979", t: "Première élection du Parlement européen au suffrage universel" }, { d: "1985-1995", t: "Accords de Schengen", x: "libre circulation sans contrôle aux frontières intérieures" }, { d: "1992", t: "Traité de Maastricht", x: "naissance de l’Union européenne, citoyenneté européenne" }, { d: "2002", t: "L’euro en pièces et billets" }, { d: "2004-2007", t: "Élargissement aux pays d’Europe de l’Est" }, { d: "2020", t: "Brexit : sortie du Royaume-Uni", x: "l’UE compte 27 membres" }
+        { d: "1951", t: "CECA (charbon et acier)", x: "6 pays : France, RFA, Italie, Belgique, Pays-Bas, Luxembourg" }, { d: "1957", t: "Traité de Rome", x: "Communauté économique européenne (CEE), marché commun" }, { d: "1979", t: "Première élection du Parlement européen au suffrage universel" }, { d: "1985-1995", t: "Accords de Schengen", x: "libre circulation sans contrôle aux frontières intérieures" }, { d: "1992", t: "Traité de Maastricht", x: "naissance de l’Union européenne, citoyenneté européenne" }, { d: "2002", t: "L’euro en pièces et billets" }, { d: "2004-2007", t: "Élargissement aux pays d’Europe de l’Est" }, { d: "2013", t: "Entrée de la Croatie", x: "dernier pays à avoir rejoint l’UE" }, { d: "2020", t: "Brexit : sortie du Royaume-Uni", x: "l’UE compte 27 membres" }
       ] },
       p2: ["Objectifs : garantir la <b>paix</b> entre des pays qui s’étaient affrontés, favoriser la <b>prospérité</b> par un grand marché, défendre des valeurs démocratiques. Institutions principales : la Commission européenne (propose et fait appliquer les lois), le Parlement européen (élu par les citoyens), le Conseil de l’UE (ministres des États)."] },
     { h: "La France dans l’Union européenne et dans le monde",
@@ -6615,7 +6632,7 @@ BREVET_COURS["ma-espace"] = {
     "Pyramide et cône : <b>V = aire de la base × hauteur ÷ 3</b>.",
     "Boule : <b>V = 4/3 × π × r³</b> ; sphère : <b>A = 4 × π × r²</b>.",
     "Conversions : 1 dm³ = 1 L ; 1 cm³ = 1 mL ; 1 m³ = 1 000 L.",
-    "La section d’une boule par un plan est un cercle ; on se repère sur Terre avec la latitude et la longitude."
+    "La section d’une boule par un plan est un disque (pour une sphère, un cercle) ; on se repère sur Terre avec la latitude et la longitude."
   ],
   cours: [
     { h: "Aires des figures planes",
@@ -7037,7 +7054,7 @@ BREVET_COURS["pc-signaux"] = {
   cours: [
     { h: "Le son",
       p: ["Un son est produit par la <b>vibration</b> d’un objet (corde de guitare, cordes vocales, membrane d’un haut-parleur). Cette vibration se transmet de proche en proche aux particules du milieu : le son a besoin d’un <b>milieu matériel</b> pour se propager (air, eau, solides). Il ne se propage <b>pas dans le vide</b>.",
-          "Vitesse du son : environ <b>340 m/s</b> dans l’air, environ 1 500 m/s dans l’eau, environ 5 000 m/s dans l’acier. Plus le milieu est dense et rigide, plus le son va vite."] },
+          "Vitesse du son : environ <b>340 m/s</b> dans l’air, environ 1 500 m/s dans l’eau, environ 5 000 m/s dans l’acier. Plus le milieu est rigide, plus le son va vite."] },
     { h: "Fréquence et hauteur",
       p: ["La <b>fréquence</b> f d’un son est le nombre de vibrations par seconde, en <b>hertz</b> (Hz). Elle se calcule à partir de la période T (durée d’une vibration) : f = 1 / T.",
           "Un son de fréquence élevée est <b>aigu</b> ; un son de fréquence faible est <b>grave</b>. L’oreille humaine perçoit les sons de <b>20 Hz à 20 000 Hz</b>."],
@@ -7253,6 +7270,10 @@ P["hg-emc"] = [
   { h: "La justice en France",
     p: ["La justice est rendue « au nom du peuple français » par des juges indépendants. Principes : <b>présomption d’innocence</b> (toute personne est innocente tant que sa culpabilité n’est pas prouvée), droit à un avocat, procès équitable, possibilité de faire appel.",
         "Les mineurs ont une justice adaptée (juge des enfants), qui privilégie l’éducation. La majorité pénale est fixée à 18 ans, mais un mineur peut être jugé et sanctionné à partir de 13 ans."] },
+  { h: "L’opinion et l’information en démocratie",
+    p: ["En démocratie, les citoyens débattent et se forment une <b>opinion</b>. Les médias les informent : la <b>liberté de la presse</b> est garantie par la loi de 1881. Un <b>sondage</b> interroge un échantillon de personnes : il donne une idée de l’opinion à un moment précis, mais il ne prédit pas le résultat d’une élection.",
+        "La <b>désinformation</b> consiste à diffuser volontairement une fausse information pour tromper. Le <b>complotisme</b> explique les événements par un groupe secret, sans preuve vérifiable. Un <b>lanceur d’alerte</b> signale au contraire des faits réels et graves, dans l’intérêt général : la loi le protège."],
+    l: ["Vérifier une information : qui l’a publiée ? à quelle date ? d’autres sources sérieuses la confirment-elles ?", "La <b>séparation des pouvoirs</b> protège les libertés : le Parlement vote la loi, le gouvernement la fait appliquer, les juges la font respecter.", "S’engager à plusieurs : dans un parti politique, un syndicat ou une association."] },
   { h: "Les erreurs à éviter",
     l: ["Confondre laïcité et interdiction des religions.", "Oublier de justifier avec un texte ou une valeur (Constitution, DDHC, loi de 1905).", "Croire que la JDC est réservée aux garçons."] }
 ];
@@ -7561,7 +7582,7 @@ P["te-chaines"] = [
   { h: "Exercice type brevet : la serre automatique",
     ex: { q: "Une serre ouvre sa fenêtre quand la température dépasse 28 °C et arrose quand le sol est trop sec. Identifier les éléments des deux chaînes.", s: ["Acquérir : capteur de température, capteur d’humidité du sol.", "Traiter : carte programmable qui compare les mesures aux seuils.", "Communiquer : ordres envoyés au moteur et à la pompe, affichage sur écran.", "Alimenter : batterie rechargée par un panneau solaire. Distribuer : relais. Convertir : moteur (ouverture), pompe (arrosage). Transmettre : système vis-écrou ou bras pour ouvrir la fenêtre."] } },
   { h: "Les échanges d’information",
-    p: ["Les composants d’un système communiquent par des fils (signal électrique) ou sans fil (ondes radio, infrarouge, Bluetooth, Wi-Fi). Une information <b>numérique</b> est codée en <b>binaire</b> (0 et 1). L’unité est le <b>bit</b> ; 8 bits forment un <b>octet</b>. 1 Ko ≈ 1 000 octets, 1 Mo ≈ 1 million, 1 Go ≈ 1 milliard."] },
+    p: ["Les composants d’un système communiquent par des fils (signal électrique) ou sans fil (ondes radio, infrarouge, Bluetooth, Wi-Fi). Une information <b>numérique</b> est codée en <b>binaire</b> (0 et 1). L’unité est le <b>bit</b> ; 8 bits forment un <b>octet</b>. 1 ko ≈ 1 000 octets, 1 Mo ≈ 1 million, 1 Go ≈ 1 milliard."] },
   { h: "Vocabulaire à maîtriser",
     tab: { h: ["Mot", "Définition"], r: [["Système automatisé", "système qui fonctionne sans intervention humaine permanente"], ["Capteur", "composant qui acquiert une information"], ["Microcontrôleur", "circuit programmable qui traite l’information"], ["Actionneur", "composant qui convertit l’énergie pour agir (moteur, vérin)"], ["Préactionneur", "composant qui distribue l’énergie à l’actionneur (relais)"]] } }
 ];
@@ -7588,7 +7609,11 @@ P["te-reseaux"] = [
   { h: "Comment circulent les données",
     p: ["Un message (par exemple une photo envoyée) est découpé en <b>paquets</b>. Chaque paquet contient une partie des données, l’adresse IP de l’expéditeur et celle du destinataire, et un numéro d’ordre. Les routeurs dirigent chaque paquet vers sa destination par le meilleur chemin disponible. À l’arrivée, les paquets sont remis dans l’ordre ; si l’un manque, il est redemandé."] },
   { h: "Vocabulaire à maîtriser",
-    tab: { h: ["Mot", "Définition"], r: [["Réseau", "ensemble d’appareils reliés pour échanger des données"], ["Adresse IP", "identifiant d’un appareil sur un réseau"], ["DNS", "service qui associe un nom de domaine à une adresse IP"], ["Protocole", "règles de communication (TCP/IP, HTTP)"], ["Serveur / client", "fournit / demande un service"]] } }
+    tab: { h: ["Mot", "Définition"], r: [["Réseau", "ensemble d’appareils reliés pour échanger des données"], ["Adresse IP", "identifiant d’un appareil sur un réseau"], ["DNS", "service qui associe un nom de domaine à une adresse IP"], ["Protocole", "règles de communication (TCP/IP, HTTP)"], ["Serveur / client", "fournit / demande un service"]] } },
+  { h: "L’intelligence artificielle",
+    p: ["Une <b>intelligence artificielle</b> (IA) est un programme capable de réaliser des tâches comme reconnaître une image, traduire un texte ou répondre à une question. Beaucoup d’IA fonctionnent par <b>apprentissage</b> : on leur montre un très grand nombre d’exemples (les données d’entraînement) et elles y repèrent des régularités.",
+        "Une IA ne comprend pas comme un humain. Elle peut se tromper, inventer une réponse ou reproduire les défauts de ses données : on parle de <b>biais</b>. Il faut donc toujours vérifier ce qu’elle produit."],
+    l: ["Usages : reconnaissance vocale, traduction, recommandation de vidéos, aide au diagnostic médical.", "Limites : erreurs, biais, respect des données personnelles et du droit d’auteur.", "Impact : l’entraînement et les centres de données consomment beaucoup d’électricité et d’eau."] }
 ];
 P["te-innovation"] = [
   { h: "Exercice type brevet : comparer deux objets",
@@ -7750,7 +7775,7 @@ BREVET_COURS["svt-climat"] = {
     { h: "L’effet de serre",
       p: ["La Terre renvoie vers l’espace une partie de l’énergie reçue, sous forme de rayonnement infrarouge. Certains gaz de l’atmosphère, les <b>gaz à effet de serre</b> (vapeur d’eau, dioxyde de carbone CO₂, méthane CH₄), absorbent une partie de ce rayonnement et réchauffent les basses couches de l’atmosphère.",
           "L’effet de serre <b>naturel</b> est indispensable : sans lui, la température moyenne serait d’environ −18 °C au lieu de +15 °C."],
-      dg: { type: "flow", title: "L’effet de serre renforcé", steps: [ { t: "Activités humaines", d: "combustion de pétrole, charbon, gaz ; déforestation ; élevage" }, { t: "Émissions", d: "CO₂ et méthane" }, { t: "Concentration accrue", d: "CO₂ passé d’environ 280 à plus de 420 ppm depuis 1850" }, { t: "Effet de serre renforcé", d: "plus de chaleur retenue" }, { t: "Réchauffement", d: "environ +1,2 °C depuis l’ère préindustrielle" } ] } },
+      dg: { type: "flow", title: "L’effet de serre renforcé", steps: [ { t: "Activités humaines", d: "combustion de pétrole, charbon, gaz ; déforestation ; élevage" }, { t: "Émissions", d: "CO₂ et méthane" }, { t: "Concentration accrue", d: "CO₂ passé d’environ 280 à plus de 420 ppm depuis 1850" }, { t: "Effet de serre renforcé", d: "plus de chaleur retenue" }, { t: "Réchauffement", d: "environ +1,4 °C depuis l’ère préindustrielle" } ] } },
     { h: "Les conséquences du réchauffement",
       l: ["Fonte des glaciers et des calottes polaires.", "Élévation du niveau des océans (fonte des glaces et dilatation de l’eau) : menace pour les littoraux et les îles basses.", "Événements extrêmes plus fréquents : canicules, sécheresses, incendies, pluies intenses.", "Acidification des océans, qui menace les coraux.", "Déplacement ou disparition d’espèces ; conséquences sur l’agriculture et la santé humaine."],
       p2: ["Le <b>GIEC</b> (Groupe d’experts intergouvernemental sur l’évolution du climat) fait la synthèse des connaissances scientifiques. L’<b>accord de Paris</b> (2015) vise à limiter le réchauffement « nettement en dessous de 2 °C »."] },
@@ -7934,7 +7959,7 @@ M["fr-phrase"] = {
     ["Différence nature / fonction ?", "Nature = ce qu’est le mot ; fonction = son rôle dans la phrase."],
     ["Qu’est-ce qu’un attribut du sujet ?", "Un mot relié au sujet par un verbe d’état (être, sembler, devenir…)."],
     ["COD ou COI ?", "COD : sans préposition ; COI : introduit par une préposition (à, de)."],
-    ["Les 4 types de phrases ?", "Déclarative, interrogative, exclamative, injonctive."],
+    ["Les 3 types de phrases ?", "Déclaratif, interrogatif, impératif (ou injonctif). L’exclamation est une forme de phrase, pas un type."],
     ["Voix passive : comment se forme-t-elle ?", "Être + participe passé ; le sujet actif devient complément d’agent (par)."],
     ["Phrase non verbale : exemple ?", "« Quel beau temps ! »"]
   ],
@@ -7988,7 +8013,7 @@ M["fr-conjugaison"] = {
     ["Impératif de « finir », 1re pers. pluriel ?", ["finissons", "finirons", "finissions", "finissez"], "Impératif présent."],
     ["« En courant » est un…", ["gérondif", "participe présent seul", "infinitif", "adjectif"], "En + participe présent."],
     ["« Que je (savoir) » au subjonctif ?", ["sache", "sais", "saurai", "savais"], "Forme irrégulière."],
-    ["Quel verbe se conjugue avec être au passé composé ?", ["tomber", "manger", "finir", "prendre"], "Verbe de changement d’état."],
+    ["Quel verbe se conjugue avec être au passé composé ?", ["tomber", "manger", "finir", "prendre"], "Comme beaucoup de verbes de mouvement : aller, venir, partir, tomber."],
     ["« Elle a sorti le chien » : pourquoi « avoir » ?", ["le verbe a un COD", "c’est une erreur", "sortir se conjugue toujours avec avoir", "c’est un verbe pronominal"], "Avec un COD, sortir prend avoir."]
   ]
 };
@@ -8040,7 +8065,7 @@ M["fr-narration"] = {
     ["Discours direct : marques ?", "Guillemets, tirets, verbe de parole."],
     ["Discours indirect : transformations ?", "Subordonnée, changement de pronoms et de temps."],
     ["Discours indirect libre ?", "Paroles fondues dans le récit, sans verbe introducteur ni guillemets."],
-    ["Direct → indirect : « demain » devient…", "« le lendemain »."],
+    ["Direct → indirect : « demain » devient…", "« le lendemain », quand le récit est au passé."],
     ["Registre lyrique ?", "Expression des sentiments personnels."], ["Registre épique ?", "Exploits héroïques, exagération."], ["Registre tragique ?", "Destin inévitable, fatalité."], ["Registre pathétique ?", "Susciter la pitié."], ["Registre fantastique ?", "Hésitation entre réel et surnaturel."],
     ["Didascalie ?", "Indication de mise en scène au théâtre."], ["Tirade ?", "Longue réplique au théâtre."], ["Monologue ?", "Personnage seul qui parle."], ["Aparté ?", "Réplique entendue par le public seulement."],
     ["Nouvelle : caractéristiques ?", "Récit court, peu de personnages, souvent une chute."],
@@ -8049,7 +8074,7 @@ M["fr-narration"] = {
   q: [
     ["« Je sentais mon cœur battre » : point de vue ?", ["interne", "externe", "omniscient", "neutre"], "Accès aux sensations d’un personnage."],
     ["« Dix ans passèrent. » Procédé ?", ["ellipse", "retour en arrière", "pause", "scène"], "Le récit saute dix ans."],
-    ["Il dit : « Je pars demain. » Au discours indirect ?", ["Il dit qu’il part le lendemain.", "Il dit : je pars demain.", "Il dit qu’il partira demain.", "Il dit que je pars demain."], "Pronom et repère temporel changent."],
+    ["Il a dit : « Je pars demain. » Au discours indirect ?", ["Il a dit qu’il partait le lendemain.", "Il a dit : je pars demain.", "Il a dit qu’il part demain.", "Il a dit que je partais demain."], "Le pronom, le temps du verbe et le repère temporel changent."],
     ["Elle cria qu’elle avait peur : discours…", ["indirect", "direct", "indirect libre", "narrativisé"], "Subordonnée après un verbe de parole."],
     ["Un récit où le lecteur doute : est-ce un fantôme ou une illusion ?", ["fantastique", "merveilleux", "réaliste", "épique"], "L’hésitation définit le fantastique."],
     ["Un texte qui chante les exploits d’un héros est…", ["épique", "lyrique", "satirique", "tragique"], "Exploits, combats, exagération."],
@@ -8268,7 +8293,7 @@ M["hg-2gm"] = {
     ["Hiroshima / Nagasaki ?", "6 et 9 août 1945."], ["Bilan de la guerre ?", "Environ 60 millions de morts, majorité de civils."],
     ["Ghetto ?", "Quartier où les Juifs sont enfermés (Varsovie)."], ["Shoah par balles ?", "Fusillades de Juifs par les Einsatzgruppen à l’Est."], ["Conférence de Wannsee ?", "Janvier 1942, organisation de la « solution finale »."],
     ["Centres de mise à mort ?", "Auschwitz-Birkenau, Treblinka, Sobibor, Belzec…"], ["Victimes juives de la Shoah ?", "Environ 6 millions."], ["Victimes tsiganes ?", "Environ 200 000."],
-    ["Oradour-sur-Glane ?", "Village massacré par les SS le 10 juin 1944 (642 morts)."], ["Procès de Nuremberg ?", "1945-1946, jugement des dirigeants nazis."], ["Création de l’ONU ?", "Juin 1945, à San Francisco."]
+    ["Oradour-sur-Glane ?", "Village massacré par les SS le 10 juin 1944 (643 morts)."], ["Procès de Nuremberg ?", "1945-1946, jugement des dirigeants nazis."], ["Création de l’ONU ?", "Juin 1945, à San Francisco."]
   ],
   q: [
     ["La guerre commence le…", ["1er septembre 1939", "3 août 1914", "7 décembre 1941", "22 juin 1941"], "Invasion de la Pologne."],
@@ -8301,10 +8326,10 @@ M["hg-france-occupee"] = {
     ["Arrestation de Jean Moulin ?", "Juin 1943 à Caluire, près de Lyon."], ["Figures féminines de la Résistance ?", "Lucie Aubrac, Berty Albrecht, Germaine Tillion."],
     ["Actions de la Résistance ?", "Renseignement, journaux clandestins, sabotages, maquis, aide aux persécutés."],
     ["GPRF ?", "Gouvernement provisoire de la République française (1944-1946)."], ["Ordonnance sur le vote des femmes ?", "21 avril 1944."],
-    ["Création de la Sécurité sociale ?", "Octobre 1945."], ["Nationalisations de 1945 ?", "Renault, banques, électricité, charbon."]
+    ["Création de la Sécurité sociale ?", "Octobre 1945."], ["Nationalisations de 1945-1946 ?", "Renault, grandes banques, électricité et gaz, charbon."]
   ],
   q: [
-    ["Qui signe l’armistice de juin 1940 ?", ["Pétain", "de Gaulle", "Jean Moulin", "Blum"], "22 juin 1940."],
+    ["Qui demande l’armistice de juin 1940 ?", ["Pétain", "de Gaulle", "Jean Moulin", "Blum"], "Il est signé le 22 juin 1940."],
     ["La zone sud est occupée par les Allemands à partir de…", ["novembre 1942", "juin 1940", "juin 1944", "septembre 1939"], "Après le débarquement allié en Afrique du Nord."],
     ["Le STO oblige les jeunes à…", ["travailler en Allemagne", "rejoindre la Résistance", "voter", "s’engager dans l’armée française"], "1943."],
     ["La Milice est…", ["une force de répression de Vichy", "un réseau de résistance", "l’armée de la France libre", "un parti démocratique"], "Créée en 1943."],
@@ -8469,7 +8494,7 @@ M["hg-territoires"] = {
     ["La métropolisation est…", ["la concentration dans les grandes villes", "l’exode urbain", "la fermeture des villes", "la disparition des banlieues"], "Population, activités, pouvoirs."],
     ["Les déserts médicaux touchent surtout…", ["les espaces ruraux isolés", "les centres des métropoles", "les quartiers d’affaires", "les zones portuaires"], "Manque de médecins."],
     ["L’Insee définit les…", ["aires d’attraction des villes", "zones économiques exclusives", "régions ultrapériphériques", "pôles de guerre"], "Pôle + couronne."],
-    ["Tous les espaces ruraux sont en déclin.", ["Faux", "Vrai"], "Certains attirent néoruraux et touristes."],
+    ["Le télétravail peut attirer des habitants dans les espaces ruraux.", ["Vrai", "Faux"], "Surtout là où il y a une bonne connexion et des services."],
     ["Les grands ports industriels sont situés…", ["sur les littoraux", "en montagne", "au centre du pays uniquement", "dans les vignobles"], "Importation de matières premières."],
     ["Une mobilité pendulaire est un trajet…", ["quotidien domicile-travail", "annuel de vacances", "définitif de déménagement", "international"], "Aller-retour chaque jour."]
   ]
@@ -8514,7 +8539,9 @@ M["hg-emc"] = {
     ["Élections en France ?", "Municipales, départementales, régionales, législatives, présidentielle, européennes."], ["Service civique : âge ?", "Dès 16 ans."],
     ["Dissuasion nucléaire ?", "Posséder l’arme nucléaire pour décourager toute attaque."], ["Opération Sentinelle ?", "Déploiement de militaires contre le terrorisme en France."],
     ["Recensement : où et quand ?", "À la mairie, à 16 ans."], ["JDC ?", "Journée défense et citoyenneté."], ["Défenseur des droits ?", "Autorité qui peut être saisie gratuitement par les victimes de discrimination."],
-    ["Numéro contre le harcèlement ?", "3018."], ["Présomption d’innocence ?", "Toute personne est innocente tant que sa culpabilité n’est pas prouvée."], ["État de droit ?", "État où tous sont soumis à la loi."]
+    ["Numéro contre le harcèlement ?", "3018."], ["Présomption d’innocence ?", "Toute personne est innocente tant que sa culpabilité n’est pas prouvée."], ["État de droit ?", "État où tous sont soumis à la loi."],
+    ["Quels sont les trois pouvoirs séparés en démocratie ?", "Le législatif (voter la loi), l’exécutif (l’appliquer) et le judiciaire (la faire respecter)."], ["Qu’est-ce qu’un sondage ?", "Une enquête auprès d’un échantillon de personnes, qui donne une idée de l’opinion à un moment précis."],
+    ["Qu’est-ce que la désinformation ?", "Le fait de diffuser volontairement une fausse information pour tromper."], ["Qu’est-ce qu’un lanceur d’alerte ?", "Une personne qui signale des faits graves dans l’intérêt général. La loi la protège."]
   ],
   q: [
     ["La France est une République…", ["indivisible, laïque, démocratique et sociale", "fédérale et religieuse", "monarchique et laïque", "impériale et sociale"], "Article 1er."],
@@ -8531,7 +8558,11 @@ M["hg-emc"] = {
     ["Le 3018 est le numéro…", ["contre le harcèlement", "des pompiers", "de la police", "du SAMU"], "Harcèlement et cyberharcèlement."],
     ["Les citoyens européens peuvent voter en France aux élections…", ["municipales et européennes", "présidentielles", "législatives", "toutes"], "Droit lié à la citoyenneté européenne."],
     ["La laïcité interdit de croire en Dieu.", ["Faux", "Vrai"], "Elle garantit la liberté de croire ou non."],
-    ["L’opération Sentinelle vise à…", ["protéger le territoire contre le terrorisme", "aider les DROM", "surveiller les frontières de l’UE", "organiser la JDC"], "Militaires déployés depuis 2015."]
+    ["L’opération Sentinelle vise à…", ["protéger le territoire contre le terrorisme", "aider les DROM", "surveiller les frontières de l’UE", "organiser la JDC"], "Militaires déployés depuis 2015."],
+    ["La séparation des pouvoirs sert à…", ["empêcher qu’une seule personne ait tous les pouvoirs", "séparer les Églises et l’État", "séparer les villes et les campagnes", "supprimer les élections"], "Législatif, exécutif, judiciaire."],
+    ["Un sondage donne le résultat certain d’une élection.", ["Faux", "Vrai"], "Il donne une idée de l’opinion à un moment précis."],
+    ["Diffuser volontairement une fausse information, c’est…", ["de la désinformation", "du journalisme", "un sondage", "une alerte citoyenne"], "Le but est de tromper."],
+    ["Avant de partager une information, il faut…", ["vérifier sa source et la comparer à d’autres", "regarder si elle a beaucoup de « j’aime »", "la partager vite", "changer son titre"], "Qui l’a publiée ? À quelle date ? Est-elle confirmée ?"]
   ]
 };
 
@@ -8656,7 +8687,7 @@ M["ma-trigo"] = {
     ["Un angle aigu d’un triangle rectangle mesure 35°. L’autre mesure…", ["55°", "65°", "145°", "35°"], "90 − 35 = 55."],
     ["Une échelle de 4 m fait un angle de 70° avec le sol. Hauteur atteinte ≈ ?", ["3,8 m", "1,4 m", "11 m", "4,3 m"], "4 × sin 70° ≈ 3,76."],
     ["Pente : on monte de 10 m pour 100 m à l’horizontale. Angle ≈ ?", ["5,7°", "10°", "84°", "0,1°"], "tan⁻¹(0,1) ≈ 5,7°."],
-    ["cos 0,5 donne -0,88 sur ma calculatrice : pourquoi ?", ["elle est en radians", "c’est normal", "il faut cos⁻¹", "la calculatrice est cassée"], "En degrés, on obtiendrait une valeur proche de 1."],
+    ["cos(0,5) donne environ 0,88 sur ma calculatrice : pourquoi ?", ["elle est en radians", "c’est normal", "il faut cos⁻¹", "la calculatrice est cassée"], "En degrés, on obtiendrait une valeur proche de 1."],
     ["sin 90° = ?", ["1", "0", "0,5", "90"], "Valeur limite."],
     ["Le cosinus d’un angle aigu est toujours inférieur à 1.", ["Vrai", "Faux"], "adjacent < hypoténuse."],
     ["Pour calculer un angle avec sa tangente, on utilise…", ["tan⁻¹", "tan", "cos⁻¹", "1/tan"], "La fonction réciproque donne l’angle."]
@@ -8682,7 +8713,7 @@ M["ma-transformations"] = {
     ["Frise : quelle transformation répète le motif ?", "La translation."],
     ["Rosace : quelle transformation ?", "Des rotations successives autour d’un même centre."],
     ["Rotation de 360° ?", "Le point revient à sa place."],
-    ["Symétrie centrale = rotation de…", "180°."]
+    ["Demi-tour autour d’un point : quelle transformation ?", "La symétrie centrale."]
   ],
   q: [
     ["Combien d’axes de symétrie a un losange (non carré) ?", ["2", "4", "1", "0"], "Ses deux diagonales."],
@@ -8709,7 +8740,7 @@ M["ma-espace"] = {
     ["1 L = … dm³", "1 dm³."], ["1 mL = … cm³", "1 cm³."], ["1 m³ = … L", "1 000 L."], ["1 m² = … cm²", "10 000 cm²."], ["1 m³ = … cm³", "1 000 000 cm³."],
     ["Nombre de faces, arêtes, sommets d’un cube ?", "6 faces, 12 arêtes, 8 sommets."],
     ["Section d’un cylindre parallèle à la base ?", "Un disque identique à la base."],
-    ["Section d’une boule par un plan ?", "Un cercle (disque)."],
+    ["Section d’une boule par un plan ?", "Un disque (et un cercle pour une sphère)."],
     ["Section d’une pyramide parallèle à la base ?", "Une réduction de la base."],
     ["Patron d’un cylindre ?", "Deux disques et un rectangle."],
     ["Latitude : définition ?", "Angle Nord ou Sud par rapport à l’équateur (0° à 90°)."],
@@ -8847,7 +8878,7 @@ M["ma-calcul"] = {
     ["Développer (x + 3)(x + 2)", ["x² + 5x + 6", "x² + 6", "2x + 5", "x² + 6x + 5"], "x² + 2x + 3x + 6."],
     ["Développer (2x + 1)²", ["4x² + 4x + 1", "4x² + 1", "2x² + 4x + 1", "4x² + 2x + 1"], "(2x)² + 2 × 2x × 1 + 1."],
     ["Factoriser 9x² − 25", ["(3x − 5)(3x + 5)", "(9x − 5)(x + 5)", "(3x − 5)²", "9(x² − 25)"], "a² − b² avec a = 3x, b = 5."],
-    ["Factoriser 6x² + 3x", ["3x(2x + 1)", "3(2x² + x)", "x(6x + 3)", "6x(x + 3)"], "Facteur commun 3x (le plus complet)."],
+    ["Factoriser 6x² + 3x le plus possible", ["3x(2x + 1)", "3(2x² + x)", "x(6x + 3)", "6x(x + 3)"], "Facteur commun 3x (le plus complet)."],
     ["Réduire 5x − (2x − 4)", ["3x + 4", "3x − 4", "7x − 4", "3x"], "5x − 2x + 4."],
     ["Pour x = −2, 3x² − x vaut…", ["14", "10", "−14", "−10"], "12 + 2."],
     ["(x − 1)² − x² = ?", ["−2x + 1", "1", "−1", "2x + 1"], "x² − 2x + 1 − x²."],
@@ -8961,9 +8992,9 @@ M["ma-arithmetique"] = {
   ],
   q: [
     ["Lequel n’est pas premier ?", ["51", "53", "47", "59"], "51 = 3 × 17."],
-    ["Décomposition de 84 ?", ["2² × 3 × 7", "2 × 42", "4 × 21", "2³ × 7"], "84 = 4 × 21."],
+    ["Décomposition de 84 en facteurs premiers ?", ["2² × 3 × 7", "2 × 42", "4 × 21", "2³ × 7"], "84 = 4 × 21."],
     ["Plus grand diviseur commun à 48 et 80 ?", ["16", "8", "4", "240"], "48 = 2⁴ × 3 et 80 = 2⁴ × 5."],
-    ["Simplifier 126/162", ["7/9", "63/81", "14/18", "3/4"], "Divisé par 18."],
+    ["Simplifier 126/162 le plus possible", ["7/9", "63/81", "14/18", "3/4"], "Divisé par 18."],
     ["Reste de la division de 100 par 7 ?", ["2", "14", "3", "5"], "100 = 7 × 14 + 2."],
     ["1 245 est divisible par…", ["3 et 5", "2 et 5", "9", "4"], "Somme 12 et finit par 5."],
     ["Nombre de diviseurs de 12 ?", ["6", "4", "12", "3"], "1, 2, 3, 4, 6, 12."],
@@ -8995,7 +9026,7 @@ M["ma-puissances"] = {
     ["5⁻² = ?", ["1/25", "−25", "−10", "0,5"], "1 ÷ 5²."],
     ["3,4 × 10⁻³ = ?", ["0,0034", "3 400", "0,034", "0,00034"], "Décaler de 3 rangs vers la gauche."],
     ["Écrire 0,000 08 en notation scientifique", ["8 × 10⁻⁵", "8 × 10⁻⁴", "0,8 × 10⁻⁴", "8 × 10⁵"], "Le 8 est au 5e rang."],
-    ["(4 × 10⁵) × (3 × 10²) = ?", ["1,2 × 10⁸", "12 × 10⁷", "7 × 10⁷", "1,2 × 10⁷"], "12 × 10⁷ = 1,2 × 10⁸."],
+    ["(4 × 10⁵) × (3 × 10²) = ? (en notation scientifique)", ["1,2 × 10⁸", "12 × 10⁷", "7 × 10⁷", "1,2 × 10⁷"], "12 × 10⁷ = 1,2 × 10⁸."],
     ["Lequel est le plus grand ?", ["2 × 10⁵", "9 × 10⁴", "9,9 × 10⁴", "1 × 10⁵"], "Exposant le plus grand puis a."],
     ["1 Go ≈ … octets", ["10⁹", "10⁶", "10³", "10¹²"], "Giga = milliard."],
     ["2⁴ × 2³ = ?", ["2⁷", "2¹²", "4⁷", "2¹"], "On additionne les exposants."],
@@ -9336,7 +9367,8 @@ M["te-reseaux"] = {
     ["Exemple d’adresse IP locale ?", "192.168.1.15."], ["DNS ?", "Traduit un nom de domaine en adresse IP."], ["TCP/IP ?", "Protocoles qui découpent et acheminent les données en paquets."],
     ["HTTP / HTTPS ?", "Protocole du web / version chiffrée."], ["Contenu d’un paquet ?", "Données, adresses IP de départ et d’arrivée, numéro d’ordre."],
     ["Hameçonnage ?", "Faux message qui cherche à voler des identifiants."], ["RGPD ?", "Règlement européen de protection des données personnelles."], ["Double authentification ?", "Deux preuves d’identité pour se connecter."],
-    ["Impact environnemental du numérique ?", "Fabrication des appareils, centres de données."]
+    ["Impact environnemental du numérique ?", "Fabrication des appareils, centres de données."],
+    ["Comment une IA apprend-elle, le plus souvent ?", "À partir d’un très grand nombre d’exemples : les données d’entraînement."], ["Qu’est-ce qu’un biais dans une IA ?", "Un défaut de ses réponses, qui vient des données utilisées pour l’entraîner."]
   ],
   q: [
     ["Le DNS sert à…", ["traduire un nom de domaine en adresse IP", "chiffrer les données", "relier les ordinateurs par câble", "stocker des vidéos"], "Annuaire d’Internet."],
@@ -9348,7 +9380,9 @@ M["te-reseaux"] = {
     ["Le RGPD protège…", ["les données personnelles", "les routeurs", "les mots de passe Wi-Fi uniquement", "les jeux vidéo"], "Règlement européen."],
     ["Un serveur…", ["fournit un service", "demande un service", "est toujours un téléphone", "n’est jamais connecté"], "Modèle client-serveur."],
     ["Un mot de passe identique pour tous ses comptes est une bonne pratique.", ["Faux", "Vrai"], "Un piratage les compromet tous."],
-    ["La box relie le réseau domestique…", ["à Internet", "à la télévision uniquement", "au réseau électrique", "à l’imprimante uniquement"], "Fournisseur d’accès."]
+    ["La box relie le réseau domestique…", ["à Internet", "à la télévision uniquement", "au réseau électrique", "à l’imprimante uniquement"], "Fournisseur d’accès."],
+    ["Pour apprendre à reconnaître des chats, une IA a besoin…", ["de beaucoup d’images d’exemple", "d’un vrai chat", "d’une seule photo", "d’un microscope"], "Ce sont les données d’entraînement."],
+    ["Une intelligence artificielle donne toujours une réponse exacte.", ["Faux", "Vrai"], "Elle peut se tromper ou inventer : il faut vérifier."]
   ]
 };
 M["te-innovation"] = {
@@ -9368,7 +9402,7 @@ M["te-innovation"] = {
     ["Le premier SMS a été envoyé en…", ["1992", "1973", "2007", "1876"], "Royaume-Uni."],
     ["Les métaux rares sont surtout utilisés dans…", ["l’électronique", "le bois", "le verre", "le papier"], "Smartphones, batteries."],
     ["Une invention non commercialisée est une innovation.", ["Faux", "Vrai"], "Elle doit être adoptée."],
-    ["Lampe à huile, ampoule, LED forment…", ["une lignée", "un cahier des charges", "une chaîne d’énergie", "un réseau"], "Même besoin : éclairer."],
+    ["Bougie, lampe à pétrole, lampe de poche : ces objets ont en commun…", ["le même besoin : éclairer", "la même source d’énergie", "la même date d’invention", "les mêmes matériaux"], "Des objets qui répondent au même besoin."],
     ["Le premier portable commercialisé pesait près de…", ["1 kg", "100 g", "10 kg", "10 g"], "1983."]
   ]
 };
@@ -9562,7 +9596,7 @@ M["svt-climat"] = {
     ["Paramètres de la météo ?", "Température, précipitations, vent, pression."], ["Grands climats ?", "Équatorial, tropical, désertique, tempéré, polaire."],
     ["Qui redistribue l’énergie solaire sur le globe ?", "Les vents et les courants marins."], ["Température moyenne sans effet de serre ?", "Environ −18 °C."], ["Température moyenne actuelle ?", "Environ +15 °C."],
     ["Gaz à effet de serre principaux ?", "Vapeur d’eau, CO₂, méthane."], ["Concentration de CO₂ en 1850 et aujourd’hui ?", "Environ 280 ppm, plus de 420 ppm aujourd’hui."],
-    ["Réchauffement depuis l’ère préindustrielle ?", "Environ +1,2 °C."], ["Causes de la montée des océans ?", "Fonte des glaces et dilatation de l’eau."],
+    ["Réchauffement depuis l’ère préindustrielle ?", "Environ +1,4 °C (en 2025)."], ["Causes de la montée des océans ?", "Fonte des glaces et dilatation de l’eau."],
     ["Acidification des océans : conséquence ?", "Menace pour les coraux et les coquillages."], ["Accord de Paris ?", "2015 : limiter le réchauffement nettement en dessous de 2 °C."],
     ["Photosynthèse ?", "Les végétaux absorbent du CO₂ et produisent de la matière organique grâce à la lumière."], ["Réservoirs de carbone ?", "Atmosphère, êtres vivants, océans, sols, roches et combustibles fossiles."],
     ["Atténuation : exemples ?", "Énergies renouvelables, isolation, transports en commun."], ["Adaptation : exemples ?", "Digues, végétalisation des villes, cultures résistantes à la sécheresse."],
@@ -9579,7 +9613,7 @@ M["svt-climat"] = {
     ["L’accord de Paris date de…", ["2015", "1997", "2021", "1992"], "COP21."],
     ["Le méthane est émis notamment par…", ["l’élevage de ruminants", "les éoliennes", "les panneaux solaires", "les forêts"], "Digestion des bovins."],
     ["L’acidification des océans menace…", ["les coraux", "les volcans", "les nuages", "les déserts"], "Le CO₂ dissous acidifie l’eau."],
-    ["La température moyenne mondiale a augmenté d’environ … depuis 1850", ["1,2 °C", "12 °C", "0,01 °C", "5 °C"], "Selon le GIEC."],
+    ["La température moyenne mondiale a augmenté d’environ … depuis 1850", ["1,4 °C", "12 °C", "0,01 °C", "5 °C"], "Bilan des scientifiques du climat pour 2025."],
     ["Le charbon est une ressource…", ["non renouvelable", "renouvelable", "inépuisable", "biologique récente"], "Formé en millions d’années."],
     ["Le GIEC rassemble…", ["des scientifiques experts du climat", "des chefs d’État", "des militaires", "des entreprises pétrolières"], "Synthèse des connaissances."],
     ["Une canicule isolée prouve le réchauffement climatique.", ["Faux", "Vrai"], "Le climat s’étudie sur le long terme, même si les canicules deviennent plus fréquentes."],
@@ -9624,7 +9658,7 @@ var B = window.BREVET;
 var SUBJECTS = [
   { id: "fr", name: "Français", code: "Fr", exam: "Écrit · 3 h", blurb: "Grammaire, conjugaison, analyse de texte, dictée et rédaction." },
   { id: "ma", name: "Mathématiques", code: "Ma", exam: "Écrit · 2 h", blurb: "Géométrie, calcul littéral, fonctions, statistiques, probabilités et arithmétique." },
-  { id: "hg", name: "Histoire-Géo · EMC", code: "Hg", exam: "Écrit · 2 h", blurb: "Les guerres mondiales, la guerre froide, la Ve République, les territoires français et les valeurs de la République." },
+  { id: "hg", name: "Histoire-Géo · EMC", code: "Hg", exam: "Écrit · 2 h", blurb: "Les guerres mondiales, la guerre froide, la V<sup>e</sup> République, les territoires français et les valeurs de la République." },
   { id: "svt", name: "SVT", code: "Sv", exam: "Sciences · 30 min", blurb: "Génétique, reproduction, évolution, immunité, système nerveux, tectonique et nutrition." },
   { id: "pc", name: "Physique-Chimie", code: "Pc", exam: "Sciences · 30 min", blurb: "Matière, transformations chimiques, mouvement, forces, énergie, électricité et signaux." },
   { id: "te", name: "Technologie", code: "Te", exam: "Sciences · 30 min", blurb: "Analyse fonctionnelle, chaînes d’information et d’énergie, programmation, matériaux et réseaux." }
@@ -9673,7 +9707,7 @@ var USER = readSession();
 var PREFIX = USER ? "brevet:u:" + USER.id + ":" : "brevet:anon:";
 var store = {
   get: function (k, d) { return rawGet(PREFIX + k, d); },
-  set: function (k, v) { rawSet(PREFIX + k, v); if (USER) { rawSet(PREFIX + "__dirty", 1); schedulePush(); } }
+  set: function (k, v) { rawSet(PREFIX + k, v); if (USER) { rawSet(PREFIX + "__dirty", Date.now() + Math.random()); schedulePush(); } } /* une marque différente à chaque changement : voir pushNow */
 };
 
 /* --- appels Supabase (sans bibliothèque) --- */
@@ -9733,6 +9767,15 @@ function localData(prefix) {
 }
 var MAXKEYS = { defiBest: 1, tutoDone: 1 }, MAXMAPS = { scores: 1, defiDays: 1 };
 function isObj(v) { return v && typeof v === "object" && !Array.isArray(v); }
+/* journaux des suppressions : la fusion garde tout ce qui existe d'un côté ou de l'autre, donc une erreur corrigée ou un mot retiré
+   du carnet reviendrait. mlog (erreurs) et wlog (mots) notent la date du dernier geste : positive = ajouté, négative = retiré. */
+var LOGS = { mlog: 1, wlog: 1 };
+function logSet(k, id, on) { var g = Object.assign({}, store.get(k, {})); g[id] = (on ? 1 : -1) * Date.now(); store.set(k, g); }
+function applyLogs(o) {
+  if (isObj(o.mlog) && isObj(o.missed)) { var m = Object.assign({}, o.missed); Object.keys(o.mlog).forEach(function (id) { if (+o.mlog[id] < 0) delete m[id]; }); o.missed = m; }
+  if (Array.isArray(o.words)) o.words = o.words.filter(function (x) { return !(isObj(o.wlog) && isObj(x) && +o.wlog[norm(x.w)] < 0); }).slice(0, 500);
+  return o;
+}
 function mergeData(cloud, local, localFirst) {
   var out = {}, keys = {};
   Object.keys(cloud || {}).forEach(function (k) { keys[k] = 1; }); Object.keys(local || {}).forEach(function (k) { keys[k] = 1; });
@@ -9742,12 +9785,13 @@ function mergeData(cloud, local, localFirst) {
     if (l === undefined) { out[k] = c; return; }
     if (MAXKEYS[k]) { out[k] = Math.max(+c || 0, +l || 0); return; }
     if (MAXMAPS[k] && isObj(c) && isObj(l)) { var m = {}; Object.keys(c).concat(Object.keys(l)).forEach(function (x) { m[x] = Math.max(c[x] == null ? -1 : +c[x], l[x] == null ? -1 : +l[x]); }); out[k] = m; return; }
+    if (LOGS[k] && isObj(c) && isObj(l)) { var g = Object.assign({}, c); Object.keys(l).forEach(function (x) { if (Math.abs(+l[x] || 0) >= Math.abs(+g[x] || 0)) g[x] = l[x]; }); out[k] = g; return; }
     if (k === "defiRun") { out[k] = (c.d || "") > (l.d || "") ? c : (l.d || "") > (c.d || "") ? l : ((c.i || 0) >= (l.i || 0) ? c : l); return; }
     if (Array.isArray(c) && Array.isArray(l)) { var seen = {}, arr = []; (localFirst ? l.concat(c) : c.concat(l)).forEach(function (x) { var id = isObj(x) && x.w ? norm(x.w) : JSON.stringify(x); if (!seen[id]) { seen[id] = 1; arr.push(x); } }); out[k] = arr; return; }
     if (isObj(c) && isObj(l)) { out[k] = localFirst ? Object.assign({}, c, l) : Object.assign({}, l, c); return; }
     out[k] = localFirst ? l : c;
   });
-  return out;
+  return applyLogs(out);
 }
 function writeLocal(prefix, data) { Object.keys(data).forEach(function (k) { rawSet(prefix + k, data[k]); }); }
 var pushT = null, lastPull = 0;
@@ -9758,12 +9802,13 @@ function pushNow(keepalive) {
   if (navigator.onLine === false) return Promise.resolve();
   /* on fusionne d'abord avec la copie en ligne : un appareil qui n'a pas encore reçu une donnée (photo de profil, carnet…)
      ne doit pas l'effacer en envoyant sa propre copie, qui remplace tout */
-  var tok;
+  var tok, mark; /* mark : si quelque chose change pendant l'envoi, la marque n'est plus la même et le changement reste à envoyer */
   return getToken().then(function (t) { tok = t; return sbReq("/rest/v1/progress?select=data&user_id=eq." + USER.id, { token: t }); }).then(function (rows) {
+    mark = rawGet(PREFIX + "__dirty", 0);
     var cloud = rows && rows[0] ? rows[0].data : null, local = localData(PREFIX), data = cloud ? mergeData(cloud, local, true) : local;
     if (JSON.stringify(data) !== JSON.stringify(local)) { writeLocal(PREFIX, data); if (data.avatar !== local.avatar) paintAvatars(); }
     return sbReq("/rest/v1/progress", { method: "POST", token: tok, prefer: "resolution=merge-duplicates,return=minimal", keepalive: keepalive, body: { user_id: USER.id, data: data, updated_at: new Date().toISOString() } });
-  }).then(function () { rawSet(PREFIX + "__dirty", 0); rawSet(PREFIX + "__synced", Date.now()); syncBadge(); }).catch(function () { syncBadge(); });
+  }).then(function () { if (rawGet(PREFIX + "__dirty", 0) === mark) rawSet(PREFIX + "__dirty", 0); else schedulePush(); rawSet(PREFIX + "__synced", Date.now()); syncBadge(); }).catch(function () { syncBadge(); });
 }
 function pullNow(force) {
   if (!USER || navigator.onLine === false) return Promise.resolve(false);
@@ -9931,7 +9976,7 @@ function mountDeck(root, list, opt) {
     if (enter && !calm) { fcEl.classList.add("fc-enter-" + enter); fcEl.addEventListener("animationend", function () { fcEl.classList.remove("fc-enter-" + enter); }, { once: true }); }
     enter = "";
     bindSwipe(fcEl);
-    linkify(root.querySelector(".fc-back"));
+    linkify(root.querySelector(".fc-back"), c.id.split("/")[0]);
   }
   /* la carte « rentre » dans le bouton choisi, comme dans un dossier */
   function rate(a) {
@@ -10056,6 +10101,7 @@ function mountQuiz(root, list, opt) {
     var q = items[i], ok = q.o[k].ok;
     if (ok) score++; else wrong.push(q);
     bySub[q.sub] = bySub[q.sub] || { n: 0, ok: 0 }; bySub[q.sub].n++; if (ok) bySub[q.sub].ok++;
+    if (!ok || missed[q.id]) logSet("mlog", q.id, !ok);
     if (ok) delete missed[q.id]; else missed[q.id] = 1;
     store.set("missed", missed);
     Array.prototype.forEach.call(root.querySelectorAll(".opt"), function (b, j) {
@@ -10066,7 +10112,7 @@ function mountQuiz(root, list, opt) {
     var fb = root.querySelector(".qz-fb");
     fb.hidden = false; fb.className = "qz-fb " + (ok ? "ok" : "ko");
     fb.innerHTML = '<b>' + (ok ? "Bonne réponse." : "Pas tout à fait.") + '</b><p>' + q.ex + '</p><button class="btn btn-fill" data-act="next">' + (i + 1 < items.length ? "Question suivante →" : "Voir mon score") + '</button>';
-    linkify(fb);
+    linkify(fb, q.id.split("/")[0]);
     fb.querySelector("button").focus({ preventScroll: true });
   }
   function end() {
@@ -10077,7 +10123,7 @@ function mountQuiz(root, list, opt) {
     var subs = Object.keys(bySub);
     root.innerHTML = '<div class="qz-end"><span class="qz-pct">' + pct + '<small>%</small></span><p class="qz-msg"><b>' + plural(score, "bonne réponse") + ' sur ' + items.length + '.</b> ' + msg + '</p>' +
       (subs.length > 1 ? '<div class="qz-subs">' + subs.map(function (s) { var r = bySub[s]; return '<div class="qz-sub" style="--sub:' + col(s) + ';--ink:' + ink(s) + '"><span>' + S[s].name + '</span><b>' + r.ok + '/' + r.n + '</b><i><em style="width:' + Math.round(r.ok / r.n * 100) + '%"></em></i></div>'; }).join("") + '</div>' : "") +
-      (wrong.length ? '<div class="qz-rev"><h4>À revoir</h4>' + wrong.map(function (q) { return '<div class="qz-rev-i"><p>' + q.q + '</p><p><b>Réponse :</b> ' + q.opts[0] + '</p><p class="mute">' + q.ex + '</p></div>'; }).join("") + '</div>' : "") +
+      (wrong.length ? '<div class="qz-rev"><h4>À revoir</h4>' + wrong.map(function (q) { return '<div class="qz-rev-i" data-ch="' + q.id.split("/")[0] + '"><p>' + q.q + '</p><p><b>Réponse :</b> ' + q.opts[0] + '</p><p class="mute">' + q.ex + '</p></div>'; }).join("") + '</div>' : "") +
       '<div class="row"><button class="btn btn-sub" data-act="restart">' + (opt.restartLabel || "Recommencer") + '</button>' + (opt.more || "") + '</div></div>';
     var rv = root.querySelector(".qz-rev"); if (rv) linkify(rv);
     if (opt.onEnd) opt.onEnd(pct);
@@ -10116,6 +10162,7 @@ function linkPass(root, R, cls, getVal) {
       var key = R.keys[gi - 1], val = getVal(key);
       var blk = node.parentNode.closest(".cs,.resume li,.dg,.fc-back,.qz-fb,.qz-rev-i") || root, bk = blk.dataset.wkb || (blk.dataset.wkb = String(++wkBlk));
       if (!val || used[bk + key]) continue;
+      if (cls === "dk" && !dkFits(key, m[0], t.slice(0, m.index), node.parentNode)) continue;
       used[bk + key] = 1;
       frag = frag || document.createDocumentFragment();
       frag.appendChild(document.createTextNode(t.slice(last, m.index)));
@@ -10127,8 +10174,19 @@ function linkPass(root, R, cls, getVal) {
     if (frag) { frag.appendChild(document.createTextNode(t.slice(last))); node.parentNode.replaceChild(frag, node); }
   });
 }
-function linkify(root) {
+/* mots du dictionnaire qui ont un autre sens ailleurs : soulignés seulement dans les chapitres où la définition est la bonne.
+   Le chapitre (ou la matière) est posé dans data-ch par linkify(root, ch). */
+var DK_ONLY = { "produits?": /^(pc|ma)\b/, "principale": /^fr\b/, "propositions?": /^fr\b/, "palier": /^(pc|svt)(?!-mouvement)\b/ };
+function dkFits(key, word, before, el) {
+  var only = DK_ONLY[key]; if (!only) return true;
+  var h = el.closest("[data-ch]"); if (!h || !only.test(h.dataset.ch)) return false;
+  if (key !== "produits?") return true;
+  /* « produit » verbe (« une étoile produit », « se produit ») : on ne garde que le nom, précédé d'un article */
+  return /s$/i.test(word) ? !/\b(sont|été)\s*$/i.test(before) : /(^|[^\p{L}])(le|du|un|au|ce|en|de|chaque)\s*$/iu.test(before);
+}
+function linkify(root, ch) {
   if (!root) return;
+  if (ch) root.dataset.ch = ch;
   if (wkRe === null) wkRe = buildRe(WKD);
   if (dkRe === null) dkRe = buildRe(DK);
   if (wkRe) linkPass(root, wkRe, "wk", function (k) { return WKD[k]; });
@@ -10136,7 +10194,7 @@ function linkify(root) {
 }
 function wkFetch(title) {
   if (!wkCache[title]) wkCache[title] = fetch("https://fr.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title.replace(/ /g, "_")))
-    .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { return d && d.type === "standard" ? d : null; }).catch(function () { return null; });
+    .then(function (r) { if (!r.ok && r.status !== 404) throw new Error("http"); return r.ok ? r.json() : null; }).then(function (d) { return d && d.type === "standard" ? d : null; }).catch(function () { delete wkCache[title]; return null; }); /* un échec n'est pas gardé : on peut réessayer */
   return wkCache[title];
 }
 function wkImg(d) {
@@ -10184,6 +10242,7 @@ document.addEventListener("click", function (e) {
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && !sheet.hidden) closeWk();
   else if (e.key === "Enter" && e.target.classList && e.target.classList.contains("wk")) { e.preventDefault(); openWk(e.target.dataset.wk); }
+  else if (e.key === "Enter" && e.target.classList && e.target.classList.contains("dk")) { e.preventDefault(); e.stopPropagation(); openDico(e.target.dataset.dk, e.target.textContent); }
 }, true);
 function loadCover(c) {
   var t = COVERS[c.id], el = document.getElementById("ccover");
@@ -10218,20 +10277,21 @@ function section(x, k) {
 }
 
 /* ---------- vues ---------- */
-function daysLeft() { return Math.max(0, Math.floor((EXAM - new Date()) / 864e5)); } /* même calcul que le compte à rebours de l’accueil */
+/* jours du calendrier, de minuit à minuit : le nombre ne change pas à 8 h du matin (le compte à rebours de l’accueil, lui, compte aussi les heures) */
+function daysLeft() { var t = new Date(); return Math.max(0, Math.round((new Date(EXAM.getFullYear(), EXAM.getMonth(), EXAM.getDate()) - new Date(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5)); }
 
 /* ---------- direction artistique n° 2 (en test sur /gwena-da2/) ---------- */
 var JOURS = ["DIMANCHE", "LUNDI", "MARDI", "MERCREDI", "JEUDI", "VENDREDI", "SAMEDI"];
 function shortName(s) { return s.name.split(" ·")[0]; }
 function viewHome2() {
-  var st = streakInfo(), days = defiDays(), sc = days[dayKey()], t = new Date(), j = Math.max(0, Math.floor((EXAM - t) / 864e5));
+  var st = streakInfo(), days = defiDays(), sc = days[dayKey()], t = new Date(), j = daysLeft();
   return '<section class="wrap d2">' +
     '<p class="d2-hi">' + JOURS[t.getDay()] + ' ' + t.getDate() + (USER ? ' · ' + esc(USER.name.split(" ")[0]).toUpperCase() : "") + '</p>' +
     '<div class="d2-days"><b>AUJOURD’HUI</b>' + [1, 2, 3, 4].map(function (k) { return '<span>' + addDays(t, k).getDate() + '</span>'; }).join("") + '</div>' +
     (defiLocked() ? '<button type="button" class="d2-blk d2-defi is-locked" data-pay><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">ACCÈS COMPLET</span><span class="d2-n" aria-label="À débloquer">🔒</span></button>' + payBan() :
     '<a class="d2-blk d2-defi' + (st.today ? " is-done" : "") + '" href="#defi"><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">' + FLAME + ' ' + st.n + (st.n > 1 ? " JOURS" : " JOUR") + '</span><span class="d2-n">' + (st.today ? sc + "/10" : "10 Q") + '</span></a>' +
     weekStrip() + payBan()) +
-    '<a class="d2-blk d2-count"href="#examen"><span class="d2-t">J-' + j + '</span><span class="d2-n">BREVET · 24 JUIN</span></a>' +
+    '<a class="d2-blk d2-count" href="#examen"><span class="d2-t">J-' + j + '</span><span class="d2-n">BREVET · 24 JUIN</span></a>' +
     '<p class="d2-lab">MATIÈRES</p>' +
     SUBJECTS.map(function (s) { var p = subPct(s.id); return '<a class="d2-blk d2-sb' + (p >= 80 ? " is-done" : "") + '" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="d2-t">' + shortName(s).toUpperCase() + '</span><span class="d2-n">' + p + '%</span></a>'; }).join("") +
   '</section>';
@@ -10365,7 +10425,7 @@ function drawPanel(c, tab) {
       onEnd: function () { var b = document.getElementById("best"); if (b) b.textContent = scores[c.id] + " %"; }
     });
   }
-  if (tab === "resume" || tab === "cours" || tab === "schemas") linkify(p);
+  if (tab === "resume" || tab === "cours" || tab === "schemas") linkify(p, c.id);
 }
 
 function chips(base, f, ch, count) {
@@ -10405,15 +10465,15 @@ function viewExam() {
   var days = [
     { d: "Jeudi 24 juin 2027", e: [["fr", "8 h – 11 h 15", "Français", "3 h, en deux parties avec une pause. Compréhension et analyse d’un texte, grammaire, dictée, rédaction."]] },
     { d: "Vendredi 25 juin 2027", e: [["hg", "8 h – 10 h", "Histoire-Géo · EMC", "2 h. Analyse de documents, développement construit, repères, EMC."]] },
-    { d: "Lundi 28 juin 2027", e: [["sci", "8 h – 9 h", "Sciences", "1 h. Deux disciplines sur trois (Physique-Chimie, SVT, Technologie), 30 minutes chacune."], ["ma", "10 h – 12 h", "Mathématiques", "2 h. Exercices sur tout le programme, dont un d’algorithmique (Scratch)."]] },
+    { d: "Lundi 28 juin 2027", e: [["sci", "8 h – 9 h", "Sciences", "1 h. Deux disciplines sur trois (Physique-Chimie, SVT, Technologie), 30 minutes chacune."], ["ma", "10 h – 12 h", "Mathématiques", "2 h, en deux parties. D’abord 20 min d’automatismes, sans calculatrice : des questions rapides de calcul et de cours. Puis 1 h 40 d’exercices et de problèmes, calculatrice autorisée."]] },
     { d: "Avant les écrits", e: [["oral", "Date fixée par le collège", "Oral", "15 min. Présentation d’un projet mené au collège, puis entretien avec le jury."]] }
   ];
   function sw(id) { return id === "sci" || id === "oral" ? "var(--fg)" : col(id); }
   return '<section class="wrap page-h"><p class="eyebrow">Session 2027</p><h1>Examen</h1><p class="lead">Le calendrier officiel, ce qui t’attend à chaque épreuve, et un plan pour aborder le jour J sereinement.</p></section>' +
-  '<section class="wrap"><div class="stats" style="margin-top:0"><div class="stat"><b>' + daysLeft() + '</b><span>jours avant le 24 juin</span></div><div class="stat"><b>5</b><span>épreuves finales</span></div><div class="stat"><b>' + CH.length + '</b><span>chapitres à réviser</span></div><div class="stat"><b>' + Math.ceil(CH.length / Math.max(1, Math.floor(daysLeft() / 7))) + '</b><span>chapitres par semaine pour tout voir</span></div></div></section>' +
+  '<section class="wrap"><div class="stats" style="margin-top:0"><div class="stat"><b>' + daysLeft() + '</b><span>jours avant le 24 juin</span></div><div class="stat"><b>5</b><span>épreuves finales</span></div><div class="stat"><b>' + CH.length + '</b><span>chapitres à réviser</span></div><div class="stat"><b>' + (daysLeft() ? Math.ceil(CH.length / Math.max(1, Math.floor(daysLeft() / 7))) : 0) + '</b><span>chapitres par semaine pour tout voir</span></div></div></section>' +
   '<section class="wrap sec"><div class="sec-h"><h2>Le calendrier</h2><span>Toutes les épreuves le matin</span></div><div class="days">' +
     days.map(function (d) { return '<div class="day"><h3>' + d.d + '</h3>' + d.e.map(function (e) { return '<div class="ev"><span class="ev-sw" style="background:' + sw(e[0]) + '"></span><div><span class="ev-t">' + e[1] + '</span><b>' + e[2] + '</b><p>' + e[3] + '</p></div></div>'; }).join("") + '</div>'; }).join("") +
-  '</div><p class="note">Calendrier publié au Bulletin officiel spécial du 25 août 2026. Session de remplacement : 9 et 10 septembre 2027. Les épreuves finales comptent pour 60 % de la note et le contrôle continu pour 40 %. Programmes de 3e en vigueur en 2026-2027 : ceux du cycle 4 (BO du 30 juillet 2020) ; les nouveaux programmes n’arriveront en 3e qu’en 2028. Vérifie toujours ta convocation et les informations du collège.</p></section>' +
+  '</div><p class="note">Calendrier publié au Bulletin officiel spécial du 25 août 2026. Session de remplacement : 9 et 10 septembre 2027. Les épreuves finales comptent pour 60 % de la note et le contrôle continu pour 40 %. Programmes de 3e en vigueur en 2026-2027 : ceux du cycle 4 (BO du 30 juillet 2020), sauf en technologie et en EMC, où les programmes de 2024 s’appliquent en 3e depuis la rentrée 2026. Vérifie toujours ta convocation et les informations du collège.</p></section>' +
   '<section class="wrap sec"><div class="sec-h"><h2>Plan de révision</h2><span>Suggestion</span></div><div class="plan">' +
     '<div><b>Décembre → février</b><h3>Un chapitre par matière et par semaine</h3><p>Résumé, puis cours, puis quiz. Vise 80 % avant de passer au suivant.</p></div>' +
     '<div><b>Mars → avril</b><h3>Brevet blanc</h3><p>Repère tes points faibles et refais les flashcards « à revoir ».</p></div>' +
@@ -10444,7 +10504,10 @@ function startSession(j, name, keep) {
     .then(function () { location.reload(); });
 }
 function logout() {
-  var done = function () { sessClear(); location.hash = ""; location.reload(); };
+  var done = function () {
+    /* appareil partagé : la copie locale est effacée, seulement si tout est bien enregistré en ligne (elle revient à la connexion) */
+    if (LS && USER && rawGet(PREFIX + "__synced", 0) && !rawGet(PREFIX + "__dirty", 0)) Object.keys(LS).forEach(function (k) { if (k.indexOf(PREFIX) === 0) LS.removeItem(k); });
+    sessClear(); location.hash = ""; location.reload(); };
   pushNow().then(function () { return rawGet("brevet:push", null) ? disablePush() : null; }).then(done, done);
 }
 /* ---------- contrôle d'accès : chaque nouveau compte doit être validé ---------- */
@@ -10549,7 +10612,9 @@ function setupParent() {
   var ft = document.querySelector(".foot span:last-child"); if (ft) ft.textContent = "Compte parent · suivi en lecture seule.";
 }
 function viewCours() {
-  return '<section class="wrap page-h"><p class="eyebrow">Lecture seule</p><h1>Cours</h1><p class="lead">Tous les résumés, cours, cartes mentales et schémas du programme de 3<sup>e</sup>, pour savoir ce que ton enfant révise.</p>' + payBan() + '</section>' +
+  if (DA2) return '<section class="wrap d2"><p class="d2-hi">LECTURE SEULE</p><h1 class="d2-h" style="--sub:#fff">COURS</h1>' + payBan() + '<p class="d2-lab">MATIÈRES</p>' +
+    SUBJECTS.map(function (s) { return '<a class="d2-blk" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="d2-t">' + shortName(s).toUpperCase() + '</span><span class="d2-n" style="font-size:15px">' + B[s.id].length + ' CH.</span></a>'; }).join("") + '</section>';
+  return'<section class="wrap page-h"><p class="eyebrow">Lecture seule</p><h1>Cours</h1><p class="lead">Tous les résumés, cours, cartes mentales et schémas du programme de 3<sup>e</sup>, pour savoir ce que ton enfant révise.</p>' + payBan() + '</section>' +
     '<section class="wrap sec"><div class="tiles">' + SUBJECTS.map(function (s) {
       return '<a class="tile" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="tile-code">' + s.code + '</span><span class="tile-name">' + s.name + '</span><span class="tile-meta">' + plural(B[s.id].length, "chapitre") + '</span></a>';
     }).join("") + '</div></section>';
@@ -10905,12 +10970,14 @@ function showLogin() {
       if (!LS) return draw("Ton navigateur bloque l’enregistrement (navigation privée ?). Ouvre l’appli dans une fenêtre normale.");
       var nameEl = box.querySelector("#auth-name"), name = nameEl.value.trim().replace(/\s+/g, " "), pass = box.querySelector("#auth-pass").value, keep = box.querySelector("#auth-keep").checked;
       var mailEl = box.querySelector("#auth-mail"); mailV = mailEl ? mailEl.value.trim() : "";
-      if (!name) return draw(role === "parent" && mode === "new" ? "Indique ton prénom et ton nom." : "Indique ton prénom.");
-
-      if (pass.length < 6) return draw("Le mot de passe doit contenir au moins 6 caractères.");
-      if (mode === "new" && pass !== box.querySelector("#auth-pass2").value) return draw("Les deux mots de passe ne sont pas identiques.");
+      /* message d'erreur sans rien effacer de ce qui est déjà tapé */
+      var p2El = box.querySelector("#auth-pass2"), pass2 = p2El ? p2El.value : "";
+      var again = function (msg) { draw(msg); box.querySelector("#auth-name").value = name; box.querySelector("#auth-pass").value = pass; var p2 = box.querySelector("#auth-pass2"); if (p2) p2.value = pass2; box.querySelector("#auth-keep").checked = keep; };
+      if (!name) return again(role === "parent" && mode === "new" ? "Indique ton prénom et ton nom." : "Indique ton prénom.");
+      if (pass.length < 6) return again("Le mot de passe doit contenir au moins 6 caractères.");
+      if (mode === "new" && pass !== pass2) return again("Les deux mots de passe ne sont pas identiques.");
       if (mode === "new") { mailV = mailV.toLowerCase(); if (!okMail(mailV)) { draw(mailV ? "Cette adresse e-mail n’a pas l’air valide." : "Indique une adresse e-mail de secours : c’est là que partira le code si tu oublies ton mot de passe."); box.querySelector("#auth-name").value = name; box.querySelector("#auth-pass").value = pass; box.querySelector("#auth-pass2").value = pass; box.querySelector("#auth-keep").checked = keep; box.querySelector("#auth-mail").focus(); return; } }
-      if (navigator.onLine === false) return draw("Pas de connexion internet. Connecte-toi au réseau pour " + (mode === "new" ? "créer ton compte." : "te connecter la première fois."));
+      if (navigator.onLine === false) return again("Pas de connexion internet. Connecte-toi au réseau pour " + (mode === "new" ? "créer ton compte." : "te connecter la première fois."));
       busy = true; draw(); box.querySelector("#auth-name").value = name;
       var req = mode === "new"
         ? sbReq("/auth/v1/signup", { method: "POST", body: { email: emailOf(name), password: pass, data: { name: name, role: role === "parent" ? "parent" : "eleve" } } })
@@ -10932,7 +10999,7 @@ function showLogin() {
           : c === "over_request_rate_limit" || c === "over_email_send_rate_limit" || err.status === 429 ? "Trop de tentatives. Patiente une minute puis réessaie."
           : err instanceof TypeError ? "Impossible de joindre le serveur. Vérifie ta connexion internet."
           : "Une erreur est survenue (" + esc(m) + "). Réessaie dans un instant.";
-        draw(msg); box.querySelector("#auth-name").value = name;
+        again(msg);
       });
     };
     var first = box.querySelector("#auth-name"); if (first && !matchMedia("(hover:none)").matches) first.focus();
@@ -11021,8 +11088,8 @@ function showDesignPicker(force, done) {
   draw();
 }
 /* couleurs des matières : 10 couleurs au choix, une par matière, enregistrées avec le compte (data.colors) */
-var PAL = [["rouge", "Rouge", "#FF1F3D", "#fff"], ["bleu", "Bleu", "#0057FF", "#fff"], ["orange", "Orange", "#FF7A00", "#fff"], ["vert", "Vert", "#00C04B", "#fff"], ["violet", "Violet", "#A600FF", "#fff"],
-  ["cyan", "Cyan", "#00B3D6", "#fff"], ["jaune", "Jaune", "#FFC400", "#000"], ["rose", "Rose", "#FF2E93", "#fff"], ["citron", "Vert citron", "#8FD400", "#000"], ["turquoise", "Turquoise", "#00CFA8", "#000"]];
+var PAL = [["rouge", "Rouge", "#FF1F3D", "#fff"], ["bleu", "Bleu", "#0057FF", "#fff"], ["orange", "Orange", "#FF7A00", "#000"], ["vert", "Vert", "#00C04B", "#000"], ["violet", "Violet", "#A600FF", "#fff"],
+  ["cyan", "Cyan", "#00B3D6", "#000"], ["jaune", "Jaune", "#FFC400", "#000"], ["rose", "Rose", "#FF2E93", "#fff"], ["citron", "Vert citron", "#8FD400", "#000"], ["turquoise", "Turquoise", "#00CFA8", "#000"]];
 var PALI = {}; PAL.forEach(function (p) { PALI[p[0]] = p; });
 var DEF_COLS = { fr: "rouge", ma: "bleu", hg: "orange", svt: "vert", pc: "violet", te: "cyan" };
 function kidColsKey(id) { return "brevet:kidcols:" + USER.id + ":" + id; }
@@ -11414,7 +11481,7 @@ function showLegal() {
       (PAY ? page("conditions.html", "legal", "Conditions de vente", "Vendeur, prix, durée de l’accès, garanties") + page("retractation.html", "undo", "Renoncer au contrat ici", "Annuler un achat, pendant 14 jours") : "") +
     '</div>' +
     '<p class="legal-p"><b>Éditeur</b><br>Corentin Pelloux Fagot, Lyon, France<br>Contact : menu → Aide et infos' + (PAY ? "<br>SIRET et adresse : page « Conditions de vente »" : "") + '</p>' +
-    '<p class="legal-p"><b>Hébergement</b><br>Application : GitHub, Inc., San Francisco, États-Unis<br>Comptes et progression : Supabase, serveurs en Irlande</p></div>';
+    '<p class="legal-p"><b>Hébergement</b><br>Application : ' + (PAY ? "Cloudflare, Inc." : "GitHub, Inc.") + ', San Francisco, États-Unis<br>Comptes et progression : Supabase, serveurs en Irlande</p></div>';
   ov.onclick = function (e) { if (e.target === ov || e.target.closest("[data-lg=close]")) close(); };
 }
 
@@ -11623,7 +11690,7 @@ function bindPush(root) {
     var box = document.getElementById("acc-push"), msg = function (t) { var m = box.querySelector(".acc-push-msg"); if (m) { m.hidden = false; m.textContent = t; } };
     b.disabled = true;
     var a = b.dataset.push;
-    var p = a === "on" ? enablePush().then(function () { box.outerHTML = pushBlock(); var m = document.querySelector("#acc-push .acc-push-msg"); return testPush().then(function (r) { if (m) { m.hidden = false; m.textContent = r && r.ok ? "C’est activé ! Un premier rappel vient de t’être envoyé pour te montrer à quoi il ressemble." : "C’est activé ! Tu recevras tes rappels à 15 h et 19 h."; } }, function () {}); })
+    var p = a === "on" ? enablePush().then(function () { box.outerHTML = pushBlock(); var m = document.querySelector("#acc-push .acc-push-msg"); return testPush().then(function (r) { if (m) { m.hidden = false; m.textContent = r && r.ok ? "C’est activé ! Un premier rappel vient de t’être envoyé pour te montrer à quoi il ressemble." : "C’est activé ! Tu recevras tes notifications aux horaires choisis."; } }, function () {}); })
       : disablePush().then(function () { box.outerHTML = pushBlock(); });
     p.catch(function (err) { b.disabled = false; msg(err && err.message === "denied" ? "Tu as refusé les notifications. Autorise-les dans les réglages du téléphone." : "Impossible d’activer les rappels pour l’instant. Vérifie ta connexion et réessaie."); });
   });
@@ -11731,7 +11798,7 @@ function addWord(w, d, src) {
   var list = store.get("words", []), k = norm(w);
   if (list.some(function (x) { return norm(x.w) === k; })) return;
   list.unshift({ w: w, d: d, src: src, t: Date.now() });
-  store.set("words", list.slice(0, 500));
+  store.set("words", list.slice(0, 500)); logSet("wlog", k, true);
 }
 function dicoBody(word, def, ex, src, link) {
   return '<p class="dk-k">' + (src === "wikt" ? "Wiktionnaire" : "Définition") + '</p><h3>' + esc(word) + '</h3><p class="wk-e">' + def + '</p>' + (ex ? '<p class="dk-ex">' + esc(ex) + '</p>' : "") +
@@ -11748,7 +11815,7 @@ function openDico(key, shown) {
 var wtCache = {};
 function wiktFetch(w) {
   if (!wtCache[w]) wtCache[w] = fetch("https://fr.wiktionary.org/w/api.php?" + new URLSearchParams({ action: "query", prop: "extracts", titles: w, explaintext: 1, redirects: 1, format: "json", origin: "*" }))
-    .then(function (r) { return r.json(); }).then(function (d) { var p = Object.values(d.query.pages)[0]; return p && p.extract ? parseWikt(p.extract) : null; }).catch(function () { return null; });
+    .then(function (r) { return r.json(); }).then(function (d) { var p = Object.values(d.query.pages)[0]; return p && p.extract ? parseWikt(p.extract) : null; }).catch(function () { delete wtCache[w]; return null; });
   return wtCache[w];
 }
 function parseWikt(txt) {
@@ -11828,7 +11895,7 @@ function viewCarnet() {
   var words = store.get("words", []);
   return '<section class="wrap page-h"><p class="eyebrow">Vocabulaire</p><h1>Mon carnet de mots</h1><p class="lead">Chaque mot dont tu regardes la définition s’ajoute ici. Révise-les comme des flashcards.</p></section>' +
     '<section class="wrap" id="carnet">' + (words.length ?
-      '<div class="row carnet-top"><button type="button" class="btn btn-fill" data-cact="rev">Réviser mes ' + words.length + ' mots en flashcards</button></div><div class="carnet-list">' +
+      '<div class="row carnet-top"><button type="button" class="btn btn-fill" data-cact="rev">Réviser ' + (words.length > 1 ? "mes " + words.length + " mots" : "mon mot") + ' en flashcards</button></div><div class="carnet-list">' +
       words.map(function (x, i) { return '<div class="carnet-it"><div><b>' + esc(x.w) + '</b><p>' + esc(x.d) + '</p><small>' + (x.src === "wikt" ? "Wiktionnaire" : "Glossaire de l’appli") + '</small></div><button type="button" class="carnet-x" data-cact="del" data-i="' + i + '" aria-label="Retirer ' + esc(x.w) + '">✕</button></div>'; }).join("") + '</div>'
       : '<div class="empty"><b>Ton carnet est vide pour l’instant.</b><p class="mute">Dans les cours, touche un mot <span class="dk">souligné en pointillés</span> ou fais un appui long sur n’importe quel mot (double-clic sur ordinateur) : sa définition s’affiche et le mot s’ajoute ici.</p></div>') + '</section>';
 }
@@ -11842,7 +11909,7 @@ function bindCarnet(rev) {
   box.onclick = function (e) {
     var b = e.target.closest("[data-cact]"); if (!b) return;
     if (b.dataset.cact === "rev") revise();
-    else if (b.dataset.cact === "del") { words.splice(+b.dataset.i, 1); store.set("words", words); app.innerHTML = viewCarnet(); bindCarnet(); }
+    else if (b.dataset.cact === "del") { var rm = words.splice(+b.dataset.i, 1)[0], rk = rm ? norm(rm.w) : ""; store.set("words", store.get("words", []).filter(function (x) { return norm(x.w) !== rk; })); if (rk) logSet("wlog", rk, false); app.innerHTML = viewCarnet(); bindCarnet(); }
   };
 }
 
@@ -11920,7 +11987,7 @@ function mountMap(root, c) {
     if (st.img) out.push('<image href="' + esc(st.img) + '" x="' + (cx - R) + '" y="' + (cy - R) + '" width="' + 2 * R + '" height="' + 2 * R + '" preserveAspectRatio="xMidYMid slice" clip-path="url(#mmclip-' + c.id + ')"/>');
     else out.push('<text class="mm-c-ico" x="' + cx + '" y="' + (cy + 16) + '" text-anchor="middle">' + (icons[0] || "★") + '</text>');
     var tW = tw(M.c, 20, true) + 36;
-    out.push('<rect x="' + (cx - tW / 2) + '" y="' + (cy + R - 14) + '" width="' + tW + '" height="40" rx="20" style="fill:' + col(c.sub) + '"/><text class="mm-ct" x="' + cx + '" y="' + (cy + R + 13) + '" text-anchor="middle">' + esc(M.c) + '</text>');
+    out.push('<rect x="' + (cx - tW / 2) + '" y="' + (cy + R - 14) + '" width="' + tW + '" height="40" rx="20" style="fill:' + col(c.sub) + '"/><text class="mm-ct" style="fill:' + ink(c.sub) + '" x="' + cx + '" y="' + (cy + R + 13) + '" text-anchor="middle">' + esc(M.c) + '</text>');
     return { w: W, h: H, s: '<svg class="mm-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Carte mentale : ' + esc(M.c) + '"><defs>' + defs.join("") + '</defs>' + out.join("") + '</svg>' };
   }
   function draw() {
@@ -12046,7 +12113,7 @@ function mountMap(root, c) {
 var TUTO_V = 21;
 function tutoSteps() {
   if (PARENT) return parentSteps();
-  var tiles = '<div class="tv-tiles">' + SUBJECTS.map(function (s) { return '<span style="background:' + col(s.id) + '"><b>' + s.code + '</b><i>' + s.name.split(" ")[0] + '</i></span>'; }).join("") + '</div>';
+  var tiles = '<div class="tv-tiles">' + SUBJECTS.map(function (s) { return '<span style="background:' + col(s.id) + ';color:' + ink(s.id) + '"><b>' + s.code + '</b><i>' + s.name.split(" ")[0] + '</i></span>'; }).join("") + '</div>';
   return [
     { t: "Bienvenue" + (USER ? ", " + esc(USER.name) : "") + " !", d: "GWENA regroupe tout le programme de 3e : <b>52 chapitres</b> dans les 6 matières de l’examen. Voici un tour rapide en " + (defiLocked() ? "3 parties : <b>réviser un chapitre</b>" : "4 parties : <b>réviser un chapitre</b>, <b>le défi du jour</b>") + ", <b>ton compte</b> et <b>ton téléphone</b>.", v: tiles },
     { k: "📚 Réviser un chapitre", t: "Choisis une matière, puis un chapitre", d: "Sur l’accueil, touche une case de couleur. Les chapitres s’affichent dans l’ordre du programme, avec une barre qui montre ta progression.",
@@ -12292,7 +12359,7 @@ var KINDS = { qcm: "Question", vf: "Vrai ou faux", write: "Réponds en quelques 
 
 function miniMap(x, picked) {
   var M = MAPS[x.cid], ic = MM_ICONS[x.cid] || [];
-  return '<div class="mmini"><div class="mmini-c" style="--c:' + col(x.sub) + '">' + (ic[0] ? '<span>' + ic[0] + '</span>' : "") + esc(M.c) + '</div>' +
+  return '<div class="mmini"><div class="mmini-c" style="--c:' + col(x.sub) + ';color:' + ink(x.sub) + '">' + (ic[0] ? '<span>' + ic[0] + '</span>' : "") + esc(M.c) + '</div>' +
     '<svg class="mmini-l" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">' + [50, 150, 250].map(function (xx, k) { return '<path d="M150 0 C150 22 ' + xx + ' 14 ' + xx + ' 40" stroke="' + MM_COLORS[x.show[k] % MM_COLORS.length] + '" stroke-width="' + (k === 1 ? 7 : 6) + '" fill="none" stroke-linecap="round"/>'; }).join("") + '</svg>' +
     '<div class="mmini-b">' + x.show.map(function (bi) {
       var b = M.b[bi], c = MM_COLORS[bi % MM_COLORS.length];
@@ -12349,7 +12416,7 @@ function mountDefi(root, bonus) {
     root.querySelector(".df-foot").hidden = true;
     fb.className = "df-fb " + (ok ? "ok" : "ko"); fb.hidden = false;
     fb.innerHTML = '<div class="df-fb-in"><div class="df-fb-h"><span class="df-fb-ic">' + (ok ? "✓" : "✕") + '</span><b>' + (ok ? (combo >= 3 ? combo + " d’affilée, " + PRAISE[combo % PRAISE.length].toLowerCase() : PRAISE[Math.floor(Math.random() * PRAISE.length)]) : "Pas tout à fait") + '</b></div>' + (html ? '<div class="df-fb-t">' + html + '</div>' : "") + (extra || "") + '<button type="button" class="df-next">Continuer</button></div>';
-    linkify(fb);
+    linkify(fb, Q[run.i].sub);
     var bar = root.querySelector(".df-bar i"); bar.style.width = ((run.i + 1) / Q.length * 100) + "%"; if (ok) { bar.parentNode.classList.remove("shine"); void bar.offsetWidth; bar.parentNode.classList.add("shine"); }
     if (!ok) { var b = root.querySelector(".df-body"); b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }
     setTimeout(function () { var n = fb.querySelector(".df-next"); if (n) n.focus({ preventScroll: true }); }, 50);
@@ -12453,7 +12520,8 @@ function setNav(k) {
 }
 function route() {
   keyFn = null; document.body.classList.remove("defi-mode");
-  var h = decodeURIComponent(location.hash.slice(1)), parts = h.split("-");
+  var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { h = ""; } /* adresse abîmée : accueil */
+  var parts = h.split("-");
   if (PARENT) {
     app.style.setProperty("--sub", "var(--fg)"); app.style.removeProperty("--ink");
     if (/^(flashcards|quiz|defi|carnet)/.test(h)) { location.replace("#suivi"); return; }
