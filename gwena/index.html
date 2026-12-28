@@ -11632,7 +11632,7 @@ function paySync() {
     if (!o) return;
     OFFRE = o;
     if (!o.acces && !PARENT && rawGet("brevet:push", null) === USER.id) disablePush().catch(function () {}); /* accès refermé : plus de rappels pour un défi fermé */
-    if (!o.acces) { if (PAY.la) return dropPack().then(function () { location.reload(); }); return; }
+    if (!o.acces) { if (store.get("payVu", 0)) store.set("payVu", 0); if (PAY.la) return dropPack().then(function () { location.reload(); }); return; }
     var fin = new Date(o.fin).getTime(), m = rawGet("brevet:pack", null);
     if (PAY.la === PAY.v) { if (m && m.fin !== fin) { m.fin = fin; rawSet("brevet:pack", m); } return; }
     return getPack(fin);
@@ -11642,7 +11642,7 @@ function getPack(fin) {
   var first = !PAY.la, box = null, essai = "gw:essai:" + PAY.v, n = 0;
   try { n = +sessionStorage.getItem(essai) || 0; } catch (e) {}
   if (n >= 2) { flashMsg("Accès complet ouvert, mais les cours ne se gardent pas sur cet appareil. Ferme puis rouvre l’appli."); return; }
-  if (first) { box = document.createElement("div"); box.className = "pay-dl"; box.setAttribute("role", "status"); box.textContent = "🔓 Téléchargement des cours complets…"; document.body.appendChild(box); }
+  if (first) { box = document.createElement("div"); box.className = "pay-dl"; box.setAttribute("role", "status"); box.textContent = store.get("payVu", 0) ? "Chargement de tes cours…" : "🔓 Téléchargement des cours complets…"; document.body.appendChild(box); }
   return getToken().then(function (t) { return fetch(SB_URL + "/storage/v1/object/authenticated/cours/" + PAY.f, { headers: { apikey: SB_KEY, Authorization: "Bearer " + t } }); })
     .then(function (r) { if (!r.ok) throw new Error("http"); return r.text(); })
     .then(function (t) { if (!JSON.parse(t).B) throw new Error("vide"); return caches.open("gwcours").then(function (c) { return c.put("/gwcours", new Response(t, { headers: { "Content-Type": "application/json" } })); }); })
@@ -11658,7 +11658,16 @@ function startPay() {
   paySync();
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") paySync(); });
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-pay]")) { e.preventDefault(); if (!sheet.hidden) closeWk(); showPay(); } });
-  if (PAY.la && rawGet("brevet:bravo", null) === USER.id) { LS.removeItem("brevet:bravo"); setTimeout(function () { flashMsg("🎉 Accès complet ouvert : tous les chapitres sont là !"); if (!PARENT) confetti(document.body); }, 700); }
+  /* message de bienvenue une seule fois par compte, gardé avec la progression (payVu) : pas à chaque nouveau téléchargement des cours (autre compte, autre appareil, mémoire vidée) */
+  var bravo = PAY.la && rawGet("brevet:bravo", null) === USER.id;
+  if (bravo) LS.removeItem("brevet:bravo");
+  if (!PAY.la || store.get("payVu", 0)) return;
+  if (!bravo) { store.set("payVu", 1); return; }
+  pullNow(true).then(function () { /* nouvel appareil : le message a peut-être déjà été vu ailleurs */
+    if (store.get("payVu", 0)) return;
+    store.set("payVu", 1);
+    setTimeout(function () { flashMsg("🎉 Accès complet ouvert : tous les chapitres sont là !"); if (!PARENT) confetti(document.body); }, 700);
+  });
 }
 function payUrl(code) { return new URL("payer.html?c=" + code, location.href.split("#")[0]).href; }
 /* fenêtre « Accès complet ». Textes neutres exprès : la loi interdit de pousser un enfant à demander un achat à ses parents. */
