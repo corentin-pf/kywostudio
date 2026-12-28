@@ -1423,6 +1423,82 @@ body:not(.da2) .defi-push-on{background:#B85000;border-color:#B85000;color:#fff}
 .bb-ok summary{min-height:44px;padding:10px 0;font-weight:700;cursor:pointer}
 .tv-list .tv-bb{display:flex;justify-content:space-between;align-items:center;font-weight:800;border-color:transparent}
 .tv-list .tv-bb b{color:inherit;font-size:14px}
+/* dictées */
+.dic-card{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin-bottom:20px;padding:20px 22px;border:0;border-radius:var(--r-lg);background:var(--sub);color:var(--ink,#fff);text-decoration:none;text-align:left;font:inherit;cursor:pointer;transition:transform .12s}
+.dic-card:active,.dic-row:active,.dic-gros:active{transform:scale(.98)}
+.dic-card b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.dic-card small{display:block;margin-top:4px;font-size:14px;font-weight:600;line-height:1.3}
+.dic-card i{flex:none;font-style:normal;font-size:28px;font-weight:800}
+.dic-l{display:flex;flex-direction:column;gap:8px}
+.dic-lab{font-size:14px;font-weight:700;color:var(--mute);margin:20px 0 8px}
+.dic-row{display:flex;align-items:center;gap:12px;width:100%;min-height:74px;padding:12px 22px;border:0;border-radius:var(--r-lg);background:var(--soft);color:var(--fg);font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:transform .12s}
+.dic-row.on{background:var(--sub);color:var(--ink,#fff)}
+.dic-row span{flex:1;min-width:0}
+.dic-row b{display:block;font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.dic-row small{display:block;margin-top:2px;font-size:14px;font-weight:600;line-height:1.3}
+.dic-row i{flex:none;font-style:normal;font-weight:700;font-size:14px;line-height:1.35;text-align:right}
+.dic-p{padding-block:18px 32px;max-width:760px}
+.dic-plein{display:flex;flex-direction:column;min-height:calc(100vh - var(--hh));min-height:calc(100dvh - var(--hh))}
+.dic-ret{align-self:flex-start;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:14px;font-weight:700;color:var(--mute);cursor:pointer}
+.dic-h{font-size:clamp(2.2rem,11vw,4rem);font-weight:800;letter-spacing:-.05em;line-height:.95;margin:6px 0 14px}
+.dic-lead{color:var(--mute);line-height:1.45;margin:0 0 16px}
+.dic-lead b{color:var(--fg)}
+.dic-mots{background:var(--soft);border-radius:var(--r-lg);padding:14px 20px;margin-bottom:14px}
+.dic-mots small{display:block;color:var(--mute)}
+.dic-mots b{font-size:20px}
+.dic-gros{display:block;width:100%;padding:22px 24px;border:var(--bw) solid var(--fg);border-radius:var(--r-lg);background:var(--bg);color:var(--fg);font:inherit;text-align:left;cursor:pointer;transition:transform .12s}
+.dic-gros.a{background:#EAF51C;border-color:#EAF51C;color:#000}
+.dic-gros b{display:block;font-size:29px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.dic-gros span{display:block;margin-top:7px;font-weight:600;line-height:1.3}
+.dic-gros[disabled]{opacity:.5;cursor:default}
+.dic-bas{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:10px}
+.dic-bas .btn{min-height:58px;font-size:18px}
+.dic-et{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 22px;font-size:14px;font-weight:700;color:var(--mute)}
+.dic-et span{border-top:5px solid var(--hair);padding-top:8px}
+.dic-et .on{border-color:var(--sub);color:var(--fg)}
+.dic-et .fait{border-color:var(--fg)}
+.dic-onde{display:flex;align-items:center;justify-content:center;gap:7px;height:min(150px,20vh);margin:4px 0 14px}
+.dic-onde i{width:10px;height:22px;border-radius:9px;background:var(--mute);opacity:.45}
+.parle .dic-onde i{background:var(--sub);opacity:1;animation:dicO .8s ease-in-out infinite alternate}
+.dic-onde i:nth-child(2n){animation-delay:-.35s}.dic-onde i:nth-child(3n){animation-delay:-.6s}.dic-onde i:nth-child(5n){animation-delay:-.15s}
+@keyframes dicO{to{height:min(110px,16vh)}}
+.dic-dire{text-align:center;min-height:98px}
+.dic-dire h2{font-size:31px;font-weight:800;letter-spacing:-.04em;line-height:1.03}
+.dic-dire p{color:var(--mute);margin:8px 0 0}
+.dic-jauge{height:8px;border-radius:9px;background:var(--hair);overflow:hidden;margin:8px 0 22px}
+.dic-jauge i{display:block;height:100%;width:0;background:var(--fg);border-radius:9px}
+.dic-cmd{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:10px}
+.dic-cmd button{padding:0;border:0;background:none;color:var(--fg);font:inherit;font-size:15px;font-weight:700;text-align:center;cursor:pointer}
+.dic-cmd span{display:grid;place-items:center;height:74px;margin-bottom:8px;border:2px solid var(--fg);border-radius:99px}
+.dic-cmd .p span{background:var(--fg);color:var(--bg)}
+.dic-cmd svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.dic-vit{display:flex;gap:4px;margin-top:20px;padding:4px;border-radius:99px;background:var(--soft)}
+.dic-vit button{flex:1;min-height:46px;border:0;border-radius:99px;background:none;color:var(--fg);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.dic-vit .on{background:var(--fg);color:var(--bg)}
+.dic-cons{background:#EAF51C;color:#000;border-radius:var(--r-lg);padding:14px 20px;margin-bottom:16px;font-weight:700;line-height:1.3}
+.dic-lis{font-size:35px;font-weight:800;letter-spacing:-.03em;line-height:1.18;margin:12px 0}
+.dic-lis em{display:inline-block;font-style:normal;color:#000;background:#EAF51C;border-radius:9px;font-size:.55em;letter-spacing:0;line-height:1.2;padding:.18em .5em;vertical-align:.18em}
+.dic-txt{font-size:21px;line-height:1.5}
+.dic-txt p{margin:0 0 12px}
+.dic-coche{list-style:none;margin:0;padding:0}
+.dic-coche li{padding:14px 0;border-bottom:1px solid var(--hair)}
+.dic-coche b{display:block;font-size:20px}
+.dic-coche span{color:var(--mute)}
+.dic-copie{font-size:21px;line-height:2}
+.dic-copie p{margin:0 0 8px}
+.dic-copie button{display:inline;padding:3px 2px;border:0;border-bottom:2px dotted transparent;border-radius:6px;background:none;color:inherit;font:inherit;line-height:1.3;cursor:pointer}
+.dic-copie .pg{border-color:var(--mute)}
+.dic-copie .ko{background:var(--sub);color:var(--ink,#fff);font-weight:700;border-color:transparent;padding-inline:7px}
+.dic-fin{position:sticky;bottom:0;margin-top:14px;padding:10px 0 max(12px,env(safe-area-inset-bottom,0px));background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.dic-exp{background:var(--soft);border-radius:var(--r-lg);padding:14px 20px;line-height:1.35}
+.dic-exp b{display:block;font-size:19px}
+.dic-fin .btn{min-height:56px;font-size:18px}
+.dic-nb{font-size:110px;font-weight:800;letter-spacing:-.07em;line-height:.95;margin:0}
+.dic-nb small{font-size:28px;letter-spacing:-.03em;margin-left:14px}
+.dic-li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--hair)}
+.dic-li b{flex:none}
+.dic-li span{text-align:right}
+@media (prefers-reduced-motion:reduce){.parle .dic-onde i{animation:none;height:70px}}
 /* ===================================================================
    GWENA · direction artistique n° 2 (test sur /gwena-da2/)
    Noir permanent, gros titres très gras, blocs pleins de couleur vive,
@@ -1621,6 +1697,21 @@ body.defi-mode .fab-bar,body.wk-open .fab-bar,body.locked .fab-bar,body.d2-nav-o
 .da2 .bb-t.is-low{color:#FF5C72}
 .da2 .opt.is-sel{background:#fff;border-color:#fff;color:#000}
 .da2 .df-fb .rep-b{color:inherit}
+/* dictées */
+.da2 .dic-card{border-radius:36px;padding:26px 28px;color:#000}
+.da2 .dic-card b{font-size:32px;text-transform:uppercase}
+.da2 .dic-row{border-radius:38px;padding-inline:26px}
+.da2 .dic-row.on{color:#000}
+.da2 .dic-h{text-transform:uppercase}
+.da2 .dic-gros{border-radius:36px;padding:24px 26px;background:#fff;border-color:#fff;color:#000}
+.da2 .dic-gros.a{background:#EAF51C;border-color:#EAF51C}
+.da2 .dic-mots,.da2 .dic-exp,.da2 .dic-cons{border-radius:26px}
+.da2 .dic-onde i{background:#3a3a40;opacity:1}
+.da2 .parle .dic-onde i{background:#EAF51C}
+.da2 .dic-et .on{border-color:#EAF51C}
+.da2 .dic-nb{color:#EAF51C}
+.da2 .dic-nb small{color:#fff}
+.da2 .d2-dic{--sub:#EAF51C;--ink:#000}
 </style>
 </head>
 <body>
@@ -9726,6 +9817,37 @@ M["svt-nutrition"] = {
   ]
 };
 
+/* Dictées (page #dictee). La première est gratuite dans la version payante.
+   m : morceaux dictés un par un (¶ = à la ligne). p : pièges, mot (« mot#2 » = 2e fois) → [famille, explication]. Familles : V verbe, A accord, H homophone, O mot à connaître.
+   Textes relevés sur les sujets officiels (an + ou) ; sans année = entraînement (texte libre de droits). Après un changement dans m : refaire la voix avec dictees/voix.py. */
+var BREVET_DICTEES = [
+{ id: "zola", a: "Zola", o: "Une cage de bêtes féroces", d: "1867", an: 2026, ou: "dans les centres étrangers", mots: ["crocs", "tocsin"],
+  m: ["Les dents de la Hyène", "claquaient d’effroi,", "et, tous deux,", "ils s’avançaient avec précaution,", "cherchant leur chemin", "pour rentrer chez eux,", "croyant à chaque instant", "sentir les crocs des passants", "s’enfoncer dans leur cou.", "Et voilà que, brusquement,", "il s’élève une clameur sourde", "des coins de la cage.", "Les boutiques se ferment,", "le tocsin se lamente", "d’une voix haletante et inquiète.¶", "Des groupes d’hommes armés", "envahissent les rues,", "arrachent les pavés,", "dressent à la hâte des barricades.", "Les rugissements de la ville ont cessé ;", "il y règne un silence", "lourd et sinistre.", "Les bêtes humaines se taisent :", "elles rampent le long des maisons,", "prêtes à bondir."],
+  p: { "Hyène": ["O", "H au début, y, puis è. La majuscule est là parce que c’est un personnage."], "claquaient": ["V", "Qui claque ? Les dents. Pluriel, imparfait : -aient."], "tous": ["A", "Ils sont deux : tous prend un s."], "s’avançaient": ["V", "Le sujet est « ils » : -aient. Et ç devant le a."], "leur": ["A", "Un seul chemin pour les deux : leur, sans s."], "crocs": ["O", "Donné au tableau le jour du brevet : un c qu’on n’entend pas, puis le s du pluriel."], "passants": ["A", "Les passants : pluriel."], "s’enfoncer": ["H", "Remplace par « mordre » : ça marche, donc infinitif, -er."], "leur#2": ["A", "Chacun a un cou : leur, sans s."], "voilà": ["O", "Accent grave sur le a."], "s’élève": ["O", "É puis è : s’élever, il s’élève."], "sourde": ["A", "Une clameur sourde : féminin."], "ferment": ["V", "Qui se ferme ? Les boutiques : -ent."], "tocsin": ["O", "Donné au tableau le jour du brevet. C’est la cloche qui donne l’alarme."], "haletante": ["A", "S’accorde avec la voix : féminin. Un seul l, un seul t au milieu."], "inquiète": ["A", "S’accorde avec la voix : inquiet, inquiète."], "armés": ["A", "Des hommes armés : masculin pluriel, -és."], "envahissent": ["V", "Le sujet est « des groupes » : -ent."], "arrachent": ["V", "Même sujet, « des groupes » : -ent. Deux r."], "dressent": ["V", "Toujours « des groupes » : -ent."], "hâte": ["O", "Accent circonflexe sur le a."], "cessé": ["H", "Avec « avoir », on n’accorde pas avec le sujet : cessé."], "règne": ["O", "Accent grave : il règne."], "humaines": ["A", "Les bêtes humaines : féminin pluriel."], "taisent": ["V", "Qui se tait ? Les bêtes : -ent."], "rampent": ["V", "Le sujet est « elles » : -ent."], "prêtes": ["A", "S’accorde avec « elles » : féminin pluriel. « Prêt à », pas « près »."] } },
+{ id: "flaubert", a: "Flaubert", o: "Les Mémoires d’un fou", d: "1839", an: 2025, ou: "aux Antilles et en Guyane", mots: [],
+  m: ["Je me vois encore,", "assis sur les bancs de la classe,", "absorbé dans mes rêves d’avenir,", "pensant à ce que l’imagination d’un enfant", "peut rêver de plus sublime,", "tandis que le pédagogue", "se moquait de mes vers latins,", "que mes camarades", "me regardaient en ricanant.", "Les imbéciles !", "eux, rire de moi !", "eux, si faibles, si communs,", "au cerveau si étroit ;", "moi, dont l’esprit se noyait", "sur les limites de la création,", "qui étais perdu", "dans tous les mondes de la poésie,", "qui me sentais plus grand qu’eux tous,", "qui recevais des jouissances infinies", "et qui avais des extases célestes", "devant toutes les révélations intimes", "de mon âme !"],
+  p: { "assis": ["O", "Pense au féminin, « assise » : on entend le s."], "bancs": ["O", "Un c muet, puis le s du pluriel."], "absorbé": ["A", "S’accorde avec « je », un garçon : masculin singulier."], "pensant": ["O", "Participe présent : -ant, il ne s’accorde jamais."], "rêver": ["H", "Après « peut », le verbe est à l’infinitif : -er."], "tandis": ["O", "Le s ne s’entend pas toujours : tandis que."], "moquait": ["V", "Le sujet est « le pédagogue » : -ait."], "vers": ["H", "Des lignes de poème : un vers, des vers. Pas « vert » ni « verre »."], "latins": ["A", "Mes vers latins : pluriel."], "regardaient": ["V", "Le sujet est « mes camarades » : -aient."], "ricanant": ["O", "« En ricanant » : -ant, invariable. Un seul n au milieu."], "imbéciles": ["O", "Un seul l. Au pluriel ici."], "faibles": ["A", "S’accorde avec « eux » : pluriel."], "communs": ["A", "S’accorde avec « eux » : pluriel."], "cerveau": ["O", "Se termine par -eau."], "noyait": ["V", "Le sujet est « l’esprit » : -ait."], "étais": ["V", "« Qui » remplace « moi » : j’étais, donc -ais."], "perdu": ["A", "C’est un garçon qui parle : perdu, sans e ni s."], "tous": ["A", "Tous les mondes : masculin pluriel."], "sentais": ["V", "« Qui » remplace « moi » : je me sentais, -ais."], "tous#2": ["A", "Eux tous : pluriel, avec un s."], "recevais": ["V", "« Qui » remplace « moi » : -ais. Pas de cédille devant le e."], "infinies": ["A", "Des jouissances infinies : féminin pluriel."], "avais": ["V", "« Qui » remplace « moi » : j’avais, -ais."], "extases": ["O", "Ex- sans accent, puis un seul s qui se dit z."], "célestes": ["A", "Des extases célestes : pluriel."], "toutes": ["A", "Toutes les révélations : féminin pluriel."], "intimes": ["A", "Les révélations intimes : pluriel."], "âme": ["O", "Accent circonflexe, un seul m."] } },
+{ id: "moliere", a: "Molière", o: "Premier placet au roi", d: "sur la comédie du Tartuffe", an: 2025, ou: "dans les centres étrangers", mots: ["hypocrisie", "décrie", "friponneries"],
+  m: ["Le devoir de la comédie", "étant de corriger les hommes", "en les divertissant,", "j’ai cru que,", "dans l’emploi où je me trouve,", "je n’avais rien de mieux", "à faire que d’attaquer", "par des peintures ridicules", "les vices de mon siècle.", "Comme l’hypocrisie, sans doute,", "en est un des plus en usage,", "des plus incommodes", "et des plus dangereux,", "j’avais eu, Sire, la pensée", "que je ne rendrais pas", "un petit service", "à tous les honnêtes gens", "de votre royaume,", "si je faisais une comédie", "qui décrie les hypocrites,", "et mette en vue, comme il faut,", "toutes les grimaces étudiées", "de ces gens de bien à outrance,", "toutes les friponneries."],
+  p: { "corriger": ["H", "Remplace par « mordre » : « de mordre », donc infinitif, -er. Deux r."], "divertissant": ["O", "« En divertissant » : -ant, invariable."], "cru": ["O", "Verbe croire : j’ai cru, sans accent."], "emploi": ["O", "Pas de e à la fin : un emploi."], "où": ["H", "C’est un lieu, une situation : où, avec un accent."], "attaquer": ["H", "Remplace par « mordre » : « de mordre », donc -er. Deux t."], "ridicules": ["A", "Des peintures ridicules : pluriel."], "vices": ["O", "Les défauts. Avec un c, pas comme une vis."], "siècle": ["O", "Accent grave : siècle."], "hypocrisie": ["O", "Donné au tableau le jour du brevet : h, y, puis i."], "incommodes": ["A", "Des (vices) plus incommodes : pluriel. Deux m."], "dangereux": ["O", "Un e après le g pour garder le son j, et un x à la fin."], "pensée": ["O", "La pensée : -ée."], "rendrais": ["V", "« Si je faisais… je rendrais » : conditionnel, -ais avec un s."], "tous": ["A", "Tous les gens : masculin pluriel."], "honnêtes": ["A", "H, deux n, un accent circonflexe. Pluriel comme « gens »."], "royaume": ["O", "Se finit par -aume."], "faisais": ["V", "On entend « fe », on écrit fai- : je faisais."], "décrie": ["V", "Donné au tableau. Verbe décrier : elle décrie, avec un e."], "hypocrites": ["A", "Les hypocrites : pluriel."], "mette": ["V", "Subjonctif : « qui mette », deux t et un e."], "toutes": ["A", "Toutes les grimaces : féminin pluriel."], "étudiées": ["A", "Les grimaces étudiées : féminin pluriel, -ées."], "ces": ["H", "Il les montre du doigt, « ces gens-là » : ces."], "toutes#2": ["A", "Toutes les friponneries : féminin pluriel."], "friponneries": ["O", "Donné au tableau : deux n, comme dans « friponne »."] } },
+{ id: "woodstown", a: "Daudet", o: "Wood’stown", d: "1873", an: 2024, ou: "en Amérique du Nord", mots: [],
+  m: ["Les toits rouges", "des monuments publics,", "les clochers des églises,", "le plancher des maisons", "et jusqu’au bois des lits,", "tout était saupoudré", "d’une teinte verte,", "mince comme une moisissure,", "légère comme une dentelle.", "De près, c’était une quantité", "de bourgeons microscopiques,", "où l’enroulement", "des feuilles se voyait déjà.", "Cette bizarrerie des pluies", "amusa sans inquiéter ;", "mais, avant le soir,", "des bouquets de verdure", "s’épanouissaient partout", "sur les meubles, sur les murailles.", "Les branches poussaient à vue d’œil ;", "légèrement retenues dans la main,", "on les sentait grandir", "et se débattre comme des ailes."],
+  p: { "toits": ["O", "Pas d’accent sur le i : un toit."], "publics": ["A", "Masculin pluriel : publics. « Publiques », c’est le féminin."], "clochers": ["O", "Le nom se finit par -er : un clocher."], "plancher": ["O", "Le nom se finit par -er : un plancher."], "saupoudré": ["A", "S’accorde avec « tout » : masculin singulier, -é."], "teinte": ["H", "Une couleur : teinte, avec ein comme « peinture »."], "verte": ["A", "Une teinte verte : féminin."], "moisissure": ["O", "Un s, puis deux s."], "légère": ["A", "S’accorde avec « teinte » : léger, légère."], "près": ["H", "Le contraire de loin : près, avec un s."], "c’était": ["H", "Remplace par « cela était » : ça marche, donc c’."], "microscopiques": ["A", "Des bourgeons microscopiques : pluriel."], "où": ["H", "C’est un lieu : où, avec un accent."], "voyait": ["V", "Le sujet est « l’enroulement », pas « les feuilles » : -ait."], "bizarrerie": ["O", "Un z, deux r, puis un r."], "amusa": ["V", "Passé simple : -a, sans t."], "inquiéter": ["H", "Après « sans », infinitif : sans mordre, donc -er."], "s’épanouissaient": ["V", "Le sujet est « des bouquets » : -aient."], "poussaient": ["V", "Le sujet est « les branches » : -aient."], "œil": ["O", "O et e collés : œil."], "légèrement": ["O", "Comme légère : é puis è."], "retenues": ["A", "Ce sont les branches qui sont retenues : féminin pluriel."], "sentait": ["V", "Le sujet est « on », pas « les » : -ait."], "débattre": ["O", "Deux t, comme battre."], "ailes": ["O", "Une aile : a, i, un seul l."] } },
+{ id: "moulin", a: "Daudet", o: "Lettres de mon moulin", d: "1869", an: 2025, ou: "en Polynésie, série professionnelle", mots: [],
+  m: ["Tout le jour", "il taillait les arbres,", "bêchait, arrosait,", "enlevait les fleurs fanées", "avec un soin minutieux ;", "puis, au soleil couchant,", "il entrait dans la petite chapelle", "où dormaient les morts de sa famille.", "Dans le grand silence radieux,", "l’entretien de ce petit jardin", "ne troublait pas un oiseau,", "et son voisinage", "n’avait rien d’attristant.", "Seulement la mer", "en paraissait plus immense,", "le ciel plus haut,", "et cette sieste sans fin", "mettait tout autour d’elle,", "parmi la nature troublante,", "accablante à force de vie,", "le sentiment", "de l’éternel repos…"],
+  p: { "taillait": ["V", "Le sujet est « il » : -ait."], "bêchait": ["O", "Avec un accent circonflexe : bêcher, c’est retourner la terre."], "arrosait": ["V", "Le sujet est toujours « il » : -ait. Deux r, un s."], "fanées": ["A", "Les fleurs fanées : féminin pluriel, -ées."], "minutieux": ["O", "On entend « ssieu », on écrit -tieux."], "chapelle": ["O", "Un p, deux l."], "où": ["H", "C’est un lieu : où, avec un accent."], "dormaient": ["V", "Qui dort ? Les morts, placés après le verbe : -aient."], "sa": ["H", "Sa famille à lui : sa, pas ça."], "radieux": ["O", "Un x même au singulier."], "ce": ["H", "Ce jardin-là : ce, pas se."], "troublait": ["V", "Le sujet est « l’entretien » : -ait."], "attristant": ["O", "Deux t : on y trouve « triste »."], "mer": ["H", "La mer et ses vagues : m, e, r."], "paraissait": ["V", "Le sujet est « la mer » : -ait. Un r, deux s."], "haut": ["O", "H au début, t à la fin, comme « haute »."], "mettait": ["V", "Le sujet est « cette sieste » : -ait. Deux t."], "troublante": ["A", "La nature troublante : féminin."], "accablante": ["A", "La nature accablante : féminin. Deux c."], "éternel": ["O", "Un seul l au masculin : éternel, éternelle."], "repos": ["O", "Pense à « reposer » : un s à la fin."] } },
+{ id: "renard", a: "Jules Renard", o: "Histoires naturelles", d: "1894", an: 2024, ou: "en métropole, série professionnelle", mots: ["saules"],
+  m: ["Le chasseur d’images", "saute du lit de bon matin", "et ne part que si son esprit est net,", "son cœur pur,", "son corps léger", "comme un vêtement d’été.", "Il n’emporte point de provisions.", "Il boira l’air frais en route", "et reniflera les odeurs agréables.", "Il se contente d’ouvrir les yeux", "qui servent de filets", "dans lesquels les images", "s’emprisonnent d’elles-mêmes.¶", "La première qu’il capture", "est celle du chemin.", "Il prend ensuite", "l’image de la rivière", "qui dort sous la caresse des saules.", "Puis il entre au bois."],
+  p: { "images": ["A", "Il en chasse plusieurs : pluriel."], "saute": ["V", "Verbe en -er au présent : il saute, avec un e."], "part": ["V", "Verbe partir : il part, avec un t."], "cœur": ["O", "O et e collés : cœur."], "corps": ["O", "Un p et un s qu’on n’entend pas."], "léger": ["A", "Un corps léger : masculin, -er."], "vêtement": ["O", "Accent circonflexe : vêtement, comme vêtir."], "boira": ["V", "Futur : il boira, sans t."], "frais": ["O", "Un s, même au singulier."], "reniflera": ["V", "Futur : il reniflera, sans t. Un seul f."], "agréables": ["A", "Les odeurs agréables : pluriel."], "servent": ["V", "« Qui » remplace « les yeux » : -ent."], "filets": ["A", "Deux yeux, donc des filets : pluriel."], "lesquels": ["A", "Remplace « des filets » : masculin pluriel."], "s’emprisonnent": ["V", "Le sujet est « les images » : -ent. Deux n."], "elles-mêmes": ["A", "Pluriel des deux côtés : elles-mêmes."], "première": ["A", "La première (image) : féminin."], "capture": ["V", "Verbe en -er au présent : il capture, avec un e."], "prend": ["V", "Verbe prendre : il prend, avec un d."], "dort": ["V", "« Qui » remplace « la rivière » : elle dort, avec un t."], "caresse": ["O", "Un seul r, deux s."], "saules": ["O", "Donné au tableau le jour du brevet : un arbre, avec au."] } },
+{ id: "hugo", a: "Victor Hugo", o: "Les Misérables", d: "1862", mots: ["roidissait"], note: "« Roidissait » est l’ancienne forme de « raidissait ».",
+  m: ["Elle fit ainsi", "une douzaine de pas,", "mais le seau était plein,", "il était lourd,", "elle fut forcée", "de le reposer à terre.", "Elle respira un instant,", "puis elle enleva l’anse de nouveau,", "et se remit à marcher,", "cette fois un peu plus longtemps.", "Mais il fallut s’arrêter encore.", "Après quelques secondes de repos,", "elle repartit.", "Elle marchait penchée en avant,", "la tête baissée,", "comme une vieille ;", "le poids du seau", "tendait et roidissait", "ses bras maigres ;", "l’anse de fer achevait", "d’engourdir et de geler", "ses petites mains mouillées ;", "de temps en temps", "elle était forcée de s’arrêter,", "et chaque fois qu’elle s’arrêtait", "l’eau froide qui débordait du seau", "tombait sur ses jambes nues."],
+  p: { "seau": ["O", "Le récipient : seau, comme « eau » avec un s."], "plein": ["O", "Pense à « pleine » : ein."], "lourd": ["O", "Pense à « lourde » : un d à la fin."], "fut": ["V", "Passé simple : elle fut, sans accent."], "forcée": ["A", "Avec « être » : s’accorde avec « elle », -ée."], "reposer": ["H", "Remplace par « mordre » : -er."], "respira": ["V", "Passé simple : -a, sans t."], "enleva": ["V", "Passé simple : -a, sans t."], "remit": ["V", "Passé simple de remettre : elle remit, avec un t."], "marcher": ["H", "« Se remit à mordre » : infinitif, -er."], "longtemps": ["O", "En un seul mot, avec -emps."], "fallut": ["V", "Deux l, et un t au passé simple."], "s’arrêter": ["H", "« Il fallut mordre » : infinitif, -er."], "quelques": ["A", "Plusieurs secondes : quelques, avec un s."], "repartit": ["V", "Passé simple : elle repartit, avec un t."], "penchée": ["A", "S’accorde avec « elle » : -ée."], "baissée": ["A", "La tête baissée : féminin, -ée."], "poids": ["O", "Ce qui pèse : poids, avec un d et un s."], "tendait": ["V", "Le sujet est « le poids » : -ait."], "roidissait": ["O", "Donné au tableau : l’ancienne forme de « raidissait »."], "maigres": ["A", "Ses bras maigres : pluriel."], "geler": ["H", "« De mordre » : infinitif, -er."], "mouillées": ["A", "Ses mains mouillées : féminin pluriel, -ées."], "forcée#2": ["A", "Avec « être » : s’accorde avec « elle », -ée."], "s’arrêtait": ["H", "« Chaque fois qu’elle mordait » : imparfait, -ait."], "débordait": ["V", "« Qui » remplace « l’eau » : -ait."], "tombait": ["V", "Qui tombe ? L’eau froide : -ait."], "nues": ["A", "Ses jambes nues : féminin pluriel."] } },
+{ id: "verne", a: "Jules Verne", o: "Vingt mille lieues sous les mers", d: "1870", mots: ["fusiforme", "phosphorescent", "cétacé"],
+  m: ["En effet, depuis quelque temps,", "plusieurs navires", "s’étaient rencontrés sur mer avec", "« une chose énorme »,", "un objet long, fusiforme,", "parfois phosphorescent,", "infiniment plus vaste", "et plus rapide qu’une baleine.¶", "Les faits relatifs à cette apparition,", "consignés aux divers livres de bord,", "s’accordaient assez exactement", "sur la structure", "de l’objet ou de l’être en question,", "la vitesse inouïe", "de ses mouvements,", "la puissance surprenante", "de sa locomotion,", "la vie particulière", "dont il semblait doué.", "Si c’était un cétacé,", "il surpassait en volume", "tous ceux que la science", "avait classés jusqu’alors."],
+  p: { "quelque": ["A", "« Quelque temps » : un certain temps, sans s."], "temps": ["O", "-emps, comme dans « longtemps »."], "s’étaient": ["H", "Verbe « se rencontrer » : s’, pas c’."], "rencontrés": ["A", "S’accorde avec « plusieurs navires » : -és."], "énorme": ["O", "Un seul n, un seul r."], "fusiforme": ["O", "Donné au départ : en forme de fuseau."], "parfois": ["O", "En un seul mot, avec un s."], "phosphorescent": ["O", "Donné au départ : deux fois ph, puis -scent."], "baleine": ["O", "Un seul l, et -eine."], "relatifs": ["A", "Les faits relatifs : masculin pluriel."], "apparition": ["O", "Deux p, un r."], "consignés": ["A", "Ce sont les faits qui sont consignés : masculin pluriel, -és."], "divers": ["O", "Un s, même sans pluriel."], "s’accordaient": ["V", "Le sujet est loin : « les faits », -aient. Deux c."], "ou": ["H", "Remplace par « ou bien » : ou, sans accent."], "être": ["O", "Un être vivant : accent circonflexe."], "inouïe": ["O", "Un tréma sur le i, et un e au féminin."], "ses": ["H", "Les mouvements de l’objet, les siens : ses."], "surprenante": ["A", "La puissance surprenante : féminin."], "particulière": ["A", "La vie particulière : féminin."], "semblait": ["V", "Le sujet est « il » : -ait."], "doué": ["A", "S’accorde avec « il » : doué."], "c’était": ["H", "Remplace par « cela était » : c’."], "cétacé": ["O", "Donné au départ : c, t, c, comme la baleine."], "surpassait": ["V", "Le sujet est « il » : -ait."], "ceux": ["H", "Ceux-là : ceux, pas « ce »."], "classés": ["A", "Avec « avoir », on accorde avec le complément placé avant : « que », c’est-à-dire « ceux », donc -és."], "jusqu’alors": ["O", "Une apostrophe, et un s à la fin."] } }
+];
+/* fait par dictees/range.py : fichier de voix de chaque dictée et taille de chaque son */
+(function (s) { BREVET_DICTEES.forEach(function (d) { d.son = s[d.id]; }); })({"flaubert":{"f":"dictee-flaubert-6bdd93012860.mp3","c":[["m00",11180],["m01",14348],["m02",13196],["m03",16364],["m04",12332],["m05",12620],["m06",12332],["m07",10604],["m08",13484],["m09",11180],["m10",14060],["m11",27308],["m12",12332],["m13",17804],["m14",13484],["m15",10316],["m16",13484],["m17",14348],["m18",14348],["m19",15212],["m20",15788],["m21",10316],["r00",77708],["r01",11180],["r02",10316],["r03",21836],["r04",78284],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"hugo":{"f":"dictee-hugo-e09de5d35990.mp3","c":[["m00",9740],["m01",10892],["m02",11180],["m03",10316],["m04",10604],["m05",12044],["m06",12620],["m07",12044],["m08",11180],["m09",12044],["m10",12332],["m11",14636],["m12",10316],["m13",11756],["m14",10892],["m15",10604],["m16",10316],["m17",12908],["m18",10604],["m19",12908],["m20",13484],["m21",12332],["m22",10028],["m23",12620],["m24",12332],["m25",15212],["m26",12620],["r00",38828],["r01",35660],["r02",12332],["r03",16364],["r04",23564],["r05",19532],["r06",25004],["r07",43148],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"moliere":{"f":"dictee-moliere-e2fbdff2e9c4.mp3","c":[["m00",12332],["m01",12908],["m02",11468],["m03",9740],["m04",11756],["m05",10892],["m06",12044],["m07",13772],["m08",11180],["m09",15212],["m10",12620],["m11",11756],["m12",11756],["m13",20108],["m14",9740],["m15",10892],["m16",11468],["m17",11180],["m18",12332],["m19",13484],["m20",19820],["m21",13772],["m22",14636],["m23",11468],["r00",70220],["r01",110540],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"moulin":{"f":"dictee-moulin-1c6ca1266629.mp3","c":[["m00",9164],["m01",12044],["m02",16076],["m03",12332],["m04",13772],["m05",18668],["m06",13196],["m07",14060],["m08",12620],["m09",13196],["m10",11180],["m11",11468],["m12",12908],["m13",10604],["m14",13196],["m15",10892],["m16",13772],["m17",12332],["m18",13772],["m19",12332],["m20",10316],["m21",12332],["r00",35084],["r01",28172],["r02",44012],["r03",73964],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"renard":{"f":"dictee-renard-42be76f8caf8.mp3","c":[["m00",12620],["m01",12044],["m02",14924],["m03",10028],["m04",10892],["m05",11468],["m06",13772],["m07",12620],["m08",16940],["m09",13772],["m10",12044],["m11",13196],["m12",12908],["m13",12908],["m14",10892],["m15",10892],["m16",12332],["m17",13484],["m18",9740],["r00",47756],["r01",13484],["r02",22124],["r03",29612],["r04",15788],["r05",23564],["r06",9452],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"verne":{"f":"dictee-verne-10ad3e4e5038.mp3","c":[["m00",17228],["m01",11468],["m02",14060],["m03",11180],["m04",18380],["m05",12620],["m06",12620],["m07",12332],["m08",15788],["m09",15212],["m10",14636],["m11",12044],["m12",14060],["m13",12044],["m14",10028],["m15",13196],["m16",11180],["m17",12332],["m18",10892],["m19",12620],["m20",13196],["m21",10604],["m22",14348],["r00",65036],["r01",88652],["r02",30476],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"woodstown":{"f":"dictee-woodstown-ac8341d9e82d.mp3","c":[["m00",10316],["m01",12332],["m02",13772],["m03",11756],["m04",11180],["m05",12044],["m06",11756],["m07",13772],["m08",13196],["m09",15212],["m10",14060],["m11",10028],["m12",11468],["m13",13772],["m14",14060],["m15",20972],["m16",12332],["m17",12908],["m18",20972],["m19",12908],["m20",13196],["m21",11756],["m22",13484],["r00",66764],["r01",32780],["r02",18092],["r03",29612],["r04",12620],["r05",27308],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"zola":{"f":"dictee-zola-89527991034c.mp3","c":[["m00",10604],["m01",10316],["m02",15212],["m03",14060],["m04",11180],["m05",11468],["m06",13196],["m07",12908],["m08",11756],["m09",17516],["m10",13772],["m11",10316],["m12",12044],["m13",12908],["m14",14636],["m15",12332],["m16",11180],["m17",11180],["m18",14348],["m19",14348],["m20",11468],["m21",12908],["m22",12908],["m23",11756],["m24",10892],["r00",66188],["r01",26156],["r02",27308],["r03",31628],["r04",13772],["r05",16364],["r06",12620],["r07",18380],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]}});
 (function () {
 "use strict";
 var B = window.BREVET;
@@ -9867,6 +9989,9 @@ function mergeData(cloud, local, localFirst) {
     if (k === "bb" && isObj(c) && isObj(l)) { /* brevet blanc : pour chaque épreuve, la note la plus récente et le meilleur résultat */
       var bb = Object.assign({}, c); Object.keys(l).forEach(function (x) { var a = isObj(bb[x]) ? bb[x] : null, b = l[x]; if (!isObj(b)) return; if (!a) { bb[x] = b; return; } bb[x] = Object.assign({}, (+b.t || 0) > (+a.t || 0) ? b : a, { best: Math.max(+a.best || 0, +b.best || 0) }); });
       out[k] = bb; return; }
+    if (k === "dict" && isObj(c) && isObj(l)) { /* dictées : le résultat le plus récent, et le moins d'erreurs */
+      var dc = Object.assign({}, c); Object.keys(l).forEach(function (x) { var a = isObj(dc[x]) ? dc[x] : null, b = l[x]; if (!isObj(b)) return; if (!a) { dc[x] = b; return; } dc[x] = Object.assign({}, (+b.t || 0) > (+a.t || 0) ? b : a, { best: Math.min(+a.best || 0, +b.best || 0) }); });
+      out[k] = dc; return; }
     if (k === "defiRun") { out[k] = (c.d || "") > (l.d || "") ? c : (l.d || "") > (c.d || "") ? l : ((c.i || 0) >= (l.i || 0) ? c : l); return; }
     if (Array.isArray(c) && Array.isArray(l)) { var seen = {}, arr = []; (localFirst ? l.concat(c) : c.concat(l)).forEach(function (x) { var id = isObj(x) && x.w ? norm(x.w) : JSON.stringify(x); if (!seen[id]) { seen[id] = 1; arr.push(x); } }); out[k] = arr; return; }
     if (isObj(c) && isObj(l)) { out[k] = localFirst ? Object.assign({}, c, l) : Object.assign({}, l, c); return; }
@@ -10384,6 +10509,7 @@ function viewSubject2(s) {
     '<h1 class="d2-h">' + shortName(s).toUpperCase() + '</h1>' +
     '<p class="d2-hi">' + plural(list.length, "chapitre").toUpperCase() + (PARENT ? "" : ' · ' + p + ' % MAÎTRISÉ') + '</p>' +
     '<div class="d2-two"><a class="d2-blk d2-mini" href="#flashcards-' + s.id + '"><span class="d2-t">FLASHCARDS</span></a><a class="d2-blk d2-mini" href="#quiz-' + s.id + '"><span class="d2-t">QUIZ</span></a></div>' +
+    (s.id === "fr" && !PARENT && DIC.length ? '<a class="d2-blk d2-mini d2-dic" href="#dictee"><span class="d2-t">DICTÉES</span></a>' : "") +
     list.map(function (c) { var cp = chapPct(c); return '<a class="d2-blk d2-chap' + (!PARENT && cp >= 80 ? " is-done" : "") + (c.locked ? " is-locked" : "") + '" href="#' + c.id + '"><span class="d2-num">' + pad(c.n) + '</span><span class="d2-t">' + c.title + '</span>' + (c.locked ? '<span class="d2-n" aria-label="À débloquer">🔒</span>' : PARENT ? "" : '<span class="d2-n">' + cp + '%</span>') + '</a>'; }).join("") +
   '</section>';
 }
@@ -10443,7 +10569,7 @@ function viewSubject(s) {
     '<nav class="crumb"><a href="#">Matières</a><span>/</span><span style="opacity:1">' + s.name + '</span></nav>' +
     '<h1>' + s.name + '</h1><p>' + s.blurb + '</p>' +
     '<div class="band-meta"><span>' + s.exam + '</span><span>' + plural(list.length, "chapitre") + '</span><span>' + p + ' % maîtrisé</span></div>' +
-    '<div class="row"><a class="btn" href="#' + list[0].id + '">' + (PARENT ? "Lire le chapitre 1" : "Commencer au chapitre 1") + '</a><a class="btn ghost" href="#flashcards-' + s.id + '">Flashcards</a><a class="btn ghost" href="#quiz-' + s.id + '">Quiz de la matière</a></div>' +
+    '<div class="row"><a class="btn" href="#' + list[0].id + '">' + (PARENT ? "Lire le chapitre 1" : "Commencer au chapitre 1") + '</a><a class="btn ghost" href="#flashcards-' + s.id + '">Flashcards</a><a class="btn ghost" href="#quiz-' + s.id + '">Quiz de la matière</a>' + (s.id === "fr" && !PARENT && DIC.length ? '<a class="btn ghost" href="#dictee">Dictées</a>' : "") + '</div>' +
   '</div></section>' +
   '<section class="wrap sec"><div class="sec-h"><h2>Programme</h2><span>Ordre conseillé</span></div><ol class="chaps">' +
     list.map(function (c) {
@@ -10550,7 +10676,7 @@ function viewExam() {
     { d: "Avant les écrits", e: [["oral", "Date fixée par le collège", "Oral", "15 min. Présentation d’un projet mené au collège, puis entretien avec le jury."]] }
   ];
   function sw(id) { return id === "sci" || id === "oral" ? "var(--fg)" : col(id); }
-  return '<section class="wrap page-h"><p class="eyebrow">Session 2027</p><h1>Examen</h1><p class="lead">Le calendrier officiel, ce qui t’attend à chaque épreuve, et un plan pour aborder le jour J sereinement.</p></section>' + bbCard() +
+  return '<section class="wrap page-h"><p class="eyebrow">Session 2027</p><h1>Examen</h1><p class="lead">Le calendrier officiel, ce qui t’attend à chaque épreuve, et un plan pour aborder le jour J sereinement.</p></section>' + bbCard() + dicCard() +
   '<section class="wrap"><div class="stats" style="margin-top:0"><div class="stat"><b>' + daysLeft() + '</b><span>jours avant le 24 juin</span></div><div class="stat"><b>5</b><span>épreuves finales</span></div><div class="stat"><b>' + CH.length + '</b><span>chapitres à réviser</span></div><div class="stat"><b>' + (daysLeft() ? Math.ceil(CH.length / Math.max(1, Math.floor(daysLeft() / 7))) : 0) + '</b><span>chapitres par semaine pour tout voir</span></div></div></section>' +
   '<section class="wrap sec"><div class="sec-h"><h2>Le calendrier</h2><span>Toutes les épreuves le matin</span></div><div class="days">' +
     days.map(function (d) { return '<div class="day"><h3>' + d.d + '</h3>' + d.e.map(function (e) { return '<div class="ev"><span class="ev-sw" style="background:' + sw(e[0]) + '"></span><div><span class="ev-t">' + e[1] + '</span><b>' + e[2] + '</b><p>' + e[3] + '</p></div></div>'; }).join("") + '</div>'; }).join("") +
@@ -11543,7 +11669,7 @@ function showPay() {
   function draw(kids) {
     var ouverte = OFFRE && OFFRE.ouverte, total = function (k) { return CH.reduce(function (a, c) { return a + (c.locked ? c.nb[k] : 0); }, 0); };
     ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Accès complet"><div class="rc-top"><span class="rc-k">🔓 Accès complet</span><button type="button" class="rc-x" data-py="close" aria-label="Fermer">✕</button></div>' +
-      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus ' + (PARENT ? "et le brevet blanc" : "dans les 6 matières") + '</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li>' + (PARENT ? "" : '<li>Le défi du jour et le brevet blanc</li>') + '<li>Comptes parents et nouveautés compris</li></ul>' +
+      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus ' + (PARENT ? "et le brevet blanc" : "dans les 6 matières") + '</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li>' + (PARENT ? "" : '<li>Défi du jour, brevet blanc et dictées</li>') + '<li>Comptes parents et nouveautés compris</li></ul>' +
       '<p class="pay-evo">💬 <b>GWENA évolue avec vos retours.</b> Une idée, une erreur ? Corentin, son créateur, répond à chaque message.</p>' +
       '<div class="pay-prix"><b>' + payPrix() + '</b><span>par élève, une seule fois, sans abonnement<br>Accès jusqu’au ' + payFin() + '</span></div>' +
       (!OFFRE ? '<p class="nt-lead">Connecte-toi à internet pour ouvrir la page de paiement.</p>'
@@ -11608,6 +11734,7 @@ function showLegal() {
       (PAY ? page("conditions.html", "legal", "Conditions de vente", "Vendeur, prix, durée de l’accès, garanties") + page("retractation.html", "undo", "Renoncer au contrat ici", "Annuler un achat, pendant 14 jours") : "") +
     '</div>' +
     '<p class="legal-p"><b>Éditeur</b><br>Corentin Pelloux Fagot, Lyon, France<br>Contact : menu → Aide et infos' + (PAY ? "<br>SIRET et adresse : page « Conditions de vente »" : "") + '</p>' +
+    '<p class="legal-p"><b>Voix des dictées</b><br>Voix de synthèse créée avec Pocket TTS, de Kyutai (licence CC BY 4.0)</p>' +
     '<p class="legal-p"><b>Hébergement</b><br>Application : ' + (PAY ? "Cloudflare, Inc." : "GitHub, Inc.") + ', San Francisco, États-Unis<br>Comptes et progression : Supabase, serveurs en Irlande</p></div>';
   ov.onclick = function (e) { if (e.target === ov || e.target.closest("[data-lg=close]")) close(); };
 }
@@ -12237,12 +12364,12 @@ function mountMap(root, c) {
    TUTO_V : à augmenter à chaque nouvelle fonctionnalité importante.
    Chaque étape porte « s » = version où elle est apparue (1 par défaut) :
    les comptes qui ont vu une version plus ancienne voient seulement les nouveautés. */
-var TUTO_V = 22;
+var TUTO_V = 23;
 function tutoSteps() {
   if (PARENT) return parentSteps();
   var tiles = '<div class="tv-tiles">' + SUBJECTS.map(function (s) { return '<span style="background:' + col(s.id) + ';color:' + ink(s.id) + '"><b>' + s.code + '</b><i>' + s.name.split(" ")[0] + '</i></span>'; }).join("") + '</div>';
   return [
-    { t: "Bienvenue" + (USER ? ", " + esc(USER.name) : "") + " !", d: "GWENA regroupe tout le programme de 3e : <b>52 chapitres</b> dans les 6 matières de l’examen. Voici un tour rapide en " + (defiLocked() ? "3 parties : <b>réviser un chapitre</b>" : "5 parties : <b>réviser un chapitre</b>, <b>le défi du jour</b>, <b>le brevet blanc</b>") + ", <b>ton compte</b> et <b>ton téléphone</b>.", v: tiles },
+    { t: "Bienvenue" + (USER ? ", " + esc(USER.name) : "") + " !", d: "GWENA regroupe tout le programme de 3e : <b>52 chapitres</b> dans les 6 matières de l’examen. Voici un tour rapide en " + (defiLocked() ? "4 parties : <b>réviser un chapitre</b>" : "6 parties : <b>réviser un chapitre</b>, <b>le défi du jour</b>, <b>le brevet blanc</b>") + ", <b>la dictée</b>, <b>ton compte</b> et <b>ton téléphone</b>.", v: tiles },
     { k: "📚 Réviser un chapitre", t: "Choisis une matière, puis un chapitre", d: "Sur l’accueil, touche une case de couleur. Les chapitres s’affichent dans l’ordre du programme, avec une barre qui montre ta progression.",
       v: '<div class="tv-list"><span style="--sub:var(--hg)"><b>01</b> La Première Guerre mondiale<i></i></span><span style="--sub:var(--hg)"><b>02</b> Démocraties et totalitarismes<i style="width:40%"></i></span><span style="--sub:var(--hg)"><b>03</b> La Seconde Guerre mondiale<i style="width:15%"></i></span></div>' },
     { k: "📚 Réviser un chapitre", t: "Les 6 onglets d’un chapitre", d: "",
@@ -12259,6 +12386,8 @@ function tutoSteps() {
       v: '<div class="tv-notif"><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>🔥 12 jours de suite !</b><span>C’est l’heure du défi du jour pour garder ta flamme allumée.</span></div><small>15:00</small></div><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>⏰ Plus que quelques heures !</b><span>Ta série de 12 jours s’éteint à minuit.</span></div><small>19:00</small></div></div>' },
     { k: "🎓 Le brevet blanc", s: 22, t: "Entraîne-toi en temps réel", d: "En haut de la page <b>Examen</b> : 4 épreuves de 25 questions, 30 minutes chacune. Tu as une <b>note sur 20 par matière</b> et la correction à la fin. Une erreur dans une question ? Touche <b>« Signaler une erreur »</b> sous la correction.",
       v: '<div class="tv-list">' + [["fr", "Français", "12 / 20"], ["ma", "Maths", "15 / 20"], ["hg", "Histoire-géo", "À faire"]].map(function (x) { return '<span class="tv-bb" style="background:' + col(x[0]) + ';color:' + ink(x[0]) + '">' + x[1] + '<b>' + x[2] + '</b></span>'; }).join("") + '</div>' },
+    { k: "✍️ La dictée", s: 23, t: "Fais une vraie dictée du brevet", d: "Dans la page <b>Examen</b>, touche <b>Dictées</b>, prends une feuille et choisis : <b>tout seul</b>, une voix te dicte le texte morceau par morceau, ou <b>avec quelqu’un</b>, à qui tu passes ton téléphone. À la fin, touche les mots ratés pour lire l’explication." + (DIC.some(function (x) { return x.locked; }) ? " La première dictée est ouverte à tous." : ""),
+      v: '<div class="tv-list"><span class="tv-bb" style="background:#EAF51C;color:#000">Tout seul<b>une voix dicte</b></span><span class="tv-bb" style="background:var(--fg);color:var(--bg)">Avec quelqu’un<b>il lit à l’écran</b></span></div>' },
     { k: "👤 Ton compte", s: 7, t: "Un parent peut te suivre 👨‍👩‍👧", d: "Dans le rond avec ton initiale, touche <b>« Inviter un parent »</b> : un code s’affiche. Ton parent le tape dans son compte GWENA pour voir tes séries et tes progrès, <b>sans rien pouvoir modifier</b>. Tu peux le retirer quand tu veux.",
       v: '<div class="tv-code"><small>Code à donner à ton parent</small><b>K7P 2QX</b><span>Valable 24 h, une seule fois</span></div>' },
     { k: "👤 Ton compte", s: 11, t: "Choisis ton design 🎨", d: "Deux designs au choix, avec exactement les mêmes fonctions : <b>clair et classique</b> ou <b>noir et couleurs vives</b>. Change quand tu veux dans ton menu (rond avec ton initiale) → <b>Personnaliser</b>.",
@@ -12763,6 +12892,166 @@ function viewCopie(e, c) {
     (ok.length ? '<details class="bb-ok"><summary>Voir mes bonnes réponses (' + ok.length + ')</summary>' + ok.map(it).join("") + '</details>' : "") + '</div>';
 }
 
+/* ---------- dictées (#dictee) : textes et pièges dans src/data/dictees.js, voix dans src/data/dictees-son.js + gwena/dictee-*.mp3 ----------
+   Deux façons : une voix dicte (texte caché), ou quelqu'un lit le téléphone. Résultat : data.dict = { zola: { n: erreurs, t: date, best: le moins d'erreurs } } (fusion dans mergeData).
+   Une dictée interrompue reprend au même morceau (« __dic », sur l'appareil seulement). Un fichier mp3 = tous les morceaux bout à bout, découpés ici : rien à recharger, et ça marche hors connexion. */
+var DIC = window.BREVET_DICTEES || [], DIC_F = { V: "Verbes", A: "Accords", H: "Homophones", O: "Mots à connaître", X: "Autres mots" };
+var DIC_P = { ",": "virgule", ".": "point", ";": "point-virgule", ":": "deux points", "!": "point d’exclamation", "…": "points de suspension", "«": "ouvrez les guillemets", "»": "fermez les guillemets", "¶": "à la ligne" };
+var DIC_I = { rep: '<path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/>', pause: '<path d="M8 5v14M16 5v14"/>', jouer: '<path d="M7 4.5v15l12-7.5z" fill="currentColor"/>', suiv: '<path d="M6 5l9 7-9 7zM19 5v14"/>' };
+var dicAu = null, dicJ = 0, dicVeille = null, dicSon = {}, dicVit = 1;
+function dicRes() { var o = store.get("dict", {}); return isObj(o) ? o : {}; }
+function dicStop() { dicJ++; if (dicAu) dicAu.pause(); if (dicVeille) { try { dicVeille.release(); } catch (e) {} dicVeille = null; } }
+function dicNu(t) { return t.replace("¶", ""); }
+function dicTexte(d) { return d.m.join(" ").split("¶").map(function (p) { return "<p>" + p.trim().replace(/ ([;:!?»])/g, " $1").replace(/« /g, "« ") + "</p>"; }).join(""); }
+function dicDits(t) { return t.replace(/ ?([,.;:!…»¶])|(«) /g, function (x, a, b) { var p = a || b; return (p === "¶" ? "" : x.replace(/^ /, " ")) + " <em>" + DIC_P[p] + "</em> "; }); }
+function dicMin(d) { return Math.max(5, Math.round(d.m.reduce(function (a, t) { return a + 7 + Math.max(5, t.length * .4) * 1.55; }, 100) / 60)); }
+function dicErr(n) { return n ? plural(n, "erreur") : "Sans faute"; }
+function dicCard() {
+  if (PARENT || !DIC.length) return "";
+  return '<section class="wrap" style="--sub:' + col("fr") + ';--ink:' + ink("fr") + '"><a class="dic-card" href="#dictee"><span><b>Dictées</b><small>' + DIC.length + ' dictées, avec une voix ou avec quelqu’un</small></span><i>→</i></a></section>';
+}
+function viewDictees() {
+  var r = dicRes(), next = DIC.filter(function (d) { return !d.locked && !r[d.id]; })[0], ligne = function (d) {
+    var inn = '<span><b>' + d.a + '</b><small>' + d.o + '</small></span><i>' + (d.an ? d.an + '<br>' : "") + (d.locked ? '<em aria-label="À débloquer">🔒</em>' : r[d.id] ? dicErr(r[d.id].n) : "À faire") + '</i>';
+    return d.locked ? '<button type="button" class="dic-row" data-pay>' + inn + '</button>' : '<a class="dic-row' + (d === next ? " on" : "") + '" href="#dictee-' + d.id + '">' + inn + '</a>';
+  };
+  return '<section class="wrap page-h"><nav class="crumb"><a href="#examen">← Examen</a></nav><h1>Dictées</h1><p class="bb-lead"><b>10 points au brevet.</b> 20 minutes, sur feuille.</p></section>' +
+    '<section class="wrap dic-p" style="padding-top:0"><div class="dic-lab" style="margin-top:0">Déjà tombées au brevet</div><div class="dic-l">' + DIC.filter(function (d) { return d.an; }).map(ligne).join("") + '</div>' +
+    '<div class="dic-lab">Pour t’entraîner en plus</div><div class="dic-l">' + DIC.filter(function (d) { return !d.an; }).map(ligne).join("") + '</div></section>';
+}
+/* prépare les sons : le fichier est chargé une fois, puis découpé en morceaux */
+function dicCharge(d) {
+  if (!dicSon[d.id]) dicSon[d.id] = fetch("./" + d.son.f).then(function (r) { if (!r.ok) throw new Error("http"); return r.arrayBuffer(); }).then(function (b) {
+    var o = {}, p = 0; d.son.c.forEach(function (x) { o[x[0]] = URL.createObjectURL(new Blob([b.slice(p, p + x[1])], { type: "audio/mpeg" })); p += x[1]; });
+    if (p !== b.byteLength) throw new Error("taille"); return o;
+  }).catch(function (e) { delete dicSon[d.id]; throw e; });
+  return dicSon[d.id];
+}
+function mountDictee(root, d) {
+  var ko = {}, i = 0, lu = 0, etape = 1, pause = false, son = null, coupe = false, L = d.m.length, ecran = "";
+  var q = function (s) { return root.querySelector(s); };
+  function va(e) { dicStop(); pause = false; ecran = e; root.className = "wrap dic-p" + (e === "choix" ? "" : " dic-plein dic-run"); document.body.classList.toggle("defi-mode", e !== "choix"); E[e](); window.scrollTo(0, 0); }
+  function ret(e, t) { return '<button type="button" class="dic-ret" data-va="' + e + '">← ' + t + '</button>'; }
+  function etapes(n) { return '<div class="dic-et">' + ["Écoute", "Écris", "Relis"].map(function (t, k) { return '<span class="' + (k + 1 === n ? "on" : k + 1 < n ? "fait" : "") + '"' + (k + 1 === n ? ' aria-current="step"' : "") + '>' + t + '</span>'; }).join("") + '</div>'; }
+  function ico(n) { return '<span><svg viewBox="0 0 24 24" aria-hidden="true">' + DIC_I[n] + '</svg></span>'; }
+  function bas(h) { return '<div class="dic-bas">' + h + '</div>'; }
+  function btn(e, t, c) { return '<button type="button" class="btn ' + (c || "btn-fill") + '" data-va="' + e + '">' + t + '</button>'; }
+  function garde(n) { var b = rawGet(PREFIX + "__dic", null); b = isObj(b) ? b : {}; if (n) b[d.id] = n; else delete b[d.id]; rawSet(PREFIX + "__dic", b); }
+  function reprise() { var b = rawGet(PREFIX + "__dic", null), n = isObj(b) ? +b[d.id] : 0; return n > 0 && n < L ? n : 0; }
+  function vitesse() { dicAu.defaultPlaybackRate = dicAu.playbackRate = dicVit === 0 ? .85 : 1; }
+  function parle(on) { root.classList.toggle("parle", on); }
+  /* un son après l'autre ; tout s'arrête dès que dicJ change (autre écran, répéter, suivant) */
+  function joue(l, j, fin) {
+    var k = 0; (function s() {
+      if (j !== dicJ) return; if (k === l.length) { parle(false); return fin(); }
+      dicAu.onended = function () { if (j !== dicJ) return; k++; s(); };
+      dicAu.src = son[l[k]]; vitesse(); coupe = pause; if (pause) return; parle(true);
+      var p = dicAu.play(); if (p) p.catch(function (e) { if (j === dicJ && e && e.name === "NotAllowedError") { pause = coupe = true; parle(false); bouton(); } });
+    })();
+  }
+  function attend(s, j, fin, jauge) {
+    var r = 0, t = performance.now(); (function f() {
+      if (j !== dicJ || !root.isConnected) return; var n = performance.now(); if (!pause) r += Math.min(n - t, 1000); t = n;
+      if (jauge && q(".dic-jauge i")) q(".dic-jauge i").style.width = Math.min(100, r / s / 10) + "%";
+      if (r >= s * 1000) fin(); else requestAnimationFrame(f);
+    })();
+  }
+  function dis(t, s) { q(".dic-dire").innerHTML = "<h2>" + t + "</h2><p>" + (s || "") + "</p>"; }
+  function temps() { return Math.max(5, dicNu(d.m[i]).length * [.55, .4, .28][dicVit]); }
+  function bouton() { var b = q("[data-dic=pause]"); if (b) b.innerHTML = ico(pause ? "jouer" : "pause") + (pause ? "Reprendre" : "Pause"); }
+  function sons(k) { var t = d.m[k], f = t.match(/[ ,.;:!…»¶]+$/); return (/^«/.test(t) ? ["«"] : []).concat("m" + pad(k), f ? f[0].replace(/ /g, "").split("") : []); }
+  function lecture(n) {
+    dicStop(); var j = dicJ; etape = n; pause = coupe = false; bouton();
+    try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { if (j === dicJ) dicVeille = w; else w.release(); }, function () {}); } catch (e) {}
+    q("#dic-et").innerHTML = etapes(n); q(".dic-jauge").style.visibility = n === 2 ? "" : "hidden";
+    if (n !== 2) {
+      dis(n === 1 ? "Écoute, n’écris pas encore" : "Relis en écoutant", n === 1 ? "Je lis tout le texte une fois." : "Je relis tout, sans dire la ponctuation.");
+      return joue(d.son.c.map(function (x) { return x[0]; }).filter(function (x) { return x.charAt(0) === "r"; }), j, function () {
+        if (n === 3) return attend(.6, j, function () { va("relis"); });
+        dis("À toi d’écrire", "Chaque morceau est dit deux fois."); attend(2.5, j, function () { i = 0; lecture(2); });
+      });
+    }
+    (function morceau() {
+      if (i >= L) { garde(0); return lecture(3); }
+      garde(i); var c = "Morceau " + (i + 1) + " sur " + L; q(".dic-jauge i").style.width = 0;
+      dis("Écoute", c); joue(sons(i), j, function () { dis("Écris", c + ", 1re fois"); attend(temps() * .55, j, function () {
+        dis("Écoute encore", c); joue(sons(i), j, function () { dis("Écris", c + ", 2e fois"); attend(temps(), j, function () { i++; morceau(); }, true); }); }); });
+    })();
+  }
+  function compte() { var n = Object.keys(ko).length; q("[data-dic=fin]").textContent = n ? "Terminer, " + plural(n, "erreur") : "Aucune erreur"; }
+  var E = {
+    choix: function () {
+      var r = dicRes()[d.id], n = reprise();
+      root.innerHTML = '<nav class="crumb"><a href="#dictee">← Dictées</a></nav><h1 class="dic-h">' + d.a + '</h1><p class="dic-lead"><b>' + d.o + '</b>, ' + d.d + '. ' + (d.an ? 'Tombée en ' + d.an + ' ' + d.ou + '. ' : "") + d.m.join(" ").split(/\s+/).filter(function (w) { return /[a-zà-ÿœ]/i.test(w); }).length + ' mots, environ ' + dicMin(d) + ' minutes.' + (r ? ' Dernière fois : <b>' + dicErr(r.n).toLowerCase() + '</b>.' : "") + '</p>' +
+        (d.mots.length ? '<div class="dic-mots"><small>' + (d.an ? "Mots donnés au tableau, note-les" : "Mots difficiles donnés, note-les") + '</small><b>' + d.mots.join(", ") + '</b></div>' : "") +
+        '<p class="dic-lead">Prends une feuille et un stylo, et écris une ligne sur deux.</p><div class="dic-l"><button type="button" class="dic-gros a" data-dic="seul"><b>Tout seul</b><span>Une voix te dicte le texte. Il reste caché.</span></button>' +
+        (n ? '<button type="button" class="btn" data-dic="suite">Reprendre au morceau ' + (n + 1) + '</button>' : "") +
+        '<button type="button" class="dic-gros" data-va="passe"><b>Avec quelqu’un</b><span>Tu passes ton téléphone, l’autre te lit la dictée.</span></button></div><p class="auth-err" role="alert" hidden></p>';
+      dicCharge(d).catch(function () {}); /* prêt d'avance */
+    },
+    seul: function () {
+      root.innerHTML = ret("choix", "Arrêter") + '<div id="dic-et"></div><div class="dic-onde" aria-hidden="true">' + new Array(12).join("<i></i>") + '</div><div class="dic-dire" role="status"></div><div class="dic-jauge"><i></i></div><div class="dic-cmd"><button type="button" data-dic="rep">' + ico("rep") + 'Répéter</button><button type="button" class="p" data-dic="pause"></button><button type="button" data-dic="suiv">' + ico("suiv") + 'Suivant</button></div>' +
+        '<div class="dic-vit" role="group" aria-label="Vitesse">' + ["Lent", "Normal", "Rapide"].map(function (t, k) { return '<button type="button" data-v="' + k + '" class="' + (k === dicVit ? "on" : "") + '" aria-pressed="' + (k === dicVit) + '">' + t + '</button>'; }).join("") + '</div>';
+    },
+    passe: function () { root.innerHTML = ret("choix", d.a) + '<h1 class="dic-h">Passe ton téléphone</h1><p class="dic-lead">La personne qui lit n’a rien à préparer : tout est expliqué à l’écran.</p><ul class="dic-coche"><li><b>1. Elle lit tout le texte</b><span>Toi, tu écoutes sans écrire.</span></li><li><b>2. Elle dicte morceau par morceau</b><span>Chaque morceau deux fois, avec la ponctuation.</span></li><li><b>3. Elle relit tout</b><span>Tu vérifies ta copie.</span></li></ul>' + bas(btn("lit1", "C’est bon, je lis")); },
+    lit1: function () { lu = 0; root.innerHTML = ret("passe", "Retour") + etapes(1) + '<div class="dic-cons">Lis tout le texte à voix haute, lentement. L’élève n’écrit pas encore.</div><div class="dic-txt">' + dicTexte(d) + '</div>' + bas(btn("lit2", "J’ai tout lu")); },
+    lit2: function () { root.innerHTML = ret("lit1", "Retour") + etapes(2) + '<div class="dic-cons">Lis 2 fois, avec la ponctuation. Attends que l’élève ait fini d’écrire.</div><p class="dic-lead" style="margin:0">Morceau ' + (lu + 1) + ' sur ' + L + '</p><p class="dic-lis">' + dicDits(d.m[lu]) + '</p>' + bas('<button type="button" class="btn btn-fill" data-dic="lu">' + (lu + 1 < L ? "Suivant" : "Terminé") + '</button>' + (lu ? '<button type="button" class="btn" data-dic="lu-">Précédent</button>' : "")); },
+    lit3: function () { root.innerHTML = ret("lit2", "Retour") + etapes(3) + '<div class="dic-cons">Relis tout une dernière fois, sans dire la ponctuation. Puis rends le téléphone.</div><div class="dic-txt">' + dicTexte(d) + '</div>' + bas(btn("relis", "Je rends le téléphone")); },
+    relis: function () { root.innerHTML = ret("choix", d.a) + '<h1 class="dic-h">Relis-toi</h1><p class="dic-lead">Quatre passages, une seule chose à la fois.</p><ul class="dic-coche"><li><b>Les verbes</b><span>Qui fait l’action ? Un ou plusieurs ?</span></li><li><b>Les sons « é »</b><span>Remplace par « mordre » : si ça marche, c’est -er.</span></li><li><b>Les accords</b><span>Chaque nom avec son adjectif.</span></li><li><b>Les petits mots</b><span>a ou à, ces ou ses, leur ou leurs.</span></li></ul>' + bas(btn("corrige", "Voir la correction")); },
+    corrige: function () {
+      var vu = {}, n = 0, cle = function (w) { vu[w] = (vu[w] || 0) + 1; var k = vu[w] > 1 ? w + "#" + vu[w] : w; return d.p[k] ? k : vu[w] > 1 && d.p[w] && d.p[w][0] === "O" ? w : ""; };
+      root.innerHTML = ret("relis", "Retour") + '<h1 class="dic-h">Corrige</h1><p class="dic-lead">Compare avec ta feuille et <b>touche chaque mot raté</b>.</p><div class="dic-copie">' + d.m.join(" ").split("¶").map(function (p) {
+        return "<p>" + p.trim().split(" ").map(function (w) {
+          if (/^[;:!?«»,]+$/.test(w)) return w;
+          var m = w.match(/^(.*?)([,.…]*)$/), c = m[1], ap = c.match(/^(?:[dlnjmtsc]|qu|jusqu)’(.+)$/), a = cle(c), b = ap ? cle(ap[1]) : ""; a = a || b; n++;
+          return '<button type="button" data-w="' + n + '" data-c="' + c + '" data-k="' + a + '" aria-pressed="' + !!ko[n] + '" class="' + (a ? "pg" : "") + (ko[n] ? " ko" : "") + '">' + c + "</button>" + m[2];
+        }).join(" ") + "</p>"; }).join("") + '</div>' + (d.note ? '<p class="dic-lead">' + d.note + '</p>' : "") + '<div class="dic-fin"><div class="dic-exp" role="status">Les mots en pointillés sont les pièges. Touche un mot pour lire l’explication.</div><button type="button" class="btn btn-fill" data-dic="fin"></button></div>';
+      compte();
+    },
+    bilan: function () {
+      var l = Object.keys(ko).map(function (x) { return ko[x]; }), f = {};
+      l.forEach(function (x) { var g = x.k ? d.p[x.k][0] : "X"; (f[g] = f[g] || []).push(x.c); });
+      root.innerHTML = ret("corrige", "Correction") + '<h1 class="dic-h">Ta dictée</h1><p class="dic-nb">' + l.length + '<small>' + (l.length > 1 ? "erreurs" : "erreur") + '</small></p><p class="dic-lead" style="margin-top:12px">' + (l.length ? "Refais-la dans une semaine pour voir la différence." : "Aucune faute, bravo !") + '</p>' +
+        (l.length ? '<div class="dic-lab">À revoir</div>' + Object.keys(f).sort(function (x, y) { return f[y].length - f[x].length; }).map(function (g) { return '<div class="dic-li"><b>' + DIC_F[g] + '</b><span>' + f[g].join(", ") + '</span></div>'; }).join("") : "") +
+        bas('<a class="btn btn-fill" href="#dictee">Une autre dictée</a><button type="button" class="btn" data-dic="refaire">Refaire celle-ci</button>');
+    }
+  };
+  /* au toucher : le lecteur est « réveillé » tout de suite (l'iPhone refuse un son qui ne part pas d'un toucher), puis la voix commence */
+  function demarre(n, b) {
+    if (!dicAu) { dicAu = new Audio(); dicAu.preload = "auto"; }
+    dicAu.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="; var p = dicAu.play(); if (p) p.catch(function () {});
+    var t = b.innerHTML; b.disabled = true; if (!n) b.querySelector("span").textContent = "Préparation de la voix…";
+    dicCharge(d).then(function (o) { if (!root.isConnected || ecran !== "choix") return; son = o; ko = {}; va("seul"); i = n; lecture(n ? 2 : 1); }, function () {
+      if (!root.isConnected) return; b.disabled = false; b.innerHTML = t; var er = q(".auth-err"); if (er) { er.hidden = false; er.textContent = "La voix n’a pas pu être téléchargée. Vérifie ta connexion, puis réessaie."; }
+    });
+  }
+  root.onclick = function (e) {
+    var b = e.target.closest("button"); if (!b || b.disabled) return; var x = b.dataset, a = x.dic;
+    if (x.va) { if (x.va === "passe") ko = {}; return va(x.va); }
+    if (a === "seul") return demarre(0, b);
+    if (a === "suite") return demarre(reprise(), b);
+    if (a === "refaire") { ko = {}; return va("choix"); }
+    if (a === "lu") { if (lu + 1 < L) { lu++; return va("lit2"); } return va("lit3"); }
+    if (a === "lu-") { lu--; return va("lit2"); }
+    if (a === "pause") {
+      pause = !pause; bouton();
+      if (pause) { if (root.classList.contains("parle")) { dicAu.pause(); coupe = true; parle(false); } }
+      else if (coupe) { coupe = false; parle(true); dicAu.play().catch(function () {}); }
+      return;
+    }
+    if (a === "rep") return lecture(etape);
+    if (a === "suiv") { if (etape === 1) { i = 0; return lecture(2); } if (etape === 3) return va("relis"); i++; return lecture(2); }
+    if (x.v) { dicVit = +x.v; vitesse(); Array.prototype.forEach.call(root.querySelectorAll("[data-v]"), function (y) { y.classList.toggle("on", y === b); y.setAttribute("aria-pressed", y === b); }); return; }
+    if (a === "fin") { var o = Object.assign({}, dicRes()), old = o[d.id], n = Object.keys(ko).length; o[d.id] = { n: n, t: Date.now(), best: old ? Math.min(n, +old.best || 0) : n }; store.set("dict", o); garde(0); va("bilan"); if (!n) { jingle(); confetti(document.body); } return; }
+    if (x.w) {
+      if (ko[x.w]) delete ko[x.w]; else ko[x.w] = { c: x.c, k: x.k };
+      b.classList.toggle("ko", !!ko[x.w]); b.setAttribute("aria-pressed", !!ko[x.w]);
+      q(".dic-exp").innerHTML = "<b>" + x.c + "</b>" + (x.k ? d.p[x.k][1] : "Recopie ce mot trois fois pour le retenir."); compte();
+    }
+  };
+  va("choix");
+}
+
 /* ---------- compte à rebours ---------- */
 var cdT = null;
 function tickCount() {
@@ -12783,12 +13072,12 @@ function setNav(k) {
   Array.prototype.forEach.call(document.querySelectorAll(".nav a, .tabbar a"), function (a) { a.classList.toggle("on", a.dataset.nav === k); });
 }
 function route() {
-  keyFn = null; clearInterval(bbT); document.body.classList.remove("defi-mode");
+  keyFn = null; clearInterval(bbT); dicStop(); document.body.classList.remove("defi-mode");
   var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { h = ""; } /* adresse abîmée : accueil */
   var parts = h.split("-");
   if (PARENT) {
     app.style.setProperty("--sub", "var(--fg)"); app.style.removeProperty("--ink");
-    if (/^(flashcards|quiz|defi|carnet|brevet-blanc)/.test(h)) { location.replace("#suivi"); return; }
+    if (/^(flashcards|quiz|defi|carnet|brevet-blanc|dictee)/.test(h)) { location.replace("#suivi"); return; }
     if (h === "recap") { history.replaceState(null, "", location.pathname + "#suivi"); h = "suivi"; setTimeout(function () { showRecap(true); }, 600); }
     if (h === "" || h === "suivi") { app.innerHTML = '<section class="wrap suivi" id="suivi"><p class="mute sv-load">Chargement du suivi…</p></section>'; setNav("suivi"); document.title = "Suivi · GWENA"; window.scrollTo(0, 0); mountSuivi(); return; }
     if (h === "cours") { app.innerHTML = viewCours(); setNav("cours"); document.title = "Cours · GWENA"; window.scrollTo(0, 0); return; }
@@ -12869,6 +13158,10 @@ function route() {
       if (bbFresh === ep.id) { bbFresh = ""; jingle(); if (copie.n >= 12) confetti(document.body); }
     } else if (ep) { app.innerHTML = '<section class="wrap bb-p" id="bb"></section>'; mountBB(document.getElementById("bb"), ep); }
     else app.innerHTML = viewBB();
+  } else if (/^dictee(-|$)/.test(h)) {
+    var dd = DIC.filter(function (x) { return x.id === parts[1] && !x.locked; })[0];
+    app.style.setProperty("--sub", col("fr")); app.style.setProperty("--ink", ink("fr")); setNav("examen"); document.title = "Dictées · GWENA";
+    if (dd) { app.innerHTML = '<section class="wrap dic-p" id="dic"></section>'; mountDictee(document.getElementById("dic"), dd); } else app.innerHTML = viewDictees();
   } else if (h === "examen") {
     app.innerHTML = viewExam(); setNav("examen"); document.title = "Examen · GWENA";
   } else {
@@ -12907,8 +13200,8 @@ function startApp() {
   document.body.classList.add("app-on"); applyColors();
   if (DA2) setupDA2();
   if (PARENT) { setupParent(); refreshKidCols(); setTimeout(function () { if (!document.querySelector(".tuto")) showRecap(false); }, 1500); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") showRecap(false); }); }
-  pullNow(true).then(function (r) { if (window.GWENA_DA !== 2 && designPref() && (designPref() === 2) !== DA2) { rawSet("brevet:da", designPref()); location.reload(); } setTimeout(ensureSetup, 800); return r; }, function () { setTimeout(ensureSetup, 800); }).then(function (changed) { if (changed) { reloadState(); var h = location.hash; if (!/^#?(quiz|flashcards|defi)/.test(h) || !document.querySelector(".df-body, .opt, .fc")) route(); } });
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushNow(true); else pullNow().then(function (ch) { if (ch) { reloadState(); if (!document.querySelector(".df-body, .opt.is-right, .fc")) route(); } }); });
+  pullNow(true).then(function (r) { if (window.GWENA_DA !== 2 && designPref() && (designPref() === 2) !== DA2) { rawSet("brevet:da", designPref()); location.reload(); } setTimeout(ensureSetup, 800); return r; }, function () { setTimeout(ensureSetup, 800); }).then(function (changed) { if (changed) { reloadState(); var h = location.hash; if (!/^#?(quiz|flashcards|defi)/.test(h) || !document.querySelector(".df-body, .opt, .fc")) if (!document.querySelector(".dic-run")) route(); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushNow(true); else pullNow().then(function (ch) { if (ch) { reloadState(); if (!document.querySelector(".df-body, .opt.is-right, .fc, .dic-run")) route(); } }); });
   window.addEventListener("online", function () { pushNow(); });
   setTimeout(refreshPush, 2500);
   if (PAY) startPay();
