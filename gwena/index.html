@@ -1792,7 +1792,8 @@ body.defi-mode .fab-bar,body.wk-open .fab-bar,body.locked .fab-bar,body.d2-nav-o
 .da2 .duo .d2-count{min-height:84px;padding:12px 22px;gap:10px}
 .da2 .duo .d2-count .d2-t{font-size:clamp(28px,8.6vw,38px)}
 .da2 .duo .d2-count .d2-n{font-size:11px;line-height:1.25;text-align:right;letter-spacing:.03em}
-.da2 .cont{border-radius:42px;padding:10px 20px}
+.da2 .duo .d2-count,.da2 .cont{border-radius:24px}
+.da2 .cont{padding:10px 18px}
 .da2 .et{border-color:#333}
 .da2 .et.on{border-color:var(--sub)}
 .da2 .et-plus .tab{border:2px solid #333;border-radius:999px;background:none}
@@ -10291,17 +10292,17 @@ function chapPct(c) {
   if (!cs.length) return 0; /* chapitre à débloquer (version payante) */
   return Math.round(k / cs.length * 50 + (scores[c.id] || 0) / 2);
 }
-/* ---------- chapitre en 3 étapes et bouton « Continuer » (30/12/2026) ----------
-   ETAPES = false remet les 6 onglets d'avant ; PAQUETS = 0 remet les flashcards d'avant (toutes les cartes à la suite).
+/* ---------- bouton « Continuer », et deux essais refusés par Corentin le 30/12/2026 : chapitre en 3 étapes, flashcards par 10 ----------
+   ETAPES = false : les 6 onglets ; PAQUETS = 0 : toutes les cartes à la suite. (true et 10 remettraient les essais.)
    data.lu[chapitre] = résumé lu, data.trav[chapitre] = dernière fois que l'élève y a vraiment travaillé (dates). */
-var ETAPES = true, PAQUETS = 10;
+var ETAPES = false, PAQUETS = 0;
 function noteChap(k, id) { var o = Object.assign({}, store.get(k, {})); o[id] = Date.now(); store.set(k, o); }
 function nbSues(c) { return cardsOf(c).filter(function (x) { return known[x.id] === 1; }).length; }
-function etapes(c) { var q = scores[c.id] != null; return [{ id: "resume", ok: q || !!store.get("lu", {})[c.id] }, { id: "flashcards", ok: nbSues(c) >= c.cards.length }, { id: "quiz", ok: q }]; }
+function etapes(c) { var q = scores[c.id] != null; return [{ id: "resume", ok: q || !!store.get("lu", {})[c.id] || (!ETAPES && !!store.get("trav", {})[c.id]) }, { id: "flashcards", ok: nbSues(c) >= c.cards.length }, { id: "quiz", ok: q }]; }
 function resteEtape(c) { return etapes(c).filter(function (e) { return !e.ok; })[0] || null; }
 /* le dernier chapitre commencé depuis moins de 3 semaines et pas fini ; sinon rien */
 function aFinir() {
-  if (!ETAPES || PARENT) return null;
+  if (PARENT) return null;
   var T = store.get("trav", {}), lim = Date.now() - 21 * 864e5;
   return CH.filter(function (c) { return !c.locked && T[c.id] > lim && resteEtape(c); }).sort(function (a, b) { return T[b.id] - T[a.id]; })[0] || null;
 }
@@ -12667,11 +12668,11 @@ function tutoSteps() {
     { t: "Bienvenue" + (USER ? ", " + esc(USER.name) : "") + " !", d: "GWENA regroupe tout le programme de 3e : <b>52 chapitres</b> dans les 6 matières de l’examen. Voici un tour rapide en " + (defiLocked() ? "4 parties : <b>réviser un chapitre</b>" : "5 parties : <b>réviser un chapitre</b>, <b>le défi du jour</b>") + ", <b>l’examen</b>, <b>ton compte</b> et <b>ton téléphone</b>.", v: tiles },
     { k: "📚 Réviser un chapitre", t: "Choisis une matière, puis un chapitre", d: "Sur l’accueil, touche une case de couleur. Les chapitres s’affichent dans l’ordre du programme, avec une barre qui montre ta progression.",
       v: '<div class="tv-list"><span style="--sub:var(--hg)"><b>01</b> La Première Guerre mondiale<i></i></span><span style="--sub:var(--hg)"><b>02</b> Démocraties et totalitarismes<i style="width:40%"></i></span><span style="--sub:var(--hg)"><b>03</b> La Seconde Guerre mondiale<i style="width:15%"></i></span></div>' },
-    { k: "📚 Réviser un chapitre", s: 25, t: "Un chapitre en 3 étapes", d: "Suis l’ordre, chaque étape faite est cochée. Le <b>cours complet</b>, la <b>carte mentale</b> et les <b>schémas</b> sont juste en dessous. Un chapitre pas fini ? Le bouton <b>Continuer</b> de l’accueil t’y ramène.",
-      v: '<div class="tv-tabs" style="grid-template-columns:1fr">' + [["✓ Résumé", "L’essentiel en quelques points"], ["2 Cartes", "Les flashcards du chapitre, 10 par 10"], ["3 Quiz", "Une série de 15 questions corrigées"]].map(function (x, i) { return '<div class="tv-tab' + (i === 1 ? " on" : "") + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("") + '</div>' },
+    { k: "📚 Réviser un chapitre", t: "Les 6 onglets d’un chapitre", d: "Un chapitre commencé mais pas fini ? Le bouton <b>Continuer</b> de l’accueil t’y ramène.",
+      v: '<div class="tv-tabs">' + [["Résumé", "L’essentiel en quelques points"], ["Cours", "Le cours complet, avec exemples corrigés et pièges"], ["Carte", "La carte mentale du chapitre, et son jeu"], ["Schémas", "Photos et schémas, à agrandir d’un toucher"], ["Flash", "Les flashcards du chapitre"], ["Quiz", "Une série de 15 questions corrigées"]].map(function (x, i) { return '<div class="tv-tab' + (i === 1 ? " on" : "") + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("") + '</div>' },
     { k: "📚 Réviser un chapitre", t: "Les mots qui s’ouvrent", d: "Dans les cours, certains mots sont spéciaux : touche-les pour en savoir plus. Chaque définition que tu regardes s’ajoute à ton <b>carnet de mots</b> (dans ton menu), à réviser comme des flashcards.",
       v: '<div class="tv-words"><p>En 1916, la bataille de <span class="wk">Verdun</span> devient le symbole de la guerre d’<span class="dk">usure</span>.</p><ul><li><span class="wk">Bleu</span> : une photo ou une illustration</li><li><span class="dk">Pointillés</span> : la définition du mot</li><li><b>Appui long</b> sur n’importe quel mot (double-clic sur ordinateur) : le dictionnaire</li></ul></div>' },
-    { k: "📚 Réviser un chapitre", s: 25, t: "Les flashcards", d: "Elles arrivent par <b>paquets de 10</b>. Lis la question, réponds dans ta tête, puis <b>touche la carte</b> pour la retourner. <b>Glisse-la à droite</b> si tu savais, <b>à gauche</b> pour la revoir. Une carte que tu sais <b>revient quelques jours plus tard</b>, pour ne pas l’oublier. Tes erreurs de quiz aussi.",
+    { k: "📚 Réviser un chapitre", s: 24, t: "Les flashcards", d: "Lis la question, réponds dans ta tête, puis <b>touche la carte</b> pour la retourner. <b>Glisse-la à droite</b> si tu savais, <b>à gauche</b> pour la revoir. Une carte que tu sais <b>revient quelques jours plus tard</b>, pour ne pas l’oublier. Tes erreurs de quiz aussi.",
       v: '<div class="tv-fc"><span class="tv-arrow tv-l">← À revoir</span><div class="tv-card"><small>QUESTION</small><b>Quelle est la date de l’armistice de 1918 ?</b></div><span class="tv-arrow tv-r">Je sais →</span></div>' },
     { k: "📚 Réviser un chapitre", t: "Les quiz", d: "Dans un chapitre, une série de 15 questions. Dans l’onglet Quiz : séries de 10 ou 20, mode <b>Vrai ou faux</b>, et <b>Mes erreurs</b> pour retravailler ce que tu as raté. Chaque réponse est expliquée. Une erreur dans une question ? Touche <b>« Signaler une erreur »</b>.",
       v: '<div class="tv-quiz"><b>Qui commet le génocide des Arméniens ?</b><span class="ok"><i>A</i> L’Empire ottoman</span><span><i>B</i> L’Allemagne</span><span><i>C</i> La Russie</span></div>' },
