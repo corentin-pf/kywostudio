@@ -11964,7 +11964,7 @@ function showPay() {
   function draw(kids) {
     var ouverte = OFFRE && OFFRE.ouverte, total = function (k) { return CH.reduce(function (a, c) { return a + (c.locked ? c.nb[k] : 0); }, 0); };
     ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Accès complet"><div class="rc-top"><span class="rc-k">🔓 Accès complet</span><button type="button" class="rc-x" data-py="close" aria-label="Fermer">✕</button></div>' +
-      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus ' + (PARENT ? "et le brevet blanc" : "dans les 6 matières") + '</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li>' + (PARENT ? "" : '<li>Défi, brevet blanc, calculs et dictées</li>') + '<li>Comptes parents et nouveautés compris</li></ul>' +
+      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus ' + (PARENT ? "et le brevet blanc" : "dans les 6 matières") + '</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li>' + (PARENT ? "" : '<li>Défi du jour, brevet blanc et dictées</li>') + '<li>Comptes parents et nouveautés compris</li></ul>' +
       '<p class="pay-evo">💬 <b>GWENA évolue avec vos retours.</b> Une idée, une erreur ? Corentin, son créateur, répond à chaque message.</p>' +
       '<div class="pay-prix"><b>' + payPrix() + '</b><span>par élève, une seule fois, sans abonnement<br>Accès jusqu’au ' + payFin() + '</span></div>' +
       (!OFFRE ? '<p class="nt-lead">Connecte-toi à internet pour ouvrir la page de paiement.</p>'
@@ -12679,8 +12679,8 @@ function tutoSteps() {
       v: '<div class="tv-defi"><div class="tv-defi-top"><span class="tv-fl">🔥</span><b>3</b><span>jours de suite</span></div><div class="tv-defi-wk">' + WD.map(function (l, k) { return '<span><small>' + l + '</small><i>' + (k < 3 ? "🔥" : "") + '</i></span>'; }).join("") + '</div><span class="tv-defi-btn">Commencer le défi du jour</span></div>' },
     { k: "🔥 Chaque jour", s: 9, t: "Tes rappels 🔔", d: "Choisis <b>l’heure de tes 2 rappels</b> (par exemple 8 h et 18 h) : tu reçois une notification à ces heures-là, seulement si ton défi du jour n’est pas fait. Tu peux les changer à tout moment dans le rond avec ton initiale. Sur iPhone, installe d’abord l’appli sur l’écran d’accueil (voir plus loin).",
       v: '<div class="tv-notif"><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>🔥 12 jours de suite !</b><span>C’est l’heure du défi du jour pour garder ta flamme allumée.</span></div><small>15:00</small></div><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>⏰ Plus que quelques heures !</b><span>Ta série de 12 jours s’éteint à minuit.</span></div><small>19:00</small></div></div>' },
-    { k: "🎓 L’examen", s: 25, t: "3 entraînements pour le jour J", d: "Dans la page <b>Examen</b> : le <b>brevet blanc</b> te donne une note sur 20 par matière, les <b>automatismes</b> t’entraînent au calcul sans calculatrice, et la <b>dictée</b> est lue par une voix ou par quelqu’un." + (defiLocked() ? " La première dictée est ouverte à tous." : ""),
-      v: '<div class="tv-list">' + [["#EAF51C", "#000", "Brevet blanc", "4 épreuves"], [col("ma"), ink("ma"), "Automatismes", "7 calculs"], [col("fr"), ink("fr"), "Dictées", "8 textes"]].map(function (x, k) { return '<span class="tv-bb" style="background:' + x[0] + ';color:' + x[1] + '">' + x[2] + '<b>' + (k < 2 && defiLocked() ? "🔒" : x[3]) + '</b></span>'; }).join("") + '</div>' },
+    { k: "🎓 L’examen", s: 25, t: "3 entraînements pour le jour J", d: "Dans la page <b>Examen</b> : le <b>brevet blanc</b> te donne une note sur 20 par matière, les <b>automatismes</b> t’entraînent au calcul sans calculatrice, et la <b>dictée</b> est lue par une voix ou par quelqu’un." + (defiLocked() ? " Les automatismes et la première dictée sont ouverts à tous." : ""),
+      v: '<div class="tv-list">' + [["#EAF51C", "#000", "Brevet blanc", "4 épreuves"], [col("ma"), ink("ma"), "Automatismes", "7 calculs"], [col("fr"), ink("fr"), "Dictées", "8 textes"]].map(function (x, k) { return '<span class="tv-bb" style="background:' + x[0] + ';color:' + x[1] + '">' + x[2] + '<b>' + (!k && defiLocked() ? "🔒" : x[3]) + '</b></span>'; }).join("") + '</div>' },
     { k: "👤 Ton compte", s: 7, t: "Un parent peut te suivre 👨‍👩‍👧", d: "Dans le rond avec ton initiale, touche <b>« Inviter un parent »</b> : un code s’affiche. Ton parent le tape dans son compte GWENA pour voir tes séries et tes progrès, <b>sans rien pouvoir modifier</b>. Tu peux le retirer quand tu veux.",
       v: '<div class="tv-code"><small>Code à donner à ton parent</small><b>K7P 2QX</b><span>Valable 24 h, une seule fois</span></div>' },
     { k: "👤 Ton compte", s: 11, t: "Choisis ton design 🎨", d: "Deux designs au choix, avec exactement les mêmes fonctions : <b>clair et classique</b> ou <b>noir et couleurs vives</b>. Change quand tu veux dans ton menu (rond avec ton initiale) → <b>Personnaliser</b>.",
@@ -12692,7 +12692,7 @@ function tutoSteps() {
       v: installHtml() },
     { k: "📱 Sur ton téléphone", s: 17, t: "Même sans réseau", d: "Une fois ouverte avec internet, GWENA marche aussi <b>hors connexion</b> : cours, flashcards" + (defiLocked() ? " et quiz" : ", quiz et défi du jour") + ". Ta progression est gardée sur ton téléphone et envoyée dès que le réseau revient.",
       v: '<div class="tv-off"><span class="off-bar is-off"><b>Hors connexion</b><span>Tu peux réviser : ta progression sera envoyée au retour du réseau.</span></span></div>' },
-  ].filter(function (x) { return !defiLocked() || x.k !== "🔥 Chaque jour"; }).concat(PAY && nbLocked() ? [{ k: "🔓 Accès complet", t: "Les chapitres avec un cadenas", d: "Le premier chapitre de chaque matière est ouvert à tous. Les autres, le <b>défi du jour</b>, le <b>brevet blanc</b> et les <b>automatismes</b>, marqués 🔒, s’ouvrent avec l’accès complet, payé une seule fois par un adulte. Tout est expliqué dans ton menu → <b>Accès complet</b>.",
+  ].filter(function (x) { return !defiLocked() || x.k !== "🔥 Chaque jour"; }).concat(PAY && nbLocked() ? [{ k: "🔓 Accès complet", t: "Les chapitres avec un cadenas", d: "Le premier chapitre de chaque matière est ouvert à tous. Les autres, le <b>défi du jour</b> et le <b>brevet blanc</b>, marqués 🔒, s’ouvrent avec l’accès complet, payé une seule fois par un adulte. Tout est expliqué dans ton menu → <b>Accès complet</b>.",
       v: '<div class="tv-go">🔓</div>' }] : [], [tutoEnd()]);
 }
 /* dernière étape du tutoriel : mot de bienvenue signé, avec les confettis du défi du jour */
@@ -13352,12 +13352,7 @@ var AUTO = window.BREVET_AUTO, AU_N = 7, AU_MIN = 4, auT = null;
 function autoCard() {
   if (PARENT) return "";
   var inn = function (s, d) { return '<span><b>Automatismes</b><small>' + s + '</small></span><i>' + d + '</i>'; }, st = '<section class="wrap" style="--sub:' + col("ma") + ';--ink:' + ink("ma") + '">', best = +store.get("autoBest", 0);
-  return st + (defiLocked() ? '<button type="button" class="dic-card" data-pay>' + inn("Avec l’accès complet", "🔒") + '</button>' : '<a class="dic-card" href="#automatismes">' + inn(AU_N + " calculs en " + AU_MIN + " min, sans calculatrice", best ? best + "<small>/" + AU_N + "</small>" : "→") + '</a>') + '</section>';
-}
-function viewAutoLocked() {
-  return '<section class="wrap pay-ch"><nav class="crumb"><a href="#examen">← Examen</a></nav><h2>🔒 Les automatismes font partie de l’accès complet</h2>' +
-    '<ul class="pay-l"><li>' + AU_N + ' calculs rapides en ' + AU_MIN + ' minutes, sans calculatrice</li><li>Des calculs différents à chaque série</li><li>Chaque réponse est expliquée</li></ul>' +
-    '<div class="pay-btns"><button type="button" class="btn btn-fill" data-pay>Voir l’accès complet</button><a class="btn" href="#quiz-ma">Faire un quiz gratuit</a></div></section>';
+  return st + '<a class="dic-card" href="#automatismes">' + inn(AU_N + " calculs en " + AU_MIN + " min, sans calculatrice", best ? best + "<small>/" + AU_N + "</small>" : "→") + '</a></section>';
 }
 function mountAuto(root) {
   var Q = [], R = [], i = 0, t = "", fait = false, reste = 0, avant = 0;
@@ -13519,7 +13514,7 @@ function route() {
     else app.innerHTML = viewBB();
   } else if (h === "automatismes") {
     app.style.setProperty("--sub", col("ma")); app.style.setProperty("--ink", ink("ma")); setNav("examen"); document.title = "Automatismes · GWENA";
-    if (defiLocked()) app.innerHTML = viewAutoLocked(); else { app.innerHTML = '<section class="wrap dic-p" id="auto"></section>'; mountAuto(document.getElementById("auto")); }
+    app.innerHTML = '<section class="wrap dic-p" id="auto"></section>'; mountAuto(document.getElementById("auto"));
   } else if (/^dictee(-|$)/.test(h)) {
     var dd = DIC.filter(function (x) { return x.id === parts[1] && !x.locked; })[0];
     app.style.setProperty("--sub", col("fr")); app.style.setProperty("--ink", ink("fr")); setNav("examen"); document.title = "Dictées · GWENA";
