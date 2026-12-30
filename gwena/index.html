@@ -782,19 +782,22 @@ mark{background:color-mix(in srgb, #ffd60a 55%, transparent);color:inherit;borde
 .defi-ok{display:flex;flex-direction:column;gap:2px;text-align:center}
 .defi-ok b{color:#009A3B;font-size:16px}
 .defi-ok span{font-size:13px;color:var(--mute)}
-/* compte à rebours */
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 4px}
-.cd span{background:var(--fg);color:var(--bg);border-radius:12px;padding:10px 4px 7px;display:flex;flex-direction:column;align-items:center;line-height:1}
-.cd b{font-size:30px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;display:inline-block}
-.cd b.tk{animation:tick .35s ease}
-@keyframes tick{0%{transform:translateY(-35%);opacity:.2}100%{transform:none;opacity:1}}
-.cd small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin-top:5px}
-@media (max-width:760px){
-  .count{display:flex;flex-direction:column;gap:4px;align-items:stretch}
-  .count-l,.count-s{align-self:auto}
-  .count-bar{margin-top:10px}
-  .cd b{font-size:28px}
-}
+/* compte à rebours : un seul nombre, le même partout */
+.count.count-j{display:flex;flex-direction:row;align-items:center;gap:18px;padding:18px 20px}
+.count-j b{font-size:44px;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap}
+.count-j > span{display:flex;flex-direction:column;gap:2px;min-width:0}
+/* page Examen : parties repliées */
+.ex-l{display:flex;flex-direction:column;gap:10px;padding-top:22px;padding-bottom:40px}
+.ex-f{border:var(--bw) solid var(--fg);border-radius:var(--r-lg);overflow:hidden}
+.ex-f summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 20px}
+.ex-f summary::-webkit-details-marker{display:none}
+.ex-f summary span{flex:1;min-width:0}
+.ex-f summary b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.ex-f summary small{font-size:14px;color:var(--mute)}
+.ex-f summary::after{content:"";width:10px;height:10px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;flex:none}
+.ex-f[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.ex-f > :not(summary){margin-left:16px;margin-right:16px;margin-bottom:16px}
+.qz-rv{font-weight:700}
 /* page du défi */
 body.defi-mode .tabbar,body.defi-mode footer{display:none}
 .defi-page{padding-block:10px 40px;max-width:640px}
@@ -1626,6 +1629,9 @@ body.defi-mode .fab-bar,body.wk-open .fab-bar,body.locked .fab-bar,body.d2-nav-o
 .da2 .rc-card,.da2 .wk-sheet,.da2 .tuto-card{background:#0e0e10}
 .da2 .rc-kid{border-color:#333}
 .da2 .day,.da2 .ev{border-color:#333}
+.da2 .ex-f{border:0;background:var(--soft)}
+.da2 .ex-f summary{min-height:78px;padding:14px 26px}
+.da2 .ex-f summary b{font-size:24px;text-transform:uppercase;letter-spacing:-.04em}
 
 /* connexion */
 .da2 .auth h1{font-size:clamp(40px,12vw,64px);letter-spacing:-.05em;line-height:.92;text-transform:uppercase}
@@ -2037,7 +2043,7 @@ BREVET.fr = [
     ["Trois connecteurs d’opposition ?", "Cependant, en revanche, pourtant."]
   ],
   quiz: [
-    ["Que trouve-t-on dans une introduction de réflexion ?", ["amorce, question reformulée, annonce du plan", "le bilan de la réflexion", "un premier exemple développé", "la réponse finale"], "Le bilan va dans la conclusion. L’introduction présente le sujet et le plan."],
+    ["Que trouve-t-on dans une introduction de réflexion ?", ["amorce, question reformulée, annonce du plan", "bilan de la réflexion, réponse finale, ouverture", "premier argument, exemple développé, bilan", "citations, exemples personnels, réponse finale"], "Le bilan va dans la conclusion. L’introduction présente le sujet et le plan."],
     ["L’événement qui rompt l’équilibre du début s’appelle…", ["l’élément déclencheur", "le dénouement", "la péripétie", "la situation finale"], "Il lance l’action du récit."],
     ["Quel connecteur introduit une conséquence ?", ["ainsi", "cependant", "d’abord", "en revanche"], "« Ainsi », « donc », « c’est pourquoi » introduisent une conséquence."]
   ]
@@ -2076,7 +2082,7 @@ BREVET.ma = [
   ],
   quiz: [
     ["Triangle rectangle en A, AB = 6 et AC = 8. BC = ?", ["10", "14", "48", "√14"], "BC² = 36 + 64 = 100, donc BC = 10."],
-    ["Un triangle de côtés 5, 7 et 9 est-il rectangle ?", ["Non, car 9² = 81 et 5² + 7² = 74", "Oui, car 5 + 7 > 9", "Oui, car 81 = 74", "On ne peut pas savoir"], "Les deux résultats sont différents : d’après la contraposée, le triangle n’est pas rectangle."],
+    ["Un triangle de côtés 5, 7 et 9 est-il rectangle ?", ["Non, car 9² = 81 et 5² + 7² = 74", "Oui, car 5 + 7 est plus grand que 9", "Oui, car 9² = 81 et 5² + 7² = 81", "On ne peut pas le savoir sans figure"], "Les deux résultats sont différents : d’après la contraposée, le triangle n’est pas rectangle."],
     ["L’hypoténuse est…", ["le côté opposé à l’angle droit", "le plus petit côté", "un côté de l’angle droit", "la hauteur du triangle"], "Elle fait face à l’angle droit et c’est le plus long côté."],
     ["Triangle rectangle en A, BC = 10 et AB = 6. AC = ?", ["8", "4", "√136", "16"], "AC² = 100 − 36 = 64, donc AC = 8."]
   ]
@@ -2438,7 +2444,7 @@ BREVET.hg = [
     ["Que sont les lois de Nuremberg ?", "Lois antisémites de 1935 qui excluent les Juifs de la citoyenneté allemande."]
   ],
   quiz: [
-    ["Lequel n’est PAS un trait d’un régime totalitaire ?", ["des élections libres", "un parti unique", "la propagande", "la terreur"], "Les élections libres caractérisent une démocratie."],
+    ["Lequel n’est PAS un trait d’un régime totalitaire ?", ["des élections libres", "un parti unique au pouvoir", "une propagande omniprésente", "une police politique"], "Les élections libres caractérisent une démocratie."],
     ["Qui dirige le Front populaire en 1936 ?", ["Léon Blum", "Charles de Gaulle", "Philippe Pétain", "Jean Jaurès"], "Léon Blum devient président du Conseil en juin 1936."],
     ["La crise économique mondiale commence en…", ["1929", "1919", "1933", "1936"], "Elle débute avec le krach boursier de Wall Street en octobre 1929."]
   ]
@@ -2481,7 +2487,7 @@ BREVET.hg = [
   quiz: [
     ["Pourquoi parle-t-on de « guerre d’anéantissement » ?", ["on cherche à détruire l’ennemi, civils compris", "elle dure six ans", "elle se déroule sur tous les continents", "elle utilise des chars"], "L’objectif est la destruction totale de l’adversaire."],
     ["Quel événement fait entrer les États-Unis dans la guerre ?", ["l’attaque de Pearl Harbor", "l’invasion de la Pologne", "la bataille d’Angleterre", "Stalingrad"], "Le Japon attaque la base américaine de Pearl Harbor le 7 décembre 1941."],
-    ["Auschwitz-Birkenau était…", ["un camp de concentration et centre de mise à mort", "un camp de prisonniers de guerre", "une prison politique française", "un camp du goulag"], "C’est le plus grand centre de mise à mort nazi."],
+    ["Auschwitz-Birkenau était…", ["un camp de concentration et centre de mise à mort", "un camp de prisonniers de guerre anglais", "une prison politique du régime de Vichy", "un camp de travail du goulag soviétique"], "C’est le plus grand centre de mise à mort nazi."],
     ["Quelle organisation est créée en 1945 ?", ["l’ONU", "la SDN", "l’OTAN", "l’Union européenne"], "L’ONU remplace la SDN pour maintenir la paix."]
   ]
 },
@@ -2802,7 +2808,7 @@ BREVET.svt = [
   quiz: [
     ["La cellule-œuf contient…", ["46 chromosomes", "23 chromosomes", "92 chromosomes", "2 chromosomes"], "23 venant de l’ovule + 23 venant du spermatozoïde."],
     ["Vers quel jour du cycle a lieu l’ovulation ?", ["le 14e jour", "le 1er jour", "le 28e jour", "le 7e jour"], "Pour un cycle de 28 jours, l’ovulation se produit vers le 14e jour."],
-    ["Les vrais jumeaux sont identiques car…", ["ils proviennent de la même cellule-œuf", "ils sont nés le même jour", "ils ont la même mère", "leurs parents sont identiques"], "Une seule cellule-œuf s’est séparée en deux embryons."]
+    ["Les vrais jumeaux sont identiques car…", ["ils proviennent de la même cellule-œuf", "ils sont nés le même jour et au même endroit", "ils ont grandi dans le même utérus", "ils proviennent de deux ovules fécondés"], "Une seule cellule-œuf s’est séparée en deux embryons."]
   ]
 },
 {
@@ -2835,8 +2841,8 @@ BREVET.svt = [
     ["Comment classe-t-on le vivant ?", "Selon les attributs partagés, en groupes emboîtés."]
   ],
   quiz: [
-    ["La sélection naturelle favorise…", ["les individus les mieux adaptés à leur milieu", "les individus les plus gros", "toujours les mutations", "les espèces les plus anciennes"], "Ils survivent et se reproduisent davantage."],
-    ["Pour classer les êtres vivants, on utilise…", ["les attributs qu’ils partagent", "leur lieu de vie", "leur régime alimentaire", "leur taille"], "La classification repose sur la parenté, révélée par les caractères communs."],
+    ["La sélection naturelle favorise…", ["les individus les mieux adaptés à leur milieu", "les individus les plus gros et les plus forts", "les individus qui ont le plus de mutations", "les espèces les plus anciennes sur Terre"], "Ils survivent et se reproduisent davantage."],
+    ["Pour classer les êtres vivants, on utilise…", ["les attributs qu’ils partagent", "les milieux où ils vivent", "les aliments qu’ils mangent", "la taille qu’ils atteignent"], "La classification repose sur la parenté, révélée par les caractères communs."],
     ["Quand les dinosaures non aviens disparaissent-ils ?", ["il y a 66 millions d’années", "il y a 6 000 ans", "il y a 4,6 milliards d’années", "il y a 300 000 ans"], "Crise biologique de la fin du Crétacé."]
   ]
 },
@@ -2905,9 +2911,9 @@ BREVET.svt = [
     ["Combien d’heures de sommeil pour un ado ?", "8 à 10 heures par nuit."]
   ],
   quiz: [
-    ["Quel ordre est correct ?", ["récepteur → nerf sensitif → centre nerveux → nerf moteur → muscle", "muscle → nerf moteur → récepteur → cerveau", "cerveau → récepteur → muscle → nerf", "nerf sensitif → muscle → cerveau"], "Le message va du récepteur vers le centre nerveux, puis vers l’effecteur."],
+    ["Quel ordre est correct ?", ["récepteur → nerf sensitif → centre nerveux → nerf moteur → muscle", "muscle → nerf moteur → centre nerveux → nerf sensitif → récepteur", "centre nerveux → récepteur → nerf moteur → nerf sensitif → muscle", "récepteur → nerf moteur → centre nerveux → nerf sensitif → muscle"], "Le message va du récepteur vers le centre nerveux, puis vers l’effecteur."],
     ["Au niveau des synapses, le message est…", ["chimique", "électrique", "lumineux", "sonore"], "Des neurotransmetteurs sont libérés entre les neurones."],
-    ["Un réflexe est commandé par…", ["la moelle épinière", "le cœur", "l’estomac", "les poumons"], "La réponse est automatique, sans décision consciente."]
+    ["Un réflexe est commandé par…", ["la moelle épinière", "le muscle du cœur", "la paroi de l’estomac", "les nerfs de l’œil"], "La réponse est automatique, sans décision consciente."]
   ]
 },
 {
@@ -2943,7 +2949,7 @@ BREVET.svt = [
   quiz: [
     ["Un volcan à lave visqueuse et nuées ardentes est…", ["explosif", "effusif", "éteint", "sous-marin"], "La lave visqueuse bloque les gaz, qui s’échappent violemment."],
     ["L’Himalaya s’est formé par…", ["collision", "divergence", "subduction océanique", "érosion"], "La plaque indienne percute la plaque eurasiatique."],
-    ["Un séisme dans un désert inhabité représente…", ["un aléa sans grand risque", "un risque majeur", "aucun aléa", "un enjeu important"], "Sans enjeux humains, le risque est faible."]
+    ["Un séisme dans un désert inhabité représente…", ["un aléa sans grand risque", "un risque sismique majeur", "un enjeu sans aucun aléa", "un enjeu très important"], "Sans enjeux humains, le risque est faible."]
   ]
 },
 {
@@ -3046,7 +3052,7 @@ BREVET.pc = [
   ],
   quiz: [
     ["Une solution de pH 3 est…", ["acide", "neutre", "basique", "pure"], "pH inférieur à 7 : acide."],
-    ["Quel test met en évidence l’eau ?", ["le sulfate de cuivre anhydre qui bleuit", "l’eau de chaux qui se trouble", "une détonation", "une bûchette qui se rallume"], "Le sulfate de cuivre anhydre blanc devient bleu au contact de l’eau."],
+    ["Quel test met en évidence l’eau ?", ["le sulfate de cuivre anhydre qui bleuit", "l’eau de chaux qui se trouble", "la bûchette incandescente qui se rallume", "la petite détonation près d’une flamme"], "Le sulfate de cuivre anhydre blanc devient bleu au contact de l’eau."],
     ["On dilue une solution de pH 2. Son pH…", ["augmente vers 7", "diminue vers 0", "reste à 2", "dépasse 7"], "La dilution rapproche le pH de 7."],
     ["Équation équilibrée de la combustion du méthane ?", ["CH₄ + 2 O₂ → CO₂ + 2 H₂O", "CH₄ + O₂ → CO₂ + H₂O", "CH₄ → C + H₄", "CH₄ + O₂ → CO₂ + 2 H₂O"], "4 atomes d’oxygène, 4 d’hydrogène et 1 de carbone de chaque côté."]
   ]
@@ -3259,7 +3265,7 @@ BREVET.te = [
   quiz: [
     ["Dans un cahier des charges, « au moins 60 °C après 12 h » est…", ["un niveau", "une fonction", "un besoin", "un matériau"], "Le niveau chiffre le critère à atteindre."],
     ["La bête à cornes sert à…", ["exprimer le besoin", "programmer un robot", "choisir un matériau", "calculer un coût"], "Elle formalise le besoin auquel répond l’objet."],
-    ["Pour un vélo, « sur quoi agit-il ? »", ["sur l’utilisateur (il le déplace)", "sur la route", "sur le guidon", "sur l’énergie"], "Le vélo agit sur l’utilisateur en le déplaçant."]
+    ["Pour un vélo, « sur quoi agit-il ? »", ["sur l’utilisateur (il le déplace)", "sur la route (elle s’use)", "sur le guidon (on le tourne)", "sur la chaîne (elle tourne)"], "Le vélo agit sur l’utilisateur en le déplaçant."]
   ]
 },
 {
@@ -3298,7 +3304,7 @@ BREVET.te = [
   quiz: [
     ["Un détecteur de mouvement réalise la fonction…", ["acquérir", "traiter", "convertir", "transmettre"], "Il capte une information sur l’environnement."],
     ["Un moteur électrique réalise la fonction…", ["convertir", "acquérir", "distribuer", "communiquer"], "Il convertit l’énergie électrique en énergie mécanique."],
-    ["Quel élément « traite » l’information ?", ["le microcontrôleur", "la batterie", "la courroie", "le bouton"], "La carte programmable exécute le programme."]
+    ["Quel élément « traite » l’information ?", ["le microcontrôleur", "la batterie", "la courroie crantée", "le bouton-poussoir"], "La carte programmable exécute le programme."]
   ]
 },
 {
@@ -3332,7 +3338,7 @@ BREVET.te = [
   ],
   quiz: [
     ["« mettre x à 2 », puis « répéter 3 fois : ajouter 2 à x ». Valeur finale de x ?", ["8", "6", "5", "2"], "2 + 2 + 2 + 2 = 8."],
-    ["Quelle instruction est une condition ?", ["si touche espace pressée alors", "répéter 10 fois", "avancer de 10 pas", "mettre score à 0"], "Une condition teste si quelque chose est vrai."],
+    ["Quelle instruction est une condition ?", ["si touche espace pressée alors", "répéter 10 fois avancer de 10", "quand le drapeau vert est cliqué", "mettre la variable score à 0"], "Une condition teste si quelque chose est vrai."],
     ["Pour qu’un lutin avance sans jamais s’arrêter, on utilise…", ["répéter indéfiniment", "si… alors", "une variable", "attendre 1 seconde"], "La boucle infinie répète sans fin."]
   ]
 },
@@ -3434,8 +3440,8 @@ BREVET.te = [
     ["En quelle année est inventé le téléphone ?", "En 1876."]
   ],
   quiz: [
-    ["Une innovation est…", ["une invention mise sur le marché et adoptée", "une idée jamais réalisée", "un objet ancien", "un brevet refusé"], "Elle se diffuse auprès des utilisateurs."],
-    ["Qu’est-ce qui a permis la miniaturisation des téléphones ?", ["les progrès de l’électronique", "le bois", "la machine à vapeur", "le télégraphe"], "Composants plus petits et batteries plus performantes."],
+    ["Une innovation est…", ["une invention mise sur le marché et adoptée", "une idée originale jamais fabriquée", "un objet ancien exposé dans un musée", "un brevet refusé par l’INPI"], "Elle se diffuse auprès des utilisateurs."],
+    ["Qu’est-ce qui a permis la miniaturisation des téléphones ?", ["les progrès de l’électronique", "l’utilisation du bois", "la machine à vapeur", "l’arrivée du télégraphe"], "Composants plus petits et batteries plus performantes."],
     ["Lampe à huile, ampoule à incandescence et LED forment…", ["une lignée d’objets", "une chaîne d’énergie", "un cahier des charges", "un réseau"], "Elles répondent au même besoin : éclairer."]
   ]
 }
@@ -3602,7 +3608,7 @@ ins("fr", "fr-redaction", {
   quiz: [
     ["« Fahrenheit 451 » de Bradbury est…", ["une dystopie", "une autobiographie", "une fable", "un recueil de poèmes"], "Une société où les livres sont brûlés."],
     ["Qui a écrit le poème « Liberté », diffusé pendant la Résistance ?", ["Paul Éluard", "Charles Baudelaire", "Jean de La Fontaine", "Jules Verne"], "Publié en 1942."],
-    ["Voltaire utilise le conte philosophique « Candide » pour…", ["dénoncer les travers de la société", "raconter sa propre vie", "décrire la nature", "imaginer le futur"], "Il critique l’optimisme naïf, la guerre, l’intolérance."],
+    ["Voltaire utilise le conte philosophique « Candide » pour…", ["dénoncer les travers de la société", "raconter sa propre vie d’écrivain", "décrire la beauté de la nature", "imaginer les machines du futur"], "Il critique l’optimisme naïf, la guerre, l’intolérance."],
     ["Un poème en prose n’a pas de vers.", ["Vrai", "Faux"], "Il garde images et rythme, mais s’écrit en paragraphes."],
     ["« Les Confessions » de Rousseau relèvent du thème…", ["se raconter, se représenter", "progrès et rêves scientifiques", "agir dans la cité", "visions poétiques"], "C’est une autobiographie fondatrice."]
   ]
@@ -3713,7 +3719,7 @@ ins("svt", "svt-terre", {
   quiz: [
     ["« Il pleuvra demain à Lyon » relève…", ["de la météo", "du climat", "de la tectonique", "de l’écologie"], "Prévision à court terme en un lieu précis."],
     ["Sans effet de serre naturel, la Terre serait…", ["beaucoup plus froide", "beaucoup plus chaude", "identique", "sans atmosphère"], "Environ −18 °C en moyenne, au lieu de +15 °C."],
-    ["Quelle action relève de l’adaptation ?", ["construire des digues contre la montée des eaux", "réduire l’usage de la voiture", "développer l’énergie solaire", "isoler les bâtiments"], "On se protège des conséquences déjà présentes."],
+    ["Quelle action relève de l’adaptation ?", ["construire des digues contre la montée des eaux", "remplacer la voiture par le vélo ou le train", "développer l’énergie solaire et éolienne", "isoler les bâtiments pour moins chauffer"], "On se protège des conséquences déjà présentes."],
     ["Quelle activité rejette du méthane ?", ["l’élevage de bovins", "l’énergie éolienne", "la marche à pied", "le recyclage du verre"], "La digestion des ruminants produit du méthane."],
     ["Le pétrole est une ressource renouvelable.", ["Faux", "Vrai"], "Il met des millions d’années à se former."]
   ]
@@ -3739,7 +3745,7 @@ BREVET_EXTRA = {
 ],
 "fr-narration": [
   ["Dans une autobiographie, le narrateur est…", ["l’auteur lui-même", "un personnage inventé", "toujours externe", "omniscient"], "Auteur = narrateur = personnage principal."],
-  ["Le registre fantastique repose sur…", ["l’hésitation entre explication rationnelle et surnaturelle", "l’exagération des exploits", "la moquerie", "l’expression des sentiments"], "Le lecteur hésite, comme le personnage."],
+  ["Le registre fantastique repose sur…", ["l’hésitation entre explication rationnelle et surnaturelle", "l’exagération des exploits d’un héros hors du commun", "la moquerie des défauts d’un personnage ridicule", "l’expression des sentiments personnels du poète"], "Le lecteur hésite, comme le personnage."],
   ["Un texte qui se moque d’un défaut de la société pour le critiquer est…", ["satirique", "lyrique", "épique", "tragique"], "La satire dénonce par la moquerie."]
 ],
 "fr-orthographe": [
@@ -3749,7 +3755,7 @@ BREVET_EXTRA = {
 ],
 "fr-redaction": [
   ["Dans un sujet de réflexion, chaque paragraphe contient…", ["une idée argumentée et illustrée", "plusieurs idées sans exemple", "seulement des exemples", "la conclusion"], "Un paragraphe = un argument + un exemple + une explication."],
-  ["La conclusion doit…", ["répondre clairement à la question posée", "annoncer le plan", "introduire un nouvel argument", "recopier l’introduction"], "Elle fait le bilan, éventuellement avec une ouverture."]
+  ["La conclusion doit…", ["répondre clairement à la question posée", "annoncer le plan du devoir", "introduire un nouvel argument", "recopier toute l’introduction"], "Elle fait le bilan, éventuellement avec une ouverture."]
 ],
 "ma-pythagore": [
   ["Une échelle de 5 m est posée contre un mur vertical, son pied à 3 m du mur. À quelle hauteur touche-t-elle le mur ?", ["4 m", "2 m", "√34 m", "8 m"], "h² = 5² − 3² = 16, donc h = 4 m."],
@@ -3797,11 +3803,11 @@ BREVET_EXTRA = {
 ],
 "hg-1gm": [
   ["Comment appelle-t-on les soldats français de 1914-1918 ?", ["les poilus", "les grognards", "les maquisards", "les sans-culottes"], "Surnom lié aux conditions de vie dans les tranchées."],
-  ["Où les femmes remplacent-elles souvent les hommes pendant la guerre ?", ["dans les usines et les champs", "dans les tranchées", "au gouvernement", "à l’état-major"], "Dans les usines d’armement, on les surnomme les « munitionnettes »."],
+  ["Où les femmes remplacent-elles souvent les hommes pendant la guerre ?", ["dans les usines et les champs", "dans les tranchées du front", "au gouvernement et au Parlement", "à l’état-major des armées"], "Dans les usines d’armement, on les surnomme les « munitionnettes »."],
   ["Quelle organisation internationale est créée en 1919 ?", ["la SDN", "l’ONU", "l’OTAN", "la CEE"], "La Société des Nations doit préserver la paix."]
 ],
 "hg-totalitarismes": [
-  ["Que sont les Jeunesses hitlériennes ?", ["une organisation d’embrigadement de la jeunesse", "un parti d’opposition", "un mouvement de résistance", "une école républicaine"], "Le régime nazi encadre les jeunes dès 10 ans."],
+  ["Que sont les Jeunesses hitlériennes ?", ["une organisation d’embrigadement de la jeunesse", "un parti d’opposition formé par des étudiants", "un mouvement de résistance au régime nazi", "un réseau d’écoles républicaines et laïques"], "Le régime nazi encadre les jeunes dès 10 ans."],
   ["La « Grande Terreur » de 1936-1938 a lieu…", ["en URSS sous Staline", "en Allemagne sous Hitler", "en Italie sous Mussolini", "en France sous Blum"], "Purges massives contre les opposants réels ou supposés."],
   ["En 1936, le Front populaire accorde deux semaines de congés payés.", ["Vrai", "Faux"], "Loi de juin 1936, votée juste après les accords de Matignon."]
 ],
@@ -3816,13 +3822,13 @@ BREVET_EXTRA = {
   ["La IVe République est mise en place en 1946.", ["Vrai", "Faux"], "Constitution adoptée par référendum en octobre 1946."]
 ],
 "hg-guerre-froide": [
-  ["Qu’est-ce que le plan Marshall ?", ["une aide économique américaine à l’Europe", "un plan militaire soviétique", "un traité de paix", "un mur entre deux blocs"], "Lancé en 1947 pour reconstruire l’Europe de l’Ouest."],
+  ["Qu’est-ce que le plan Marshall ?", ["une aide économique américaine à l’Europe", "une alliance militaire autour de l’URSS", "un traité de paix signé avec l’Allemagne", "un plan soviétique de construction d’un mur"], "Lancé en 1947 pour reconstruire l’Europe de l’Ouest."],
   ["La RDA appartient au bloc…", ["de l’Est", "de l’Ouest", "des non-alignés", "neutre"], "République démocratique allemande, communiste."],
-  ["Qui dirige l’URSS lors de la chute du mur de Berlin ?", ["Mikhaïl Gorbatchev", "Staline", "Lénine", "Khrouchtchev"], "Il engage des réformes à partir de 1985."]
+  ["Qui dirige l’URSS lors de la chute du mur de Berlin ?", ["Mikhaïl Gorbatchev", "Joseph Staline", "Vladimir Ilitch Lénine", "Nikita Khrouchtchev"], "Il engage des réformes à partir de 1985."]
 ],
 "hg-decolonisation": [
   ["Que signifie FLN ?", ["Front de libération nationale", "Force libre nationale", "Fédération de la liberté du Nord", "France libre nouvelle"], "Mouvement indépendantiste algérien."],
-  ["Le « tiers-monde » désigne…", ["les pays pauvres, souvent nouvellement indépendants", "les pays du bloc de l’Est", "les pays européens", "les grandes puissances"], "Expression d’Alfred Sauvy (1952)."],
+  ["Le « tiers-monde » désigne…", ["les pays pauvres, souvent nouvellement indépendants", "les pays communistes, alliés de l’Union soviétique", "les pays d’Europe de l’Ouest, alliés des États-Unis", "les grandes puissances, membres du Conseil de sécurité"], "Expression d’Alfred Sauvy (1952)."],
   ["La crise algérienne provoque la fin de la IVe République.", ["Vrai", "Faux"], "De Gaulle revient au pouvoir en 1958."]
 ],
 "hg-ve-republique": [
@@ -3831,19 +3837,19 @@ BREVET_EXTRA = {
   ["Les sénateurs sont élus au suffrage universel direct.", ["Faux", "Vrai"], "Ils sont élus par de grands électeurs : suffrage indirect."]
 ],
 "hg-territoires": [
-  ["Les néoruraux sont…", ["des citadins qui s’installent à la campagne", "des agriculteurs âgés", "des touristes", "des habitants des banlieues"], "Ils participent au renouveau de certains espaces ruraux."],
+  ["Les néoruraux sont…", ["des citadins qui s’installent à la campagne", "des agriculteurs qui prennent leur retraite", "des touristes qui visitent la campagne l’été", "des ruraux qui partent vivre en banlieue"], "Ils participent au renouveau de certains espaces ruraux."],
   ["Quelle région est spécialisée dans les grandes cultures céréalières ?", ["la Beauce", "la Côte d’Azur", "les Alpes", "la Guyane"], "Plaine du Bassin parisien."],
   ["Un espace de faible densité est forcément en déclin.", ["Faux", "Vrai"], "Certains attirent de nouveaux habitants et activités."]
 ],
 "hg-ue": [
   ["Combien de pays fondent la CECA en 1951 ?", ["6", "12", "27", "3"], "France, RFA, Italie, Belgique, Pays-Bas, Luxembourg."],
-  ["Le Brexit désigne…", ["la sortie du Royaume-Uni de l’UE", "l’entrée de la Croatie", "la création de l’euro", "l’espace Schengen"], "Effectif le 31 janvier 2020."],
+  ["Le Brexit désigne…", ["la sortie du Royaume-Uni de l’UE", "l’entrée de la Croatie dans l’UE", "la création de la monnaie unique", "la fin des contrôles aux frontières"], "Effectif le 31 janvier 2020."],
   ["En Guadeloupe et à La Réunion, on paie en euros.", ["Vrai", "Faux"], "Les DROM font partie de l’UE et de la zone euro."]
 ],
 "hg-emc": [
-  ["Que commémore le 14 juillet ?", ["la prise de la Bastille et la fête de la Fédération", "l’armistice de 1918", "la Libération de Paris", "la naissance de la Ve République"], "14 juillet 1789 et 14 juillet 1790."],
-  ["Le recensement à 16 ans est…", ["obligatoire pour les filles et les garçons", "facultatif", "réservé aux garçons", "réservé aux volontaires"], "Il permet de participer à la JDC et de s’inscrire aux examens."],
-  ["Une discrimination consiste à…", ["traiter quelqu’un moins bien en raison d’un critère interdit par la loi", "exprimer son opinion", "voter blanc", "adhérer à une association"], "Origine, sexe, handicap, religion… sont des critères interdits par la loi."]
+  ["Que commémore le 14 juillet ?", ["la prise de la Bastille et la fête de la Fédération", "l’armistice de 1918 et la fin de la Grande Guerre", "la Libération de Paris et la fin de l’Occupation", "la naissance de la Ve République en 1958"], "14 juillet 1789 et 14 juillet 1790."],
+  ["Le recensement à 16 ans est…", ["obligatoire pour les filles et les garçons", "facultatif pour les filles et les garçons", "obligatoire pour les garçons seulement", "réservé aux volontaires de l’armée"], "Il permet de participer à la JDC et de s’inscrire aux examens."],
+  ["Une discrimination consiste à…", ["traiter quelqu’un moins bien en raison d’un critère interdit par la loi", "critiquer l’opinion de quelqu’un au cours d’un débat public et organisé", "refuser de voter pour un candidat dont on ne partage pas les idées", "noter différemment deux élèves dont les copies sont de niveau différent"], "Origine, sexe, handicap, religion… sont des critères interdits par la loi."]
 ],
 "svt-genetique": [
   ["Une cellule de peau humaine contient…", ["46 chromosomes", "23 chromosomes", "92 chromosomes", "1 chromosome"], "23 paires."],
@@ -3856,7 +3862,7 @@ BREVET_EXTRA = {
   ["La pilule protège des IST.", ["Faux", "Vrai"], "Seul le préservatif protège des IST."]
 ],
 "svt-evolution": [
-  ["Chauve-souris et humain sont classés ensemble car…", ["ils ont des poils et des mamelles", "ils volent", "ils vivent la nuit", "ils mangent des insectes"], "Attributs communs des mammifères."],
+  ["Chauve-souris et humain sont classés ensemble car…", ["ils ont des poils et des mamelles", "ils volent grâce à leurs bras", "ils vivent surtout la nuit", "ils se nourrissent d’insectes"], "Attributs communs des mammifères."],
   ["Une mutation est…", ["aléatoire", "toujours bénéfique", "choisie par l’individu", "provoquée par la sélection naturelle"], "Elle apparaît par hasard ; le milieu sélectionne ensuite."],
   ["Les bactéries résistantes aux antibiotiques sont un exemple de…", ["sélection naturelle", "dérive des continents", "photosynthèse", "fécondation"], "Les antibiotiques éliminent les bactéries sensibles, les résistantes se multiplient."]
 ],
@@ -3872,7 +3878,7 @@ BREVET_EXTRA = {
 ],
 "svt-terre": [
   ["Les plaques lithosphériques se déplacent de…", ["quelques centimètres par an", "quelques kilomètres par an", "quelques mètres par jour", "elles sont immobiles"], "À peu près la vitesse de pousse des ongles."],
-  ["Le foyer d’un séisme est…", ["le point de rupture en profondeur", "le point à la surface", "le volcan le plus proche", "la zone détruite"], "L’épicentre est à la verticale du foyer, en surface."],
+  ["Le foyer d’un séisme est…", ["le point de rupture en profondeur", "le point situé en surface", "le volcan le plus proche", "la zone la plus détruite"], "L’épicentre est à la verticale du foyer, en surface."],
   ["La Montagne Pelée, en Martinique, est un volcan explosif.", ["Vrai", "Faux"], "Son éruption de 1902 a détruit la ville de Saint-Pierre."]
 ],
 "svt-nutrition": [
@@ -3893,10 +3899,10 @@ BREVET_EXTRA = {
 "pc-mouvement": [
   ["Une voiture roule à 90 km/h pendant 2 h 30. Distance ?", ["225 km", "180 km", "36 km", "92,5 km"], "d = 90 × 2,5 = 225 km."],
   ["Une balle lâchée sans vitesse a un mouvement…", ["rectiligne accéléré", "rectiligne uniforme", "circulaire uniforme", "ralenti"], "Sa vitesse augmente pendant la chute."],
-  ["Dans le référentiel géocentrique, la trajectoire de la Lune est…", ["presque circulaire", "rectiligne", "immobile", "en zigzag"], "La Lune tourne autour de la Terre."]
+  ["Dans le référentiel géocentrique, la trajectoire de la Lune est…", ["presque circulaire", "une droite", "en zigzag", "un point immobile"], "La Lune tourne autour de la Terre."]
 ],
 "pc-forces": [
-  ["Sur la Lune, le poids d’un astronaute est environ…", ["6 fois plus faible que sur Terre", "identique", "6 fois plus fort", "nul"], "g Lune ≈ 1,6 N/kg contre 9,8 N/kg sur Terre."],
+  ["Sur la Lune, le poids d’un astronaute est environ…", ["6 fois plus faible que sur Terre", "6 fois plus fort que sur Terre", "exactement le même que sur Terre", "nul, car il n’y a pas d’air"], "g Lune ≈ 1,6 N/kg contre 9,8 N/kg sur Terre."],
   ["Une force se représente par…", ["un segment fléché", "un point", "un cercle", "un nombre seul"], "Point d’application, direction, sens, valeur."],
   ["La masse d’un objet change quand il va sur Mars.", ["Faux", "Vrai"], "La masse est la même partout ; seul le poids change."]
 ],
@@ -3906,7 +3912,7 @@ BREVET_EXTRA = {
   ["Une pile convertit de l’énergie…", ["chimique en électrique", "électrique en chimique", "lumineuse en électrique", "thermique en nucléaire"], "Une batterie qui se recharge fait l’inverse."]
 ],
 "pc-electricite": [
-  ["Dans un circuit en dérivation, si une lampe grille…", ["les autres continuent de briller", "tout s’éteint", "le courant s’inverse", "les autres grillent aussi"], "Chaque branche est indépendante."],
+  ["Dans un circuit en dérivation, si une lampe grille…", ["les autres continuent de briller", "toutes les lampes s’éteignent", "les autres grillent à leur tour", "le courant change de sens"], "Chaque branche est indépendante."],
   ["Unité de la résistance ?", ["l’ohm (Ω)", "le volt (V)", "l’ampère (A)", "le watt (W)"], "R s’exprime en ohms."],
   ["50 mA = … A", ["0,05", "0,5", "5", "50 000"], "1 mA = 0,001 A."]
 ],
@@ -3925,13 +3931,13 @@ BREVET_EXTRA = {
   ["Un engrenage réalise la fonction…", ["transmettre", "acquérir", "traiter", "alimenter"], "Il transmet et adapte le mouvement."]
 ],
 "te-programmation": [
-  ["Que fait « répéter jusqu’à ce que touche espace pressée » ?", ["répète jusqu’à l’appui sur espace", "répète une seule fois", "attend sans rien faire", "s’arrête immédiatement"], "C’est une boucle conditionnelle."],
+  ["Que fait « répéter jusqu’à ce que touche espace pressée » ?", ["répète jusqu’à l’appui sur espace", "répète une seule fois, puis s’arrête", "attend l’appui sans rien faire", "répète sans fin, même après l’appui"], "C’est une boucle conditionnelle."],
   ["« si score > 10 alors dire Gagné sinon dire Perdu ». Score = 10. Le lutin dit…", ["Perdu", "Gagné", "rien", "10"], "10 n’est pas strictement supérieur à 10."],
   ["Une variable peut changer de valeur pendant le programme.", ["Vrai", "Faux"], "C’est le principe d’une variable."]
 ],
 "te-materiaux": [
-  ["Pourquoi utilise-t-on le cuivre dans les câbles électriques ?", ["c’est un excellent conducteur électrique", "il est isolant", "il est transparent", "il est léger comme le plastique"], "Il conduit très bien le courant."],
-  ["L’indice de réparabilité informe sur…", ["la facilité à réparer un appareil", "son prix", "sa couleur", "sa consommation d’eau"], "Note sur 10 affichée sur certains produits."]
+  ["Pourquoi utilise-t-on le cuivre dans les câbles électriques ?", ["c’est un excellent conducteur électrique", "c’est un excellent isolant électrique", "c’est un métal aussi léger que le plastique", "c’est un matériau transparent et souple"], "Il conduit très bien le courant."],
+  ["L’indice de réparabilité informe sur…", ["la facilité à réparer un appareil", "la quantité d’eau consommée", "le prix de vente de l’appareil", "la vitesse de l’appareil"], "Note sur 10 affichée sur certains produits."]
 ],
 "te-reseaux": [
   ["Le protocole HTTPS…", ["chiffre les échanges", "accélère la connexion", "supprime les publicités", "remplace l’adresse IP"], "Le cadenas indique une connexion sécurisée."],
@@ -3939,7 +3945,7 @@ BREVET_EXTRA = {
 ],
 "te-innovation": [
   ["Le passage de l’ampoule à incandescence à la LED répond surtout à…", ["un besoin d’économie d’énergie", "un besoin de chaleur", "une mode", "une baisse de luminosité"], "La LED consomme beaucoup moins pour la même lumière."],
-  ["Une invention devient une innovation lorsqu’elle…", ["est adoptée par les utilisateurs", "est brevetée", "est imaginée", "est dessinée"], "Elle doit être commercialisée et diffusée."]
+  ["Une invention devient une innovation lorsqu’elle…", ["est adoptée par les utilisateurs", "est protégée par un brevet", "est imaginée par un chercheur", "est dessinée sur ordinateur"], "Elle doit être commercialisée et diffusée."]
 ]
 };
 
@@ -8143,7 +8149,7 @@ M["fr-phrase"] = {
     ["« Bien qu’il soit tard, il travaille. » Mode du verbe de la subordonnée ?", ["subjonctif", "indicatif", "conditionnel", "impératif"], "« bien que » + subjonctif."],
     ["Une subordonnée circonstancielle peut souvent être déplacée.", ["Vrai", "Faux"], "Comme tout complément circonstanciel."],
     ["« Range ta chambre ! » Type de phrase ?", ["injonctive", "déclarative", "interrogative", "exclamative"], "Elle exprime un ordre."],
-    ["« Je crois que c’est vrai. » « que » est…", ["une conjonction de subordination", "un pronom relatif", "un adverbe", "un déterminant"], "Pas d’antécédent : il suit un verbe."],
+    ["« Je crois que c’est vrai. » « que » est…", ["une conjonction de subordination", "une conjonction de coordination", "un pronom relatif sujet", "un déterminant démonstratif"], "Pas d’antécédent : il suit un verbe."],
     ["« Afin que tout soit prêt » exprime…", ["le but", "la cause", "le temps", "la condition"], "« afin que » = but."]
   ]
 };
@@ -8252,7 +8258,7 @@ M["fr-narration"] = {
     ["Une nouvelle se termine souvent par…", ["une chute", "une morale", "un épilogue de 100 pages", "un monologue"], "Fin surprenante."],
     ["« Elle ne viendrait pas, c’était sûr. » est du discours…", ["indirect libre", "direct", "indirect", "théâtral"], "Pensée fondue dans le récit."],
     ["La focalisation externe ressemble à…", ["une caméra", "un journal intime", "un narrateur qui sait tout", "une lettre"], "On ne voit que l’extérieur."],
-    ["Pour justifier une réponse de compréhension, il faut…", ["citer le texte entre guillemets", "donner son avis", "résumer tout le texte", "recopier la question"], "Une citation courte prouve l’affirmation."]
+    ["Pour justifier une réponse de compréhension, il faut…", ["citer le texte entre guillemets", "donner son avis personnel", "résumer tout le texte étudié", "recopier la question posée"], "Une citation courte prouve l’affirmation."]
   ]
 };
 M["fr-orthographe"] = {
@@ -8319,15 +8325,15 @@ M["fr-redaction"] = {
     ["Les cinq sens dans une description ?", "Vue, ouïe, odorat, toucher, goût."]
   ],
   q: [
-    ["Dans une introduction, l’amorce sert à…", ["introduire le thème de façon générale", "donner sa conclusion", "citer un exemple détaillé", "annoncer le plan"], "Elle amène le sujet."],
+    ["Dans une introduction, l’amorce sert à…", ["introduire le thème de façon générale", "donner déjà sa conclusion", "citer un exemple très détaillé", "annoncer les parties du plan"], "Elle amène le sujet."],
     ["« En revanche » exprime…", ["l’opposition", "l’addition", "la cause", "la conclusion"], "Connecteur d’opposition."],
     ["« En effet » sert à…", ["justifier", "opposer", "conclure", "énumérer"], "Il introduit une explication."],
-    ["Un plan dialectique comporte…", ["une thèse, une antithèse, une synthèse", "un seul argument", "uniquement des exemples", "un résumé du texte"], "Pour, contre, avis nuancé."],
-    ["Dans un récit au passé, on utilise surtout…", ["l’imparfait et le passé simple", "le présent et le futur", "le conditionnel", "le subjonctif"], "Arrière-plan et premier plan."],
+    ["Un plan dialectique comporte…", ["une thèse, une antithèse, une synthèse", "un seul argument, bien développé", "une série d’exemples sans argument", "un résumé du texte, puis un avis"], "Pour, contre, avis nuancé."],
+    ["Dans un récit au passé, on utilise surtout…", ["l’imparfait et le passé simple", "le présent et le futur simple", "le conditionnel et le futur", "le subjonctif et l’impératif"], "Arrière-plan et premier plan."],
     ["Un exemple doit être…", ["précis", "vague", "très long", "inventé sans rapport"], "Il illustre l’argument."],
     ["Que faire dans les 10 dernières minutes ?", ["relire orthographe et contraintes", "commencer un nouveau paragraphe", "recopier le sujet", "faire un plan"], "La relecture fait gagner des points."],
-    ["Dans un dialogue, un tiret indique…", ["un changement d’interlocuteur", "la fin du dialogue", "une pensée", "un titre"], "Chaque nouvelle réplique."],
-    ["« Ainsi » introduit souvent…", ["une conséquence ou une conclusion", "une opposition", "une concession", "une question"], "Connecteur de conclusion."],
+    ["Dans un dialogue, un tiret indique…", ["un changement d’interlocuteur", "la fin de la conversation", "une pensée du personnage", "un changement de lieu"], "Chaque nouvelle réplique."],
+    ["« Ainsi » introduit souvent…", ["une conséquence ou une conclusion", "une opposition ou une objection", "une concession à l’adversaire", "une question posée au lecteur"], "Connecteur de conclusion."],
     ["Écrire tout son texte au brouillon puis le recopier est la meilleure méthode.", ["Faux", "Vrai"], "On manque de temps : brouillon = plan et idées."],
     ["La conclusion doit…", ["répondre clairement à la question", "poser une nouvelle question sans répondre", "répéter l’introduction", "ajouter un argument"], "Bilan puis ouverture."],
     ["Le registre d’un récit d’aventure plein d’exploits est…", ["épique", "lyrique", "tragique", "satirique"], "Exploits héroïques."],
@@ -8364,13 +8370,13 @@ M["fr-themes"] = {
     ["Un calligramme est associé à…", ["Apollinaire", "Rousseau", "Voltaire", "Huxley"], "Calligrammes (1918)."],
     ["« Le Meilleur des mondes » est…", ["une dystopie", "une utopie heureuse", "une fable", "un recueil de poèmes"], "Société conditionnée."],
     ["Henri Barbusse témoigne de…", ["la vie dans les tranchées", "la Résistance", "la conquête spatiale", "Mai 68"], "« Le Feu », 1916."],
-    ["Dans « Antigone », l’héroïne…", ["dit non au pouvoir de Créon", "raconte son enfance", "invente une machine", "écrit des fables"], "Individu face au pouvoir."],
+    ["Dans « Antigone », l’héroïne…", ["dit non au pouvoir de Créon", "raconte sa propre enfance", "invente une machine à voyager", "écrit des fables animalières"], "Individu face au pouvoir."],
     ["Le pacte autobiographique a été défini par…", ["Philippe Lejeune", "Victor Hugo", "Jules Verne", "Paul Éluard"], "Critique littéraire."],
     ["« Liberté » de Paul Éluard est un poème…", ["de la Résistance", "romantique du XIXe siècle", "de science-fiction", "comique"], "1942."],
-    ["Jules Verne est associé à…", ["l’émerveillement devant la science", "la satire de la cour", "l’autobiographie", "le théâtre tragique"], "Vingt mille lieues sous les mers."],
+    ["Jules Verne est associé à…", ["l’émerveillement devant la science", "la satire de la cour du roi", "le récit de sa propre enfance", "le théâtre tragique en vers"], "Vingt mille lieues sous les mers."],
     ["Francis Ponge décrit…", ["des objets du quotidien", "des batailles", "des voyages spatiaux", "des procès"], "Le cageot, l’huître, le pain."],
     ["Voltaire utilise surtout…", ["l’ironie", "le lyrisme", "le fantastique", "le registre épique"], "Il critique en se moquant."],
-    ["Mary Shelley montre…", ["un savant dépassé par sa création", "une société idéale", "l’enfance heureuse", "la vie à la cour"], "Frankenstein."],
+    ["Mary Shelley montre…", ["un savant dépassé par sa création", "une société idéale et heureuse", "une enfance libre à la campagne", "la vie des nobles à la cour"], "Frankenstein."],
     ["Un journal intime s’écrit…", ["au jour le jour", "des années après", "pour un éditeur", "en vers"], "Écriture quotidienne."],
     ["Les Misérables dénoncent la misère sociale.", ["Vrai", "Faux"], "Roman de Victor Hugo (1862)."]
   ]
@@ -8403,7 +8409,7 @@ M["hg-1gm"] = {
   q: [
     ["Où l’archiduc François-Ferdinand est-il assassiné ?", ["Sarajevo", "Vienne", "Berlin", "Belgrade"], "28 juin 1914."],
     ["La bataille de la Marne a lieu en…", ["septembre 1914", "février 1916", "juillet 1916", "novembre 1918"], "Elle arrête l’offensive allemande."],
-    ["Les mutineries de 1917 font suite à l’échec…", ["du Chemin des Dames", "de Verdun", "de la Marne", "de Stalingrad"], "Offensive Nivelle d’avril 1917."],
+    ["Les mutineries de 1917 font suite à l’échec…", ["du Chemin des Dames", "de la bataille de Verdun", "de la bataille de la Marne", "du débarquement en Normandie"], "Offensive Nivelle d’avril 1917."],
     ["Combien de Français sont mobilisés pendant la guerre ?", ["environ 8 millions", "environ 800 000", "environ 40 millions", "environ 2 millions"], "Sur une population d’environ 40 millions."],
     ["Quel empire rejoint les Empires centraux ?", ["l’Empire ottoman", "l’Empire russe", "l’Empire britannique", "l’Empire japonais"], "Il entre en guerre fin 1914."],
     ["Quelle arme apparaît en 1915 sur le front ?", ["les gaz de combat", "la bombe atomique", "les missiles", "les drones"], "À Ypres, en Belgique."],
@@ -8413,7 +8419,7 @@ M["hg-1gm"] = {
     ["La SDN a pour but de…", ["préserver la paix", "organiser les Jeux olympiques", "gérer l’euro", "coloniser l’Afrique"], "Société des Nations."],
     ["Le génocide des Arméniens commence en…", ["1915", "1939", "1918", "1912"], "24 avril 1915."],
     ["Les « gueules cassées » sont…", ["des soldats défigurés", "des mutins fusillés", "des généraux", "des déserteurs"], "Blessés au visage."],
-    ["L’union sacrée désigne…", ["l’alliance des partis politiques pour la guerre", "une alliance militaire avec la Russie", "un traité de paix", "un mouvement pacifiste"], "Tous les partis soutiennent l’effort de guerre."],
+    ["L’union sacrée désigne…", ["l’alliance des partis politiques pour la guerre", "une alliance militaire signée avec la Russie", "un traité de paix entre la France et l’Allemagne", "un mouvement de soldats qui refusent de combattre"], "Tous les partis soutiennent l’effort de guerre."],
     ["La Première Guerre mondiale a touché uniquement les soldats.", ["Faux", "Vrai"], "Civils : occupation, bombardements, deuils, génocide."],
     ["Verdun est une bataille…", ["d’usure", "éclair", "navale", "aérienne uniquement"], "Dix mois pour presque aucun gain de terrain."]
   ]
@@ -8434,8 +8440,8 @@ M["hg-totalitarismes"] = {
   q: [
     ["Qui est au pouvoir en Italie dès 1922 ?", ["Mussolini", "Hitler", "Franco", "Staline"], "Le fascisme italien."],
     ["Les plans quinquennaux concernent…", ["l’URSS", "l’Allemagne nazie", "la France", "les États-Unis"], "Économie planifiée."],
-    ["Dachau est…", ["un camp de concentration nazi", "un camp du goulag", "une ville soviétique", "un ghetto"], "Ouvert en 1933."],
-    ["La Gestapo est…", ["la police politique nazie", "l’armée soviétique", "un parti communiste", "un journal"], "Elle traque les opposants."],
+    ["Dachau est…", ["un camp de concentration nazi", "un camp du goulag soviétique", "une grande ville industrielle", "un ghetto de Varsovie"], "Ouvert en 1933."],
+    ["La Gestapo est…", ["la police politique nazie", "l’armée de terre soviétique", "le parti communiste italien", "un journal de propagande"], "Elle traque les opposants."],
     ["Hitler devient chancelier…", ["légalement", "par un coup d’État", "après une révolution", "par une guerre civile"], "Nommé par Hindenburg."],
     ["La Nuit de Cristal vise…", ["les Juifs", "les communistes uniquement", "les Tsiganes uniquement", "les soldats"], "Novembre 1938."],
     ["Les congés payés sont obtenus en…", ["1936", "1945", "1919", "1968"], "Front populaire."],
@@ -8471,12 +8477,12 @@ M["hg-2gm"] = {
     ["Le débarquement de Normandie a lieu le…", ["6 juin 1944", "8 mai 1945", "15 août 1944", "25 août 1944"], "Jour J."],
     ["La première bombe atomique est lancée sur…", ["Hiroshima", "Nagasaki", "Tokyo", "Pearl Harbor"], "6 août 1945."],
     ["L’ONU est créée en…", ["1945", "1919", "1939", "1949"], "Charte de San Francisco."],
-    ["Les Einsatzgruppen sont…", ["des unités mobiles de tuerie nazies", "des résistants", "des soldats soviétiques", "des diplomates"], "Shoah par balles."],
-    ["Les civils représentent … des morts de la guerre", ["plus de la moitié", "environ 5 %", "aucun", "un dixième"], "Guerre d’anéantissement."],
+    ["Les Einsatzgruppen sont…", ["des unités mobiles de tuerie nazies", "des groupes de résistants polonais", "des bataillons de soldats soviétiques", "des équipes de diplomates allemands"], "Shoah par balles."],
+    ["Les civils représentent … des morts de la guerre", ["plus de la moitié", "environ un vingtième", "presque aucun", "environ un dixième"], "Guerre d’anéantissement."],
     ["Quel pays perd le plus de vies ?", ["l’URSS", "la France", "les États-Unis", "le Royaume-Uni"], "20 à 25 millions de morts."],
     ["Le crime contre l’humanité est défini…", ["au procès de Nuremberg", "au traité de Versailles", "à la conférence de Bandung", "à Yalta"], "1945-1946."],
     ["Le Japon capitule avant l’Allemagne.", ["Faux", "Vrai"], "Allemagne le 8 mai, Japon le 2 septembre 1945."],
-    ["Oradour-sur-Glane est…", ["un village français massacré par les SS", "un camp de concentration", "une bataille navale", "un ghetto"], "10 juin 1944."]
+    ["Oradour-sur-Glane est…", ["un village français massacré par les SS", "un camp de concentration en Pologne", "une bataille navale dans le Pacifique", "un ghetto créé par les nazis à l’Est"], "10 juin 1944."]
   ]
 };
 M["hg-france-occupee"] = {
@@ -8499,7 +8505,7 @@ M["hg-france-occupee"] = {
     ["La zone sud est occupée par les Allemands à partir de…", ["novembre 1942", "juin 1940", "juin 1944", "septembre 1939"], "Après le débarquement allié en Afrique du Nord."],
     ["Le STO oblige les jeunes à…", ["travailler en Allemagne", "rejoindre la Résistance", "voter", "s’engager dans l’armée française"], "1943."],
     ["La Milice est…", ["une force de répression de Vichy", "un réseau de résistance", "l’armée de la France libre", "un parti démocratique"], "Créée en 1943."],
-    ["Le CNR réunit…", ["les mouvements de Résistance", "les collaborateurs", "les ministres de Vichy", "les armées alliées"], "Unifié par Jean Moulin."],
+    ["Le CNR réunit…", ["les mouvements de Résistance", "les groupes de collaborateurs", "les ministres du régime de Vichy", "les chefs des armées alliées"], "Unifié par Jean Moulin."],
     ["L’appel du 18 juin est lancé depuis…", ["Londres", "Vichy", "Alger", "Paris"], "À la radio de la BBC."],
     ["Paris est libéré le…", ["25 août 1944", "6 juin 1944", "8 mai 1945", "11 novembre 1944"], "Insurrection et arrivée de la 2e DB."],
     ["Quel était le régime politique avant Vichy ?", ["la IIIe République", "la IVe République", "l’Empire", "la monarchie"], "Fin le 10 juillet 1940."],
@@ -8533,7 +8539,7 @@ M["hg-guerre-froide"] = {
     ["La crise de Cuba éclate en…", ["1962", "1948", "1956", "1989"], "Missiles soviétiques."],
     ["Le premier satellite artificiel est…", ["Spoutnik", "Apollo", "Gemini", "Hubble"], "Soviétique, 1957."],
     ["Neil Armstrong marche sur la Lune en…", ["1969", "1961", "1957", "1975"], "Mission Apollo 11."],
-    ["La guerre de Corée oppose…", ["le Nord communiste et le Sud soutenu par les États-Unis", "la Chine et le Japon", "la France et l’Indochine", "l’URSS et les États-Unis directement"], "Guerre indirecte."],
+    ["La guerre de Corée oppose…", ["le Nord communiste et le Sud soutenu par les États-Unis", "la Chine communiste et le Japon soutenu par la France", "la France et les indépendantistes d’Indochine", "l’URSS et les États-Unis, armée contre armée"], "Guerre indirecte."],
     ["Le dernier dirigeant de l’URSS est…", ["Gorbatchev", "Staline", "Khrouchtchev", "Lénine"], "Au pouvoir de 1985 à 1991."],
     ["L’Allemagne est réunifiée en…", ["1990", "1989", "1991", "1961"], "Le 3 octobre 1990."],
     ["L’expression « rideau de fer » est de…", ["Churchill", "Truman", "Staline", "Kennedy"], "Discours de Fulton, 1946."],
@@ -8567,7 +8573,7 @@ M["hg-decolonisation"] = {
     ["En 1960, la décolonisation concerne surtout…", ["l’Afrique subsaharienne", "l’Asie du Sud-Est", "l’Amérique latine", "l’Océanie"], "Année de l’Afrique."],
     ["La torture a été pratiquée pendant la guerre d’Algérie.", ["Vrai", "Faux"], "Par l’armée française notamment."],
     ["Le retour de de Gaulle en 1958 est lié à…", ["la crise algérienne", "la guerre d’Indochine", "Mai 68", "la guerre froide"], "Fin de la IVe République."],
-    ["Les harkis sont…", ["des Algériens ayant combattu pour la France", "des indépendantistes du FLN", "des Européens d’Algérie", "des soldats vietnamiens"], "Beaucoup ont fui en France en 1962."],
+    ["Les harkis sont…", ["des Algériens ayant combattu pour la France", "des Algériens membres du FLN indépendantiste", "des Européens installés en Algérie", "des soldats vietnamiens engagés en Indochine"], "Beaucoup ont fui en France en 1962."],
     ["Gandhi prône…", ["la non-violence", "la lutte armée", "la collaboration avec le colonisateur", "le communisme"], "Désobéissance civile."],
     ["La partition de l’Inde crée…", ["le Pakistan", "le Bangladesh directement", "le Sri Lanka", "le Népal"], "1947 (le Bangladesh se détache du Pakistan en 1971)."],
     ["Le tiers-monde désigne les pays riches.", ["Faux", "Vrai"], "Pays pauvres, souvent nouvellement indépendants."]
@@ -8592,7 +8598,7 @@ M["hg-ve-republique"] = {
     ["La Constitution de la Ve République date de…", ["1958", "1946", "1962", "1875"], "Adoptée par référendum."],
     ["Le quinquennat a été adopté en…", ["2000", "1962", "1981", "1958"], "Appliqué depuis 2002."],
     ["Première cohabitation : Premier ministre ?", ["Jacques Chirac", "Lionel Jospin", "Édouard Balladur", "Michel Rocard"], "1986-1988 sous Mitterrand."],
-    ["Robert Badinter fait voter…", ["l’abolition de la peine de mort", "la loi Veil", "le quinquennat", "la parité"], "1981."],
+    ["Robert Badinter fait voter…", ["l’abolition de la peine de mort", "la légalisation de l’avortement", "la réduction du mandat à cinq ans", "le droit de vote des femmes"], "1981."],
     ["Le Sénat est élu…", ["au suffrage indirect", "au suffrage direct", "par le président", "par tirage au sort"], "Grands électeurs."],
     ["Le Conseil constitutionnel compte … membres", ["9", "577", "12", "27"], "Nommés pour 9 ans."],
     ["Qui promulgue les lois ?", ["le président", "le Sénat", "le Premier ministre", "le Conseil d’État"], "Signature du président."],
@@ -8618,17 +8624,17 @@ M["hg-societe"] = {
   ],
   q: [
     ["Les Trente Glorieuses durent de…", ["1945 à 1975", "1918 à 1948", "1958 à 1988", "1975 à 2005"], "Forte croissance."],
-    ["Le baby-boom est…", ["une forte hausse des naissances", "une crise économique", "une vague d’immigration", "une guerre"], "Après 1945."],
+    ["Le baby-boom est…", ["une forte hausse des naissances", "une forte baisse des naissances", "une grave crise économique", "une grande vague de départs"], "Après 1945."],
     ["Mai 68 commence dans…", ["les universités", "les usines automobiles", "les campagnes", "l’armée"], "Révolte étudiante."],
     ["La loi Neuwirth (1967) autorise…", ["la contraception", "l’IVG", "le divorce", "le vote des femmes"], "Lucien Neuwirth."],
     ["La loi Haby (1975) impose…", ["la mixité scolaire", "le vote à 18 ans", "l’IVG", "la Sécurité sociale"], "Collège unique et mixte."],
-    ["Le premier choc pétrolier multiplie le prix du pétrole par…", ["environ 4", "2", "10", "100"], "1973."],
+    ["Le premier choc pétrolier multiplie le prix du pétrole par…", ["environ 4", "environ 2", "environ 20", "environ 100"], "1973."],
     ["Les grands ensembles sont construits…", ["en banlieue", "dans les centres historiques", "à la campagne", "en montagne"], "Pour loger rapidement les familles."],
     ["Le Manifeste des 343 défend…", ["le droit à l’avortement", "le droit de vote", "la mixité", "le travail des enfants"], "1971."],
-    ["La société de consommation se développe grâce…", ["à la hausse des salaires et au crédit", "à la guerre", "au rationnement", "à la crise de 1929"], "Pouvoir d’achat en hausse."],
-    ["En 1965, les femmes mariées obtiennent le droit de…", ["travailler sans l’accord du mari", "voter", "avorter", "être députées"], "Réforme des régimes matrimoniaux."],
+    ["La société de consommation se développe grâce…", ["à la hausse des salaires et au crédit", "aux lois de rationnement de l’État", "à la baisse des salaires et du crédit", "aux effets de la crise de 1929"], "Pouvoir d’achat en hausse."],
+    ["En 1965, les femmes mariées obtiennent le droit de…", ["travailler sans l’accord du mari", "voter à toutes les élections", "avorter légalement en France", "se présenter aux législatives"], "Réforme des régimes matrimoniaux."],
     ["L’exode rural est…", ["le départ des campagnes vers les villes", "le départ des villes vers les campagnes", "l’émigration à l’étranger", "un exode en temps de guerre"], "Trente Glorieuses."],
-    ["La part des agriculteurs dans les actifs en 1975 est d’environ…", ["moins de 10 %", "50 %", "30 %", "75 %"], "Contre un tiers en 1946."],
+    ["La part des agriculteurs dans les actifs en 1975 est d’environ…", ["moins de 10 %", "environ 50 %", "environ 30 %", "plus de 70 %"], "Contre un tiers en 1946."],
     ["Après 1974, l’immigration de travail est…", ["suspendue", "encouragée", "obligatoire", "inchangée"], "Crise économique."],
     ["Mai 68 se termine par la démission immédiate de de Gaulle.", ["Faux", "Vrai"], "Il démissionne en 1969 après un référendum."],
     ["Jean Fourastié est…", ["un économiste", "un président", "un syndicaliste", "un écrivain de science-fiction"], "Auteur de « Les Trente Glorieuses » (1979)."]
@@ -8651,13 +8657,13 @@ M["hg-territoires"] = {
     ["La périurbanisation entraîne…", ["des mobilités pendulaires plus longues", "une baisse de l’usage de la voiture", "la disparition des banlieues", "le retour des paysans"], "Domicile-travail plus éloignés."],
     ["Toulouse est spécialisée dans…", ["l’aéronautique", "la sidérurgie", "le textile", "la pêche"], "Airbus."],
     ["La Défense est…", ["un quartier d’affaires", "un port", "un parc naturel", "un technopôle agricole"], "Près de Paris."],
-    ["Dunkerque est…", ["une zone industrialo-portuaire", "une station de ski", "un technopôle", "une ville nouvelle"], "Sidérurgie, port."],
-    ["La diagonale du vide est un espace…", ["de faible densité", "très urbanisé", "industriel", "littoral"], "Des Ardennes aux Landes."],
+    ["Dunkerque est…", ["une zone industrialo-portuaire", "une station de sports d’hiver", "un grand technopôle de recherche", "une ville nouvelle de banlieue"], "Sidérurgie, port."],
+    ["La diagonale du vide est un espace…", ["de faible densité", "très urbanisé", "de forte industrie", "de bord de mer"], "Des Ardennes aux Landes."],
     ["Le tourisme vert concerne surtout…", ["les espaces ruraux", "les quartiers d’affaires", "les zones portuaires", "les aéroports"], "Nature, randonnée."],
-    ["Une ville mondiale concentre…", ["des fonctions de commandement internationales", "uniquement des usines", "des espaces agricoles", "peu d’habitants"], "Sièges, finance, culture."],
+    ["Une ville mondiale concentre…", ["des fonctions de commandement internationales", "seulement des usines et des entrepôts", "surtout des espaces agricoles protégés", "peu d’habitants et peu de transports"], "Sièges, finance, culture."],
     ["Les espaces productifs sont de plus en plus liés…", ["à la mondialisation", "à la guerre froide", "à la colonisation", "au Moyen Âge"], "Exportations, multinationales."],
-    ["Un technopôle associe…", ["entreprises, universités et laboratoires", "fermes et marchés", "ports et chantiers", "hôtels et plages"], "Innovation."],
-    ["La métropolisation est…", ["la concentration dans les grandes villes", "l’exode urbain", "la fermeture des villes", "la disparition des banlieues"], "Population, activités, pouvoirs."],
+    ["Un technopôle associe…", ["entreprises, universités et laboratoires", "exploitations agricoles et marchés", "ports de commerce et chantiers", "hôtels, plages et stations de ski"], "Innovation."],
+    ["La métropolisation est…", ["la concentration dans les grandes villes", "le départ vers les campagnes", "la fermeture des grandes villes", "la disparition des banlieues"], "Population, activités, pouvoirs."],
     ["Les déserts médicaux touchent surtout…", ["les espaces ruraux isolés", "les centres des métropoles", "les quartiers d’affaires", "les zones portuaires"], "Manque de médecins."],
     ["L’Insee définit les…", ["aires d’attraction des villes", "zones économiques exclusives", "régions ultrapériphériques", "pôles de guerre"], "Pôle + couronne."],
     ["Le télétravail peut attirer des habitants dans les espaces ruraux.", ["Vrai", "Faux"], "Surtout là où il y a une bonne connexion et des services."],
@@ -8680,7 +8686,7 @@ M["hg-ue"] = {
     ["Combien de pays fondent la CEE en 1957 ?", ["6", "9", "12", "27"], "Les mêmes que la CECA."],
     ["Le traité de Maastricht crée…", ["l’Union européenne", "la CECA", "l’euro en billets", "l’OTAN"], "1992."],
     ["Où siège le Parlement européen ?", ["Strasbourg", "Paris", "Berlin", "Rome"], "Avec des sessions à Bruxelles."],
-    ["Le Parlement européen est élu…", ["au suffrage universel direct", "par les présidents", "par la Commission", "par tirage au sort"], "Depuis 1979."],
+    ["Le Parlement européen est élu…", ["au suffrage universel direct", "par les chefs d’État et de gouvernement", "par la Commission européenne", "par tirage au sort des citoyens"], "Depuis 1979."],
     ["La Commission européenne siège à…", ["Bruxelles", "Strasbourg", "Luxembourg", "Francfort"], "Capitale de l’UE."],
     ["Mayotte est…", ["un DROM", "un pays indépendant", "une région métropolitaine", "un territoire allemand"], "Depuis 2011."],
     ["Les collèges sont gérés par…", ["le département", "la région", "la commune", "l’UE"], "Compétence départementale."],
@@ -8689,8 +8695,8 @@ M["hg-ue"] = {
     ["La Suisse fait partie de l’espace Schengen.", ["Vrai", "Faux"], "Sans être membre de l’UE."],
     ["La France est membre permanent du…", ["Conseil de sécurité de l’ONU", "pacte de Varsovie", "G2", "Conseil de l’Europe uniquement"], "Avec un droit de veto."],
     ["Les DROM font partie de l’UE.", ["Vrai", "Faux"], "Régions ultrapériphériques."],
-    ["Le FEDER finance…", ["des projets pour réduire les inégalités régionales", "les armées", "les retraites", "les Jeux olympiques"], "Fonds européen de développement régional."],
-    ["L’aménagement du territoire vise à…", ["réduire les inégalités entre territoires", "augmenter les inégalités", "supprimer les régions", "fermer les frontières"], "Objectif principal."],
+    ["Le FEDER finance…", ["des projets pour réduire les inégalités régionales", "l’équipement des armées des pays membres", "les retraites des fonctionnaires européens", "l’organisation des Jeux olympiques en Europe"], "Fonds européen de développement régional."],
+    ["L’aménagement du territoire vise à…", ["réduire les inégalités entre territoires", "concentrer les activités à Paris", "supprimer les régions et les départements", "fermer les frontières du pays"], "Objectif principal."],
     ["L’euro est géré par…", ["la Banque centrale européenne", "la Banque de France seule", "le FMI", "le Parlement européen"], "Siège à Francfort."]
   ]
 };
@@ -8710,22 +8716,22 @@ M["hg-emc"] = {
     ["Qu’est-ce que la désinformation ?", "Le fait de diffuser volontairement une fausse information pour tromper."], ["Qu’est-ce qu’un lanceur d’alerte ?", "Une personne qui signale des faits graves dans l’intérêt général. La loi la protège."]
   ],
   q: [
-    ["La France est une République…", ["indivisible, laïque, démocratique et sociale", "fédérale et religieuse", "monarchique et laïque", "impériale et sociale"], "Article 1er."],
-    ["La Marseillaise a été écrite par…", ["Rouget de Lisle", "Victor Hugo", "Napoléon", "Marianne"], "En 1792."],
+    ["La France est une République…", ["indivisible, laïque, démocratique et sociale", "fédérale, religieuse, démocratique et libérale", "monarchique, laïque, parlementaire et sociale", "impériale, indivisible, militaire et sociale"], "Article 1er."],
+    ["La Marseillaise a été écrite par…", ["Rouget de Lisle", "Jean Moulin", "Victor Hugo", "Jules Ferry"], "En 1792."],
     ["La loi de 1905 garantit…", ["la liberté de conscience", "une religion d’État", "l’interdiction des cultes", "le vote des femmes"], "Séparation des Églises et de l’État."],
     ["La DDHC date de…", ["1789", "1848", "1905", "1958"], "Révolution française."],
     ["La Déclaration universelle des droits de l’homme est adoptée par…", ["l’ONU en 1948", "la France en 1789", "l’UE en 1992", "la SDN en 1919"], "À Paris."],
     ["Payer l’impôt est…", ["un devoir du citoyen", "un droit facultatif", "réservé aux entreprises", "interdit aux mineurs"], "Contribuer aux dépenses publiques."],
     ["Le service civique est possible dès…", ["16 ans", "18 ans", "21 ans", "14 ans"], "Engagement volontaire."],
-    ["La présomption d’innocence signifie que…", ["l’accusé est innocent tant que sa culpabilité n’est pas prouvée", "l’accusé doit prouver son innocence", "tout accusé est coupable", "les juges ne peuvent pas condamner"], "Principe fondamental."],
-    ["Un juré d’assises est…", ["un citoyen tiré au sort", "un avocat", "un policier", "un député"], "Il participe au jugement."],
-    ["La loi de 2004 concerne…", ["les signes religieux à l’école", "le vote à 16 ans", "la JDC", "la parité"], "Signes ostensibles interdits aux élèves."],
+    ["La présomption d’innocence signifie que…", ["l’accusé est innocent tant que sa culpabilité n’est pas prouvée", "l’accusé doit prouver lui-même qu’il n’a rien fait", "l’accusé est coupable dès que la police l’a arrêté", "l’accusé ne peut jamais être condamné par un juge"], "Principe fondamental."],
+    ["Un juré d’assises est…", ["un citoyen tiré au sort", "un avocat commis d’office", "un policier à la retraite", "un député élu au Sénat"], "Il participe au jugement."],
+    ["La loi de 2004 concerne…", ["les signes religieux à l’école", "le droit de vote à 16 ans", "la journée défense et citoyenneté", "la parité en politique"], "Signes ostensibles interdits aux élèves."],
     ["Le Défenseur des droits peut être saisi…", ["gratuitement", "seulement par un avocat", "seulement par les majeurs", "contre paiement"], "Par toute personne."],
-    ["Le 3018 est le numéro…", ["contre le harcèlement", "des pompiers", "de la police", "du SAMU"], "Harcèlement et cyberharcèlement."],
-    ["Les citoyens européens peuvent voter en France aux élections…", ["municipales et européennes", "présidentielles", "législatives", "toutes"], "Droit lié à la citoyenneté européenne."],
+    ["Le 3018 est le numéro…", ["contre le harcèlement", "pour appeler les pompiers", "pour appeler la police", "pour appeler le SAMU"], "Harcèlement et cyberharcèlement."],
+    ["Les citoyens européens peuvent voter en France aux élections…", ["municipales et européennes", "présidentielles et législatives", "législatives et sénatoriales", "présidentielles seulement"], "Droit lié à la citoyenneté européenne."],
     ["La laïcité interdit de croire en Dieu.", ["Faux", "Vrai"], "Elle garantit la liberté de croire ou non."],
-    ["L’opération Sentinelle vise à…", ["protéger le territoire contre le terrorisme", "aider les DROM", "surveiller les frontières de l’UE", "organiser la JDC"], "Militaires déployés depuis 2015."],
-    ["La séparation des pouvoirs sert à…", ["empêcher qu’une seule personne ait tous les pouvoirs", "séparer les Églises et l’État", "séparer les villes et les campagnes", "supprimer les élections"], "Législatif, exécutif, judiciaire."],
+    ["L’opération Sentinelle vise à…", ["protéger le territoire contre le terrorisme", "apporter de l’aide aux DROM après un cyclone", "surveiller les frontières extérieures de l’UE", "organiser la journée défense et citoyenneté"], "Militaires déployés depuis 2015."],
+    ["La séparation des pouvoirs sert à…", ["empêcher qu’une seule personne ait tous les pouvoirs", "séparer les Églises et l’État dans tout le pays", "donner davantage de pouvoirs au président", "éviter d’organiser trop souvent des élections"], "Législatif, exécutif, judiciaire."],
     ["Un sondage donne le résultat certain d’une élection.", ["Faux", "Vrai"], "Il donne une idée de l’opinion à un moment précis."],
     ["Diffuser volontairement une fausse information, c’est…", ["de la désinformation", "du journalisme", "un sondage", "une alerte citoyenne"], "Le but est de tromper."],
     ["Avant de partager une information, il faut…", ["vérifier sa source et la comparer à d’autres", "regarder si elle a beaucoup de « j’aime »", "la partager vite", "changer son titre"], "Qui l’a publiée ? À quelle date ? Est-elle confirmée ?"]
@@ -8764,8 +8770,8 @@ M["ma-pythagore"] = {
     ["Triangle de côtés 9, 12, 15 ?", ["rectangle", "non rectangle", "équilatéral", "impossible"], "15² = 225 = 81 + 144."],
     ["Triangle de côtés 4, 6, 7 ?", ["non rectangle", "rectangle", "isocèle", "équilatéral"], "49 ≠ 16 + 36 = 52."],
     ["Diagonale d’un écran de 60 cm × 34 cm (au cm près) ?", ["69 cm", "94 cm", "47 cm", "65 cm"], "√(3 600 + 1 156) = √4 756 ≈ 69."],
-    ["Pour prouver qu’un triangle est rectangle, on utilise…", ["la réciproque de Pythagore", "le théorème direct", "Thalès", "la trigonométrie"], "La réciproque conclut à un angle droit."],
-    ["Le carré de l’hypoténuse est égal à…", ["la somme des carrés des deux autres côtés", "la différence des carrés", "le double du plus petit côté", "la somme des deux autres côtés"], "C’est l’énoncé du théorème."],
+    ["Pour prouver qu’un triangle est rectangle, on utilise…", ["la réciproque de Pythagore", "la propriété de Thalès", "la somme des trois angles", "le cosinus d’un angle aigu"], "La réciproque conclut à un angle droit."],
+    ["Le carré de l’hypoténuse est égal à…", ["la somme des carrés des deux autres côtés", "la différence des carrés des deux autres côtés", "le double du carré du plus petit côté", "le carré de la somme des deux autres côtés"], "C’est l’énoncé du théorème."],
     ["Un rectangle mesure 8 cm sur 6 cm. Sa diagonale mesure…", ["10 cm", "14 cm", "48 cm", "7 cm"], "√(64 + 36) = 10."],
     ["Dans un triangle rectangle, l’hypoténuse peut être plus courte qu’un autre côté.", ["Faux", "Vrai"], "C’est toujours le plus long côté."],
     ["Une rampe de 5 m monte de 1,4 m. Sa longueur au sol ≈ ?", ["4,8 m", "3,6 m", "6,4 m", "5,2 m"], "√(25 − 1,96) = √23,04 = 4,8."],
@@ -8893,7 +8899,7 @@ M["ma-transformations"] = {
     ["Une rosace à 8 motifs identiques : angle de chaque rotation ?", ["45°", "8°", "90°", "36°"], "360 ÷ 8."],
     ["L’homothétie conserve…", ["les angles", "les longueurs", "les aires", "les distances au centre"], "Les angles sont conservés."],
     ["Un rectangle a-t-il un centre de symétrie ?", ["oui", "non", "seulement s’il est carré", "on ne peut pas savoir"], "Intersection des diagonales."],
-    ["Translation de A vers B : l’image de B est…", ["un point C tel que B soit le milieu de [AC]", "A", "B", "le milieu de [AB]"], "On glisse de AB à partir de B."],
+    ["Translation de A vers B : l’image de B est…", ["un point C tel que B soit le milieu de [AC]", "un point C tel que A soit le milieu de [BC]", "le point A lui-même", "le milieu du segment [AB]"], "On glisse de AB à partir de B."],
     ["Pour décrire une rotation, il manque : centre O, angle 60°…", ["le sens", "le rapport", "l’axe", "la longueur"], "Il faut le sens."],
     ["Un triangle équilatéral a un centre de symétrie.", ["Faux", "Vrai"], "Il a 3 axes mais pas de centre de symétrie."],
     ["Image d’une droite par une rotation ?", ["une droite", "un cercle", "un point", "un segment de longueur différente"], "L’alignement est conservé."]
@@ -9232,7 +9238,7 @@ M["pc-matiere"] = {
     ["ρ = 0,8 g/cm³ et V = 50 cm³. m = ?", ["40 g", "62,5 g", "50,8 g", "400 g"], "m = ρ × V."],
     ["Le tableau périodique a été créé par…", ["Mendeleïev", "Lavoisier", "Newton", "Darwin"], "XIXe siècle."],
     ["Un ion négatif a…", ["gagné des électrons", "perdu des électrons", "gagné des protons", "perdu des neutrons"], "Plus d’électrons que de protons."],
-    ["Une bouteille d’eau pleine éclate au congélateur car…", ["la glace occupe plus de volume", "la masse augmente", "l’eau s’évapore", "le plastique fond"], "Exception de l’eau."],
+    ["Une bouteille d’eau pleine éclate au congélateur car…", ["la glace occupe plus de volume", "la masse de l’eau augmente", "l’eau s’évapore très vite", "le plastique fond au froid"], "Exception de l’eau."],
     ["La masse change lors d’un changement d’état.", ["Faux", "Vrai"], "Le nombre de particules ne change pas."]
   ]
 };
@@ -9253,14 +9259,14 @@ M["pc-univers"] = {
     ["Combien de planètes géantes ?", ["4", "2", "5", "8"], "Jupiter, Saturne, Uranus, Neptune."],
     ["Une unité astronomique vaut environ…", ["150 millions de km", "384 000 km", "1 année-lumière", "300 000 km"], "Distance Terre-Soleil."],
     ["La lumière met environ … pour aller de la Lune à la Terre", ["1,3 seconde", "8 minutes", "1 heure", "4 ans"], "384 000 ÷ 300 000."],
-    ["Les saisons s’expliquent par…", ["l’inclinaison de l’axe terrestre", "la distance Terre-Soleil", "la Lune", "les nuages"], "Axe incliné de 23°."],
+    ["Les saisons s’expliquent par…", ["l’inclinaison de l’axe terrestre", "la distance entre la Terre et le Soleil", "les différentes phases de la Lune", "la quantité de nuages"], "Axe incliné de 23°."],
     ["Une éclipse de Lune se produit quand…", ["la Terre est entre le Soleil et la Lune", "la Lune est entre le Soleil et la Terre", "le Soleil est entre la Terre et la Lune", "la Lune est cachée par un nuage"], "La Terre fait de l’ombre à la Lune."],
     ["Pluton est…", ["une planète naine", "la 9e planète", "un satellite de Neptune", "une étoile"], "Depuis 2006."],
-    ["La Lune montre toujours la même face car…", ["elle tourne sur elle-même aussi vite qu’autour de la Terre", "elle ne tourne pas", "la Terre la cache", "elle est plate"], "Rotation synchrone."],
+    ["La Lune montre toujours la même face car…", ["elle tourne sur elle-même aussi vite qu’autour de la Terre", "elle reste immobile et ne tourne pas sur elle-même", "la Terre cache toujours l’autre moitié de la Lune", "le Soleil n’éclaire jamais qu’une seule de ses faces"], "Rotation synchrone."],
     ["Le Big Bang a eu lieu il y a…", ["13,8 milliards d’années", "4,6 milliards d’années", "66 millions d’années", "1 million d’années"], "Âge de l’Univers."],
-    ["Mars est appelée la planète rouge à cause…", ["de l’oxyde de fer de son sol", "de sa chaleur", "de sa lumière propre", "de ses volcans actifs"], "Rouille."],
+    ["Mars est appelée la planète rouge à cause…", ["de l’oxyde de fer de son sol", "de la chaleur de son atmosphère", "de la lumière qu’elle produit", "de la lave de ses volcans"], "Rouille."],
     ["Une planète produit sa propre lumière.", ["Faux", "Vrai"], "Elle réfléchit celle de son étoile."],
-    ["La Terre fait le tour du Soleil en…", ["environ 365 jours", "24 heures", "27 jours", "12 ans"], "Une année."],
+    ["La Terre fait le tour du Soleil en…", ["environ 365 jours", "environ 24 heures", "environ 27 jours", "environ 12 ans"], "Une année."],
     ["Les atomes de notre corps ont été formés…", ["dans des étoiles", "sur Terre récemment", "dans les océans", "par les humains"], "Poussières d’étoiles."],
     ["Quel astre a la plus grande masse dans le système solaire ?", ["le Soleil", "Jupiter", "la Terre", "Saturne"], "99,8 % de la masse."]
   ]
@@ -9281,18 +9287,18 @@ M["pc-transformations"] = {
     ["Lors d’une transformation chimique, la masse totale…", ["se conserve", "augmente", "diminue", "devient nulle"], "Lavoisier."],
     ["Le précipité vert avec la soude révèle…", ["les ions fer II", "les ions cuivre", "les ions fer III", "les ions chlorure"], "Fe²⁺."],
     ["Une solution de pH 11 est…", ["basique", "acide", "neutre", "pure"], "pH > 7."],
-    ["On ajoute beaucoup d’eau à une solution de pH 12. Son pH…", ["diminue vers 7", "augmente", "reste à 12", "devient 0"], "Dilution."],
+    ["On ajoute beaucoup d’eau à une solution de pH 12. Son pH…", ["diminue vers 7", "augmente vers 14", "reste égal à 12", "devient égal à 0"], "Dilution."],
     ["La combustion du méthane produit…", ["CO₂ et H₂O", "O₂ et H₂", "CH₄ et O₂", "uniquement de l’eau"], "CH₄ + 2 O₂ → CO₂ + 2 H₂O."],
     ["Fondre de la glace est une transformation…", ["physique", "chimique", "nucléaire", "biologique"], "L’espèce reste de l’eau."],
     ["Quel gaz entretient les combustions ?", ["le dioxygène", "le dioxyde de carbone", "l’azote", "l’hélium"], "Comburant."],
-    ["Pour éteindre un feu d’huile, on…", ["étouffe avec un couvercle", "verse de l’eau", "souffle dessus", "ajoute de l’huile"], "On prive le feu de dioxygène."],
-    ["Le monoxyde de carbone est…", ["toxique, incolore et inodore", "sans danger", "coloré et odorant", "un gaz rare"], "Intoxications domestiques."],
+    ["Pour éteindre un feu d’huile, on…", ["étouffe avec un couvercle", "verse beaucoup d’eau", "souffle fort dessus", "ajoute de l’huile froide"], "On prive le feu de dioxygène."],
+    ["Le monoxyde de carbone est…", ["toxique, incolore et inodore", "coloré, odorant et sans danger", "incolore, odorant et sans danger", "un gaz rare de l’atmosphère"], "Intoxications domestiques."],
     ["2 H₂ + O₂ → 2 H₂O : nombre d’atomes d’hydrogène de chaque côté ?", ["4", "2", "6", "8"], "2 × 2 = 4."],
     ["Les ions H⁺ caractérisent…", ["les solutions acides", "les solutions basiques", "l’eau pure seulement", "les métaux"], "Acidité."],
     ["L’eau de Javel est…", ["basique", "acide", "neutre", "un corps pur"], "pH ≈ 12."],
     ["La rouille est le résultat d’une transformation chimique.", ["Vrai", "Faux"], "Le fer réagit avec le dioxygène et l’eau."],
     ["Le précipité blanc qui noircit à la lumière révèle…", ["les ions chlorure", "les ions sodium", "les ions cuivre", "l’eau"], "Avec le nitrate d’argent."],
-    ["Un acide attaque…", ["certains métaux comme le fer", "le verre", "l’or facilement", "le plastique toujours"], "Dégagement de dihydrogène."]
+    ["Un acide attaque…", ["certains métaux comme le fer", "le verre des flacons", "l’or des bijoux", "tous les plastiques"], "Dégagement de dihydrogène."]
   ]
 };
 M["pc-mouvement"] = {
@@ -9312,7 +9318,7 @@ M["pc-mouvement"] = {
     ["Distance parcourue en 45 min à 60 km/h ?", ["45 km", "60 km", "27 km", "80 km"], "60 × 0,75."],
     ["La Lune est étudiée dans le référentiel…", ["géocentrique", "héliocentrique", "terrestre local", "galactique"], "Centre de la Terre."],
     ["La trajectoire d’un point d’une roue de vélo par rapport à l’axe est…", ["circulaire", "rectiligne", "parabolique", "immobile"], "Autour de l’axe."],
-    ["Pendant le temps de réaction, la voiture…", ["continue à rouler à la même vitesse", "s’arrête", "freine fort", "recule"], "Le conducteur n’a pas encore freiné."],
+    ["Pendant le temps de réaction, la voiture…", ["continue à rouler à la même vitesse", "s’arrête aussitôt sur place", "commence déjà à freiner fort", "accélère un peu avant de freiner"], "Le conducteur n’a pas encore freiné."],
     ["Sur une chronophotographie, les points se rapprochent : le mouvement est…", ["ralenti", "accéléré", "uniforme", "circulaire"], "Distance plus faible pour la même durée."],
     ["Un mouvement uniforme a une vitesse…", ["constante", "qui augmente", "qui diminue", "nulle"], "Définition."],
     ["Un passager assis dans un bus est en mouvement par rapport…", ["au trottoir", "à son siège", "au chauffeur", "au plafond du bus"], "Référentiel terrestre."],
@@ -9342,7 +9348,7 @@ M["pc-forces"] = {
     ["L’attraction d’un aimant sur un clou est une action…", ["à distance", "de contact", "chimique", "thermique"], "Magnétisme."],
     ["Un livre posé sur une table est immobile : les forces…", ["se compensent", "sont nulles", "sont toutes vers le bas", "s’additionnent"], "Principe d’inertie."],
     ["La force de la Terre sur la Lune et celle de la Lune sur la Terre ont…", ["la même valeur", "des valeurs très différentes", "le même sens", "une valeur nulle"], "Actions réciproques."],
-    ["Les marées sont dues…", ["à l’attraction de la Lune et du Soleil", "au vent", "aux volcans", "à la rotation des bateaux"], "Gravitation."],
+    ["Les marées sont dues…", ["à l’attraction de la Lune et du Soleil", "au vent qui souffle sur la mer", "aux volcans situés sous la mer", "au passage des grands bateaux"], "Gravitation."],
     ["Sur Jupiter, un objet pèse…", ["plus que sur Terre", "moins que sur Terre", "autant que sur Terre", "zéro"], "g plus grand."],
     ["Le point d’application du poids est…", ["le centre de l’objet", "le point de contact avec le sol", "le sommet de l’objet", "n’importe où"], "Centre de gravité."],
     ["Un frottement est une action…", ["de contact", "à distance", "nucléaire", "électrique"], "Contact entre deux surfaces."],
@@ -9370,11 +9376,11 @@ M["pc-energie"] = {
     ["Si la masse double, Ec…", ["double", "quadruple", "ne change pas", "est divisée par 2"], "Proportionnelle à m."],
     ["Un ballon qui monte : son énergie cinétique…", ["diminue", "augmente", "reste constante", "devient chimique"], "Elle se convertit en énergie potentielle."],
     ["Le rendement d’un moteur est de 0,8. Pour 1 000 J reçus, énergie utile ?", ["800 J", "1 000 J", "200 J", "1 250 J"], "1 000 × 0,8."],
-    ["Dans une centrale nucléaire, la chaleur sert à…", ["produire de la vapeur qui fait tourner une turbine", "éclairer directement", "charger des piles", "chauffer les maisons uniquement"], "Principe commun aux centrales thermiques."],
-    ["2 kWh = ? J", ["7 200 000 J", "2 000 J", "720 J", "3 600 J"], "2 × 3 600 000."],
+    ["Dans une centrale nucléaire, la chaleur sert à…", ["produire de la vapeur qui fait tourner une turbine", "éclairer directement les villes proches", "charger de très grandes piles électriques", "chauffer l’air qui fait tourner une éolienne"], "Principe commun aux centrales thermiques."],
+    ["2 kWh = ? J", ["7 200 000 J", "2 000 J", "720 000 J", "3 600 000 J"], "2 × 3 600 000."],
     ["Quelle source est intermittente ?", ["le solaire", "le nucléaire", "le charbon", "le gaz"], "Pas de soleil la nuit."],
     ["La biomasse est…", ["renouvelable", "fossile", "nucléaire", "inépuisable sans limite"], "Bois, déchets végétaux."],
-    ["Une ampoule LED est plus efficace car…", ["elle perd moins d’énergie en chaleur", "elle consomme plus", "elle chauffe plus", "elle est plus grosse"], "Meilleur rendement."],
+    ["Une ampoule LED est plus efficace car…", ["elle perd moins d’énergie en chaleur", "elle consomme plus d’électricité", "elle produit plus de chaleur", "elle est plus grosse et plus lourde"], "Meilleur rendement."],
     ["Puissance d’un appareil qui consomme 3 kWh en 2 h ?", ["1,5 kW", "6 kW", "3 kW", "0,67 kW"], "P = E ÷ t."],
     ["L’énergie peut être créée.", ["Faux", "Vrai"], "Elle se conserve et se convertit."],
     ["La principale source d’électricité en France est…", ["le nucléaire", "le charbon", "le pétrole", "le solaire"], "Majorité de la production."],
@@ -9427,9 +9433,9 @@ M["pc-signaux"] = {
     ["Période d’un son de 100 Hz ?", ["0,01 s", "100 s", "0,1 s", "1 s"], "T = 1 ÷ 100."],
     ["Le son va plus vite dans…", ["l’acier", "l’air", "le vide", "l’air chaud"], "Milieu plus rigide."],
     ["Un sonar reçoit l’écho après 2 s dans l’eau. Profondeur ?", ["1 500 m", "3 000 m", "750 m", "340 m"], "1 500 × 2 ÷ 2."],
-    ["On compte 3 s entre l’éclair et le tonnerre. Distance ?", ["environ 1 km", "3 km", "340 m", "100 m"], "340 × 3 ≈ 1 020 m."],
-    ["La lumière blanche est…", ["un mélange de couleurs", "une seule couleur", "invisible", "un son"], "Décomposée par un prisme."],
-    ["Un concert à 100 dB est…", ["dangereux après quelques minutes", "sans risque", "inaudible", "silencieux"], "Au-delà de 85 dB."],
+    ["On compte 3 s entre l’éclair et le tonnerre. Distance ?", ["environ 1 km", "environ 3 km", "environ 340 m", "environ 100 m"], "340 × 3 ≈ 1 020 m."],
+    ["La lumière blanche est…", ["un mélange de couleurs", "une seule couleur", "une lumière invisible", "une onde sonore"], "Décomposée par un prisme."],
+    ["Un concert à 100 dB est…", ["dangereux après quelques minutes", "sans risque, même longtemps", "à peine audible pour l’oreille", "aussi calme qu’une bibliothèque"], "Au-delà de 85 dB."],
     ["L’échographie utilise…", ["des ultrasons", "des rayons X", "des infrasons", "la lumière visible"], "Sans danger."],
     ["Les ondes radio se propagent à la vitesse…", ["de la lumière", "du son", "d’une voiture", "nulle"], "Ondes électromagnétiques."],
     ["La lumière met environ … pour venir du Soleil", ["8 minutes", "8 secondes", "8 heures", "8 ans"], "150 millions de km."],
@@ -9449,16 +9455,22 @@ M["te-besoin"] = {
     ["Outils de prototypage ?", "Impression 3D, découpe laser."], ["Que vérifie un test ?", "Le respect du cahier des charges."]
   ],
   q: [
-    ["La CAO permet de…", ["modéliser un objet en 3D sur ordinateur", "vendre un objet", "recycler un objet", "programmer un robot uniquement"], "Conception assistée par ordinateur."],
+    ["La CAO permet de…", ["modéliser un objet en 3D sur ordinateur", "fabriquer un objet en grande série", "calculer le prix de vente d’un objet", "recycler un objet en fin de vie"], "Conception assistée par ordinateur."],
     ["« Être de couleur rouge vif » relève de…", ["la fonction d’estime", "la fonction d’usage", "la fonction technique", "l’analyse du cycle de vie"], "Ce qui plaît."],
-    ["Dans la bête à cornes, « dans quel but ? » donne…", ["la fonction d’usage", "le prix", "le matériau", "le niveau"], "Fonction principale."],
+    ["Dans la bête à cornes, « dans quel but ? » donne…", ["la fonction d’usage", "le prix de vente", "le matériau choisi", "le niveau attendu"], "Fonction principale."],
     ["Un niveau « ≤ 400 g » correspond au critère…", ["masse", "volume", "température", "couleur"], "Unité de masse."],
-    ["Le prototype sert à…", ["tester la solution avant la fabrication en série", "vendre au public", "remplacer le cahier des charges", "décorer"], "Vérification."],
-    ["Une fonction contrainte peut être…", ["respecter les normes de sécurité", "déplacer l’utilisateur", "vendre l’objet", "plaire à tout le monde"], "Exigence imposée."],
+    ["Le prototype sert à…", ["tester la solution avant la fabrication en série", "vendre l’objet au public dès le début", "remplacer le cahier des charges fonctionnel", "décorer la vitrine du magasin"], "Vérification."],
+    ["Une fonction contrainte peut être…", ["respecter les normes de sécurité", "permettre de se déplacer", "donner envie d’acheter l’objet", "augmenter les bénéfices"], "Exigence imposée."],
     ["Une double paroi sous vide est…", ["une solution technique", "une fonction d’estime", "un besoin", "un critère"], "Moyen concret."],
-    ["La première étape de conception est…", ["l’analyse du besoin", "la fabrication", "le recyclage", "la vente"], "Tout part du besoin."],
+    ["La première étape de conception est…", ["l’analyse du besoin", "la fabrication en série", "le recyclage de l’objet", "la mise en vente"], "Tout part du besoin."],
     ["Un critère doit être mesurable.", ["Vrai", "Faux"], "Pour vérifier la conformité."],
-    ["L’impression 3D dépose la matière…", ["couche par couche", "en un seul bloc", "par découpe", "par pliage"], "Fabrication additive."]
+    ["L’impression 3D dépose la matière…", ["couche par couche", "en un seul bloc", "par découpe", "par pliage"], "Fabrication additive."],
+    ["Une gourde isotherme sert à garder une boisson chaude ou froide. C’est sa…", ["fonction d’usage", "fonction d’estime", "solution technique", "contrainte de prix"], "La fonction d’usage dit à quoi sert l’objet."],
+    ["« Contenir 500 mL ± 10 mL » : quel volume est accepté ?", ["495 mL", "485 mL", "515 mL", "480 mL"], "La valeur doit être comprise entre 490 mL et 510 mL."],
+    ["Dans la bête à cornes, « à qui l’objet rend-il service ? » désigne…", ["l’utilisateur", "le matériau", "le fabricant de vis", "le niveau attendu"], "C’est la personne qui a le besoin."],
+    ["Pour la fonction « être transportable », un critère adapté est…", ["la masse à vide", "la couleur du bouchon", "le nom de la marque", "la date de sortie"], "Un critère se mesure : ici, en grammes."],
+    ["Un bouchon à vis avec joint est…", ["une solution technique", "une fonction d’usage", "un besoin vital", "un cahier des charges"], "C’est le moyen concret choisi pour fermer de façon étanche."],
+    ["Vérifier que l’objet respecte le cahier des charges, c’est l’étape…", ["des tests", "de l’extraction", "du recyclage", "de la vente"], "On teste le prototype avant de fabriquer en série."]
   ]
 };
 M["te-chaines"] = {
@@ -9480,7 +9492,12 @@ M["te-chaines"] = {
     ["Une courroie réalise la fonction…", ["transmettre", "acquérir", "alimenter", "communiquer"], "Transmission du mouvement."],
     ["Un capteur d’humidité dans une serre réalise…", ["acquérir", "traiter", "distribuer", "convertir"], "Il mesure une grandeur."],
     ["La carte programmable appartient à la chaîne…", ["d’information", "d’énergie", "de montage", "de recyclage"], "Elle traite."],
-    ["Une pompe à eau convertit l’énergie…", ["électrique en mécanique", "lumineuse en chimique", "mécanique en électrique", "thermique en lumineuse"], "C’est un actionneur."]
+    ["Une pompe à eau convertit l’énergie…", ["électrique en mécanique", "lumineuse en chimique", "mécanique en électrique", "thermique en lumineuse"], "C’est un actionneur."],
+    ["Une thermistance détecte…", ["la température", "la distance", "la luminosité", "l’humidité"], "C’est un capteur de température."],
+    ["Pour mesurer la distance d’un obstacle, on choisit un capteur…", ["à ultrasons", "d’humidité", "de luminosité", "de température"], "Il envoie un son et mesure le temps de l’écho."],
+    ["Une température qui varie de façon continue est une information…", ["analogique", "logique", "mécanique", "sonore"], "Une information logique n’a que deux états : 0 ou 1."],
+    ["Une résistance chauffante convertit l’énergie électrique en énergie…", ["thermique", "chimique", "lumineuse", "musculaire"], "Elle produit de la chaleur."],
+    ["Sur un portail automatique, la cellule photoélectrique sert à…", ["détecter un obstacle", "faire tourner le moteur", "stocker l’énergie", "transmettre le mouvement"], "C’est un capteur de sécurité : il fait rouvrir le portail."]
   ]
 };
 M["te-programmation"] = {
@@ -9495,13 +9512,18 @@ M["te-programmation"] = {
     ["« répéter 5 fois : avancer de 20 » : distance totale ?", ["100", "25", "20", "5"], "5 × 20."],
     ["Pour dessiner un carré, le lutin tourne de…", ["90°", "60°", "45°", "120°"], "360 ÷ 4."],
     ["« mettre a à 10 ; ajouter −3 à a » : a = ?", ["7", "13", "−3", "30"], "10 − 3."],
-    ["Une boucle infinie…", ["ne s’arrête jamais d’elle-même", "s’exécute une fois", "n’existe pas en Scratch", "s’arrête après 10 tours"], "Répéter indéfiniment."],
+    ["Une boucle infinie…", ["ne s’arrête jamais d’elle-même", "s’exécute une seule fois", "s’arrête toujours après 10 tours", "n’existe pas dans Scratch"], "Répéter indéfiniment."],
     ["« si n > 5 alors dire Grand sinon dire Petit » avec n = 5 ?", ["Petit", "Grand", "rien", "5"], "5 n’est pas > 5."],
-    ["Pour simuler un dé, on utilise…", ["un nombre aléatoire entre 1 et 6", "une boucle infinie", "une condition", "un capteur"], "Hasard."],
+    ["Pour simuler un dé, on utilise…", ["un nombre aléatoire entre 1 et 6", "une boucle répétée 6 fois", "une condition avec 6 réponses", "un capteur de mouvement"], "Hasard."],
     ["« mettre x à 1 ; répéter 3 fois : mettre x à x × 3 » : x = ?", ["27", "9", "3", "10"], "1 → 3 → 9 → 27."],
     ["Un hexagone régulier : nombre de répétitions ?", ["6", "5", "8", "60"], "6 côtés."],
-    ["Un bogue est…", ["une erreur de programme", "un capteur", "une variable", "une boucle"], "Bug."],
-    ["Initialiser une variable évite…", ["de garder une ancienne valeur", "les boucles", "les conditions", "l’affichage"], "Valeur de départ maîtrisée."]
+    ["Un bogue est…", ["une erreur de programme", "un capteur en panne", "une variable vide", "un bloc de couleur"], "Bug."],
+    ["Initialiser une variable évite…", ["de garder une ancienne valeur", "d’écrire des boucles", "d’utiliser des conditions", "d’afficher un message"], "Valeur de départ maîtrisée."],
+    ["« mettre x à 5 ; ajouter 2 à x ; mettre x à x × 3 » : x = ?", ["21", "11", "30", "17"], "5 + 2 = 7, puis 7 × 3 = 21."],
+    ["Pour tracer un triangle équilatéral, le lutin tourne à chaque fois de…", ["120°", "60°", "90°", "180°"], "360 ÷ 3 = 120."],
+    ["« quand le drapeau vert est cliqué » est…", ["un événement", "une variable", "une boucle", "une opération"], "Un événement déclenche le script."],
+    ["Une suite d’instructions exécutées l’une après l’autre s’appelle…", ["une séquence", "une condition", "une variable", "un capteur"], "C’est la structure la plus simple."],
+    ["« mettre score à 0 ; répéter 4 fois : ajouter 5 à score » : score final ?", ["20", "9", "5", "25"], "4 × 5 = 20."]
   ]
 };
 M["te-materiaux"] = {
@@ -9515,15 +9537,21 @@ M["te-materiaux"] = {
   ],
   q: [
     ["Le béton armé est…", ["un composite", "un métal pur", "un plastique", "un bois"], "Béton + acier."],
-    ["Le bois est un matériau…", ["organique et renouvelable", "métallique", "céramique", "fossile"], "Issu des arbres."],
+    ["Le bois est un matériau…", ["organique et renouvelable", "métallique et conducteur", "céramique et cassant", "fossile et non renouvelable"], "Issu des arbres."],
     ["Quel matériau conduit bien la chaleur ?", ["l’aluminium", "le polystyrène", "le bois", "le liège"], "Les métaux sont conducteurs."],
     ["Le verre se recycle…", ["presque à l’infini", "une seule fois", "jamais", "deux fois maximum"], "Sans perte de qualité."],
     ["Réparer un objet relève de…", ["réutiliser", "recycler", "incinérer", "extraire"], "Prolonger la durée de vie."],
-    ["L’ACV mesure…", ["l’impact environnemental sur toute la vie d’un produit", "le prix d’un produit", "la vitesse de fabrication", "la beauté d’un objet"], "Analyse du cycle de vie."],
-    ["Le moulage par injection convient…", ["aux grandes séries de pièces plastiques", "aux pièces uniques en bois", "au verre uniquement", "aux métaux précieux"], "Production de masse."],
+    ["L’ACV mesure…", ["l’impact environnemental sur toute la vie d’un produit", "le prix de vente d’un produit dans tous les pays", "la vitesse de fabrication d’un produit en usine", "la solidité d’un produit pendant son utilisation"], "Analyse du cycle de vie."],
+    ["Le moulage par injection convient…", ["aux grandes séries de pièces plastiques", "aux pièces uniques taillées dans le bois", "aux vitres et aux bouteilles en verre", "aux bijoux en métaux précieux"], "Production de masse."],
     ["L’éco-conception intervient…", ["dès la conception", "après la vente", "uniquement au recyclage", "jamais"], "Tout le cycle de vie."],
     ["Le plastique est un bon isolant électrique.", ["Vrai", "Faux"], "Gaines de câbles."],
-    ["Prolonger la durée de vie d’un objet est souvent plus efficace que le recycler.", ["Vrai", "Faux"], "Le recyclage consomme aussi de l’énergie."]
+    ["Prolonger la durée de vie d’un objet est souvent plus efficace que le recycler.", ["Vrai", "Faux"], "Le recyclage consomme aussi de l’énergie."],
+    ["Quelle est la première étape du cycle de vie d’un produit ?", ["l’extraction des matières", "la distribution en magasin", "l’utilisation par le client", "le recyclage des déchets"], "Tout commence par les matières premières."],
+    ["L’acier et la fonte sont des matériaux…", ["métalliques", "organiques", "céramiques", "composites"], "Comme l’aluminium et le cuivre."],
+    ["Le manche d’une casserole est souvent en plastique car c’est un…", ["isolant thermique", "conducteur thermique", "métal résistant", "matériau transparent"], "Il évite de se brûler."],
+    ["Pour une voiture thermique, l’étape la plus polluante est…", ["l’utilisation", "la distribution", "le recyclage", "la publicité"], "À cause du carburant brûlé pendant des années."],
+    ["La fibre de carbone est choisie pour un vélo de course car elle est…", ["légère et résistante", "lourde et souple", "fragile et peu chère", "facile à recycler"], "C’est un composite rigide et léger, mais cher et difficile à recycler."],
+    ["Acheter un téléphone reconditionné, c’est…", ["réutiliser", "recycler", "extraire", "composter"], "L’objet sert à nouveau sans être détruit."]
   ]
 };
 M["te-reseaux"] = {
@@ -9539,16 +9567,20 @@ M["te-reseaux"] = {
   q: [
     ["Le DNS sert à…", ["traduire un nom de domaine en adresse IP", "chiffrer les données", "relier les ordinateurs par câble", "stocker des vidéos"], "Annuaire d’Internet."],
     ["Le commutateur relie…", ["les appareils d’un même réseau local", "des réseaux différents", "un ordinateur à une imprimante uniquement", "des satellites"], "Réseau local."],
-    ["Le cadenas dans la barre d’adresse indique…", ["une connexion HTTPS chiffrée", "un site gratuit", "un virus", "une connexion lente"], "Sécurisé."],
-    ["Les paquets d’un même message…", ["peuvent prendre des chemins différents", "suivent toujours le même câble", "arrivent toujours dans l’ordre", "ne contiennent pas d’adresse"], "Routage."],
-    ["Le hameçonnage consiste à…", ["voler des identifiants par de faux messages", "pêcher en ligne", "accélérer Internet", "réparer un réseau"], "Phishing."],
+    ["Le cadenas dans la barre d’adresse indique…", ["une connexion HTTPS chiffrée", "un site entièrement gratuit", "un virus sur l’ordinateur", "une connexion trop lente"], "Sécurisé."],
+    ["Les paquets d’un même message…", ["peuvent prendre des chemins différents", "suivent toujours exactement le même câble", "arrivent toujours dans le bon ordre", "ne contiennent jamais d’adresse"], "Routage."],
+    ["Le hameçonnage consiste à…", ["voler des identifiants par de faux messages", "accélérer Internet grâce à un logiciel", "réparer un réseau tombé en panne", "bloquer les publicités sur un site"], "Phishing."],
     ["La fibre optique transporte…", ["de la lumière", "de l’électricité", "du son", "de l’eau"], "Très haut débit."],
     ["Le RGPD protège…", ["les données personnelles", "les routeurs", "les mots de passe Wi-Fi uniquement", "les jeux vidéo"], "Règlement européen."],
     ["Un serveur…", ["fournit un service", "demande un service", "est toujours un téléphone", "n’est jamais connecté"], "Modèle client-serveur."],
     ["Un mot de passe identique pour tous ses comptes est une bonne pratique.", ["Faux", "Vrai"], "Un piratage les compromet tous."],
     ["La box relie le réseau domestique…", ["à Internet", "à la télévision uniquement", "au réseau électrique", "à l’imprimante uniquement"], "Fournisseur d’accès."],
-    ["Pour apprendre à reconnaître des chats, une IA a besoin…", ["de beaucoup d’images d’exemple", "d’un vrai chat", "d’une seule photo", "d’un microscope"], "Ce sont les données d’entraînement."],
-    ["Une intelligence artificielle donne toujours une réponse exacte.", ["Faux", "Vrai"], "Elle peut se tromper ou inventer : il faut vérifier."]
+    ["Pour apprendre à reconnaître des chats, une IA a besoin…", ["de beaucoup d’images d’exemple", "d’une seule photo très nette", "de la définition du mot « chat »", "d’un microscope et d’une caméra"], "Ce sont les données d’entraînement."],
+    ["Une intelligence artificielle donne toujours une réponse exacte.", ["Faux", "Vrai"], "Elle peut se tromper ou inventer : il faut vérifier."],
+    ["192.168.1.15 est…", ["une adresse IP", "un nom de domaine", "un mot de passe", "un numéro de série"], "Elle identifie un appareil sur le réseau."],
+    ["Quelle liaison est sans fil ?", ["le Bluetooth", "le câble Ethernet", "la fibre optique", "le câble USB"], "Comme le Wi-Fi et la 4G."],
+    ["Le routeur sert à…", ["relier des réseaux différents", "imprimer des documents", "stocker des sites web", "traduire une langue"], "Il choisit aussi le chemin des données."],
+    ["La double authentification demande…", ["une deuxième preuve d’identité", "deux ordinateurs allumés", "deux connexions Internet", "un mot de passe plus court"], "Par exemple un code reçu sur le téléphone."]
   ]
 };
 M["te-innovation"] = {
@@ -9569,7 +9601,13 @@ M["te-innovation"] = {
     ["Les métaux rares sont surtout utilisés dans…", ["l’électronique", "le bois", "le verre", "le papier"], "Smartphones, batteries."],
     ["Une invention non commercialisée est une innovation.", ["Faux", "Vrai"], "Elle doit être adoptée."],
     ["Bougie, lampe à pétrole, lampe de poche : ces objets ont en commun…", ["le même besoin : éclairer", "la même source d’énergie", "la même date d’invention", "les mêmes matériaux"], "Des objets qui répondent au même besoin."],
-    ["Le premier portable commercialisé pesait près de…", ["1 kg", "100 g", "10 kg", "10 g"], "1983."]
+    ["Le premier portable commercialisé pesait près de…", ["1 kg", "100 g", "10 kg", "10 g"], "1983."],
+    ["Le premier téléphone est breveté en 1876 par…", ["Graham Bell", "Thomas Edison", "Louis Pasteur", "Gustave Eiffel"], "Alexander Graham Bell."],
+    ["Les objets d’une même lignée ont en commun…", ["la fonction d’usage", "le matériau", "la source d’énergie", "le prix de vente"], "Ils répondent au même besoin à des époques différentes."],
+    ["Dans une lampe à incandescence, environ 90 % de l’énergie devient…", ["de la chaleur", "de la lumière", "du son", "du mouvement"], "C’est pourquoi elle consomme beaucoup."],
+    ["Quelle lampe consomme le moins d’électricité pour le même éclairage ?", ["la LED", "la lampe à incandescence", "la lampe halogène", "la lampe fluocompacte"], "Elle dure aussi plus longtemps."],
+    ["Passer des plastiques lourds aux composites légers, c’est une évolution liée…", ["aux matériaux", "aux couleurs", "aux brevets", "aux publicités"], "De nouveaux matériaux font évoluer les objets."],
+    ["Le premier appel depuis un téléphone portable date de…", ["1973", "1876", "1950", "2007"], "Dix ans avant le premier portable vendu au public."]
   ]
 };
 
@@ -9591,10 +9629,10 @@ M["svt-genetique"] = {
   q: [
     ["Combien de paires de chromosomes chez l’humain ?", ["23", "46", "22", "24"], "46 chromosomes."],
     ["Une personne XY est…", ["un homme", "une femme", "porteuse de trisomie", "impossible"], "Chromosomes sexuels masculins."],
-    ["Un allèle récessif s’exprime…", ["s’il est présent en deux exemplaires", "toujours", "jamais", "s’il est seul"], "Sinon il est masqué."],
+    ["Un allèle récessif s’exprime…", ["s’il est présent en deux exemplaires", "même en un seul exemplaire", "seulement chez les garçons", "s’il est avec un allèle dominant"], "Sinon il est masqué."],
     ["Parents A/O et B/O : leur enfant peut être du groupe…", ["A, B, AB ou O", "seulement AB", "seulement O", "A ou B seulement"], "Toutes les combinaisons sont possibles."],
-    ["Les cellules filles d’une mitose sont…", ["identiques à la cellule mère", "toutes différentes", "à 23 chromosomes", "sans noyau"], "Copie conforme."],
-    ["Le caryotype permet de…", ["repérer une anomalie du nombre de chromosomes", "connaître le groupe sanguin", "voir les gènes un par un", "mesurer la taille"], "Photographie des chromosomes."],
+    ["Les cellules filles d’une mitose sont…", ["identiques à la cellule mère", "toutes différentes entre elles", "à 23 chromosomes chacune", "dépourvues de noyau"], "Copie conforme."],
+    ["Le caryotype permet de…", ["repérer une anomalie du nombre de chromosomes", "connaître le groupe sanguin d’une personne", "voir chacun des gènes un par un", "prévoir la taille d’un enfant à l’âge adulte"], "Photographie des chromosomes."],
     ["L’ADN se trouve principalement…", ["dans le noyau", "dans le sang uniquement", "dans les os", "à l’extérieur des cellules"], "Information génétique."],
     ["Deux parents non malades ont un enfant malade. L’allèle de la maladie est…", ["récessif", "dominant", "absent", "codominant"], "Masqué chez les parents."],
     ["Les UV peuvent provoquer…", ["des mutations", "la mitose", "la fécondation", "la photosynthèse"], "Agent mutagène."],
@@ -9623,15 +9661,15 @@ M["svt-reproduction"] = {
     ["La nidation a lieu dans…", ["l’utérus", "la trompe", "l’ovaire", "le vagin"], "Environ une semaine après la fécondation."],
     ["L’hormone masculine principale est…", ["la testostérone", "la progestérone", "l’insuline", "l’œstrogène"], "Produite par les testicules."],
     ["La méiose produit des cellules à…", ["23 chromosomes", "46 chromosomes", "92 chromosomes", "12 chromosomes"], "Gamètes."],
-    ["Le placenta permet…", ["les échanges entre mère et fœtus", "la fécondation", "la production d’ovules", "la digestion"], "Nutriments et dioxygène."],
+    ["Le placenta permet…", ["les échanges entre mère et fœtus", "la fécondation de l’ovule", "la production des ovules", "la digestion des aliments du fœtus"], "Nutriments et dioxygène."],
     ["Les vrais jumeaux sont toujours de même sexe.", ["Vrai", "Faux"], "Même cellule-œuf."],
     ["Les faux jumeaux proviennent…", ["de deux cellules-œufs", "d’une seule cellule-œuf", "d’un seul spermatozoïde", "d’une mitose"], "Deux ovules fécondés."],
-    ["Les règles correspondent…", ["à l’élimination de la muqueuse utérine", "à l’ovulation", "à la fécondation", "à la nidation"], "Début du cycle."],
+    ["Les règles correspondent…", ["à l’élimination de la muqueuse utérine", "à la libération d’un ovule", "à la rencontre des deux gamètes", "à l’installation de l’embryon"], "Début du cycle."],
     ["Qui commande le fonctionnement des ovaires ?", ["le cerveau", "l’estomac", "le cœur", "les reins"], "Hypophyse."],
     ["Le préservatif protège…", ["des IST et des grossesses", "seulement des grossesses", "seulement des IST", "de rien"], "Double protection."],
     ["La fécondation rétablit…", ["46 chromosomes", "23 chromosomes", "92 chromosomes", "les chromosomes X uniquement"], "23 + 23."],
-    ["Les spermatozoïdes sont produits…", ["en continu dès la puberté", "une fois par mois", "dès la naissance", "seulement à 18 ans"], "Production continue."],
-    ["La contraception d’urgence se prend…", ["le plus tôt possible après un rapport à risque", "un mois après", "avant la puberté", "uniquement pendant les règles"], "Efficacité décroissante avec le temps."],
+    ["Les spermatozoïdes sont produits…", ["en continu dès la puberté", "une seule fois par mois", "en continu dès la naissance", "seulement à partir de 18 ans"], "Production continue."],
+    ["La contraception d’urgence se prend…", ["le plus tôt possible après un rapport à risque", "un mois après le rapport à risque", "chaque matin, comme la pilule", "uniquement pendant les règles"], "Efficacité décroissante avec le temps."],
     ["Le vaccin contre le papillomavirus est proposé…", ["au collège", "uniquement aux adultes", "à la naissance", "jamais"], "Prévention des IST et de cancers."],
     ["La méiose et la fécondation expliquent la diversité génétique.", ["Vrai", "Faux"], "Double hasard."]
   ]
@@ -9651,14 +9689,14 @@ M["svt-evolution"] = {
   ],
   q: [
     ["La baleine est classée avec…", ["les mammifères", "les poissons", "les oiseaux", "les reptiles"], "Poils (à la naissance), mamelles."],
-    ["L’humain descend…", ["d’un ancêtre commun avec le chimpanzé", "du chimpanzé", "du gorille", "du singe actuel"], "Ancêtre commun il y a environ 7 Ma."],
+    ["L’humain descend…", ["d’un ancêtre commun avec le chimpanzé", "du chimpanzé que l’on connaît aujourd’hui", "du gorille, devenu bipède peu à peu", "d’un ancêtre commun avec les dinosaures seuls"], "Ancêtre commun il y a environ 7 Ma."],
     ["La sélection naturelle agit sur…", ["des variations déjà présentes", "des besoins des individus", "les volontés des espèces", "rien"], "Les mutations apparaissent au hasard."],
     ["Les membres de la chauve-souris et de l’humain ont la même organisation osseuse car…", ["ils ont un ancêtre commun", "ils volent tous les deux", "c’est un hasard", "ils mangent la même chose"], "Homologie."],
     ["Darwin publie « L’Origine des espèces » en…", ["1859", "1789", "1905", "1950"], "Théorie de la sélection naturelle."],
-    ["Une crise biologique est…", ["une disparition massive d’espèces", "une mutation", "une maladie", "une migration"], "Cinq majeures."],
+    ["Une crise biologique est…", ["une disparition massive d’espèces", "une mutation chez un individu", "une maladie contagieuse", "une migration de troupeaux"], "Cinq majeures."],
     ["La Terre s’est formée il y a…", ["4,6 milliards d’années", "4,6 millions d’années", "13,8 milliards d’années", "66 millions d’années"], "Âge de la Terre."],
-    ["La phalène foncée devient majoritaire avec la pollution car…", ["elle est mieux camouflée sur les troncs noircis", "elle mange la suie", "elle mute volontairement", "elle vole plus vite"], "Sélection naturelle."],
-    ["Les fossiles sont…", ["des restes d’êtres vivants conservés dans les roches", "des roches volcaniques", "des minéraux précieux", "des cellules actuelles"], "Témoins du passé."],
+    ["La phalène foncée devient majoritaire avec la pollution car…", ["elle est mieux camouflée sur les troncs noircis", "elle se nourrit de la suie déposée sur les troncs", "elle change volontairement de couleur", "elle vole plus vite que les phalènes claires"], "Sélection naturelle."],
+    ["Les fossiles sont…", ["des restes d’êtres vivants conservés dans les roches", "des roches produites par des volcans anciens", "des minéraux précieux formés en profondeur", "des cellules vivantes conservées dans la glace"], "Témoins du passé."],
     ["Une mutation est toujours défavorable.", ["Faux", "Vrai"], "Elle peut être favorable, défavorable ou neutre."],
     ["La biodiversité comprend…", ["écosystèmes, espèces, gènes", "seulement les animaux", "seulement les plantes", "seulement les espèces rares"], "Trois niveaux."],
     ["Le frelon asiatique est…", ["une espèce invasive", "une espèce endémique protégée", "un mammifère", "une plante"], "Arrivé en France en 2004."],
@@ -9681,20 +9719,20 @@ M["svt-immunite"] = {
   ],
   q: [
     ["Le VIH détruit…", ["certains lymphocytes T", "les globules rouges", "les neurones", "les os"], "Affaiblit l’immunité."],
-    ["Après un second contact avec un microbe, la production d’anticorps est…", ["plus rapide et plus forte", "plus lente", "identique", "nulle"], "Mémoire immunitaire."],
+    ["Après un second contact avec un microbe, la production d’anticorps est…", ["plus rapide et plus forte", "plus lente et plus faible", "identique à la première", "presque nulle"], "Mémoire immunitaire."],
     ["La réaction inflammatoire est…", ["rapide et non spécifique", "lente et spécifique", "inexistante chez l’humain", "provoquée par les antibiotiques"], "Première ligne."],
     ["Un virus se multiplie…", ["dans les cellules", "seul dans l’eau", "dans l’air", "dans les antibiotiques"], "Parasite obligatoire."],
     ["La tuberculose est due à…", ["une bactérie", "un virus", "un champignon", "un parasite animal"], "Bacille de Koch."],
     ["Les anticorps sont…", ["spécifiques d’un antigène", "efficaces contre tous les microbes", "des globules blancs", "des antibiotiques"], "Reconnaissance précise."],
     ["Se laver les mains relève de…", ["l’asepsie", "l’antisepsie", "la vaccination", "la phagocytose"], "Prévention de la contamination."],
-    ["Un vaccin contient…", ["un microbe atténué, tué ou un fragment", "des antibiotiques", "des anticorps de la mère", "des lymphocytes"], "Il entraîne la mémoire."],
-    ["L’allergie est…", ["une réaction excessive du système immunitaire", "une infection bactérienne", "une maladie génétique uniquement", "une absence d’immunité"], "Contre une substance inoffensive."],
+    ["Un vaccin contient…", ["un microbe atténué, tué ou un fragment", "des antibiotiques très dosés", "des anticorps venus de la mère", "des lymphocytes d’un donneur"], "Il entraîne la mémoire."],
+    ["L’allergie est…", ["une réaction excessive du système immunitaire", "une infection causée par une bactérie", "une absence totale de défenses immunitaires", "une maladie due à un manque de vitamines"], "Contre une substance inoffensive."],
     ["Les phagocytes sont…", ["des globules blancs", "des globules rouges", "des plaquettes", "des neurones"], "Ils ingèrent les microbes."],
     ["La peau est une barrière naturelle.", ["Vrai", "Faux"], "Elle empêche l’entrée des microbes."],
     ["Pour une angine virale, le médecin prescrit…", ["pas d’antibiotiques", "des antibiotiques", "un vaccin immédiat", "une greffe"], "Inefficaces contre les virus."],
-    ["L’immunité collective protège…", ["aussi les personnes non vaccinées", "seulement les vaccinés", "personne", "seulement les animaux"], "Moins de circulation du microbe."],
+    ["L’immunité collective protège…", ["aussi les personnes non vaccinées", "seulement les personnes vaccinées", "seulement les personnes âgées", "seulement les personnes déjà malades"], "Moins de circulation du microbe."],
     ["La mémoire immunitaire est assurée par…", ["les lymphocytes mémoire", "les globules rouges", "les phagocytes uniquement", "les antibiotiques"], "Ils persistent après la guérison."],
-    ["La contamination est…", ["l’entrée d’un microbe dans l’organisme", "sa multiplication", "la guérison", "la vaccination"], "L’infection vient ensuite."]
+    ["La contamination est…", ["l’entrée d’un microbe dans l’organisme", "la multiplication d’un microbe", "la destruction d’un microbe", "l’injection d’un vaccin"], "L’infection vient ensuite."]
   ]
 };
 M["svt-nerveux"] = {
@@ -9712,11 +9750,11 @@ M["svt-nerveux"] = {
   q: [
     ["La moelle épinière est un…", ["centre nerveux", "nerf moteur", "récepteur", "muscle"], "Elle commande les réflexes."],
     ["Le message nerveux va du récepteur au centre nerveux par…", ["un nerf sensitif", "un nerf moteur", "le sang", "la moelle osseuse"], "Sens afférent."],
-    ["La synapse est…", ["la zone de contact entre deux neurones", "le centre du cerveau", "un muscle", "un os"], "Transmission chimique."],
+    ["La synapse est…", ["la zone de contact entre deux neurones", "la partie centrale du cerveau humain", "le muscle qui commande un réflexe", "la membrane qui entoure un os"], "Transmission chimique."],
     ["Retirer sa main d’une plaque chaude est…", ["un réflexe", "un mouvement volontaire", "une hormone", "une émotion"], "Commandé par la moelle épinière."],
     ["Le nerf optique relie…", ["l’œil au cerveau", "l’oreille au cerveau", "le cerveau aux muscles", "le cœur au cerveau"], "Nerf sensitif."],
     ["Les drogues agissent souvent…", ["au niveau des synapses", "sur les os", "sur l’estomac uniquement", "sur les cheveux"], "Imitent ou bloquent des neurotransmetteurs."],
-    ["Le manque de sommeil provoque…", ["une baisse d’attention et de mémoire", "une meilleure concentration", "une croissance plus rapide", "aucun effet"], "Le sommeil consolide la mémoire."],
+    ["Le manque de sommeil provoque…", ["une baisse d’attention et de mémoire", "une meilleure concentration en classe", "une croissance plus rapide des os", "une augmentation de la mémoire"], "Le sommeil consolide la mémoire."],
     ["Un muscle est…", ["un effecteur", "un récepteur", "un centre nerveux", "un nerf"], "Il réalise la réponse."],
     ["Le message dans un axone est…", ["électrique", "chimique", "sonore", "lumineux"], "Influx nerveux."],
     ["Les neurotransmetteurs sont libérés…", ["dans la synapse", "dans le sang", "dans l’estomac", "dans l’air"], "Entre deux neurones."],
@@ -9744,15 +9782,15 @@ M["svt-terre"] = {
     ["L’Islande est située sur…", ["une dorsale", "une zone de collision", "une fosse", "un plateau continental stable"], "Dorsale médio-atlantique."],
     ["Les Alpes se sont formées par…", ["collision", "divergence", "subduction océanique uniquement", "volcanisme"], "Plaques africaine et eurasiatique."],
     ["La lithosphère est…", ["rigide", "liquide", "gazeuse", "ductile"], "Elle forme les plaques."],
-    ["Un sismographe enregistre…", ["les ondes sismiques", "la température", "le vent", "la pluie"], "Vibrations du sol."],
+    ["Un sismographe enregistre…", ["les ondes sismiques", "la température", "la force du vent", "la quantité de pluie"], "Vibrations du sol."],
     ["La magnitude mesure…", ["l’énergie libérée", "les dégâts", "le nombre de morts", "la durée"], "Échelle de Richter."],
     ["Les nuées ardentes sont caractéristiques d’un volcanisme…", ["explosif", "effusif", "éteint", "sous-marin calme"], "Très dangereux."],
     ["Le Piton de la Fournaise est un volcan…", ["effusif", "explosif", "éteint", "de boue"], "Coulées de lave fluide."],
-    ["Un tsunami est provoqué principalement par…", ["un séisme sous-marin", "une tempête", "la marée", "un orage"], "Soulèvement du fond océanique."],
+    ["Un tsunami est provoqué principalement par…", ["un séisme sous-marin", "une forte tempête", "une grande marée", "un orage violent"], "Soulèvement du fond océanique."],
     ["La dérive des continents a été proposée par…", ["Wegener", "Darwin", "Newton", "Pasteur"], "1912."],
     ["Les plaques se déplacent grâce à…", ["la convection du manteau", "le vent", "la rotation de la Lune", "les marées"], "Mouvements lents du manteau."],
     ["On peut prévoir précisément la date d’un séisme.", ["Faux", "Vrai"], "On connaît les zones à risque, pas les dates."],
-    ["Réduire la vulnérabilité, c’est par exemple…", ["construire des bâtiments parasismiques", "supprimer l’aléa", "arrêter les plaques", "boucher les volcans"], "On agit sur les enjeux."],
+    ["Réduire la vulnérabilité, c’est par exemple…", ["construire des bâtiments parasismiques", "empêcher les séismes de se produire", "arrêter le mouvement des plaques", "boucher le cratère des volcans"], "On agit sur les enjeux."],
     ["La croûte océanique est plus épaisse que la croûte continentale.", ["Faux", "Vrai"], "7 km contre 30 km environ."],
     ["La ceinture de feu entoure…", ["le Pacifique", "l’Atlantique", "la Méditerranée", "l’océan Indien"], "Zones de subduction."]
   ]
@@ -9773,7 +9811,7 @@ M["svt-climat"] = {
     ["Le climat se calcule sur au moins…", ["30 ans", "1 an", "10 jours", "100 ans"], "Moyenne sur 30 ans."],
     ["Le principal gaz à effet de serre émis par les humains est…", ["le CO₂", "l’oxygène", "l’azote", "l’hélium"], "Combustion des énergies fossiles."],
     ["L’effet de serre naturel est…", ["indispensable à la vie", "dangereux", "inexistant", "dû uniquement aux humains"], "Sans lui, −18 °C."],
-    ["La montée du niveau des océans est due à…", ["la fonte des glaces et la dilatation de l’eau", "la pluie", "les marées", "les volcans"], "Réchauffement."],
+    ["La montée du niveau des océans est due à…", ["la fonte des glaces et la dilatation de l’eau", "l’augmentation du nombre de marées", "l’activité des volcans sous-marins", "la pluie qui tombe sur les océans"], "Réchauffement."],
     ["Végétaliser une ville contre les canicules est…", ["de l’adaptation", "de l’atténuation", "de la météo", "de la pollution"], "On vit avec les effets."],
     ["Les forêts…", ["stockent du carbone", "émettent surtout du méthane", "réchauffent le climat", "n’ont aucun rôle"], "Photosynthèse."],
     ["L’accord de Paris date de…", ["2015", "1997", "2021", "1992"], "COP21."],
@@ -9781,10 +9819,10 @@ M["svt-climat"] = {
     ["L’acidification des océans menace…", ["les coraux", "les volcans", "les nuages", "les déserts"], "Le CO₂ dissous acidifie l’eau."],
     ["La température moyenne mondiale a augmenté d’environ … depuis 1850", ["1,4 °C", "12 °C", "0,01 °C", "5 °C"], "Bilan des scientifiques du climat pour 2025."],
     ["Le charbon est une ressource…", ["non renouvelable", "renouvelable", "inépuisable", "biologique récente"], "Formé en millions d’années."],
-    ["Le GIEC rassemble…", ["des scientifiques experts du climat", "des chefs d’État", "des militaires", "des entreprises pétrolières"], "Synthèse des connaissances."],
+    ["Le GIEC rassemble…", ["des scientifiques experts du climat", "des chefs d’État et de gouvernement", "des militaires spécialistes du climat", "des dirigeants d’entreprises pétrolières"], "Synthèse des connaissances."],
     ["Une canicule isolée prouve le réchauffement climatique.", ["Faux", "Vrai"], "Le climat s’étudie sur le long terme, même si les canicules deviennent plus fréquentes."],
     ["Prendre le vélo plutôt que la voiture relève de…", ["l’atténuation", "l’adaptation", "la météorologie", "la tectonique"], "Moins d’émissions."],
-    ["La pollinisation est…", ["un service rendu par les écosystèmes", "une pollution", "une maladie", "un phénomène volcanique"], "Abeilles et insectes."]
+    ["La pollinisation est…", ["un service rendu par les écosystèmes", "une forme de pollution de l’air", "une maladie qui touche les plantes", "un phénomène lié aux volcans"], "Abeilles et insectes."]
   ]
 };
 M["svt-nutrition"] = {
@@ -9810,10 +9848,10 @@ M["svt-nutrition"] = {
     ["Les enzymes digestives agissent mieux à…", ["37 °C", "0 °C", "100 °C", "−10 °C"], "Température du corps."],
     ["Le microbiote intestinal est formé…", ["de bactéries", "de neurones", "de globules rouges", "d’os"], "Milliards de micro-organismes."],
     ["La respiration cellulaire produit…", ["de l’énergie", "du glucose", "du dioxygène", "des enzymes"], "À partir de glucose et de dioxygène."],
-    ["Les fibres alimentaires favorisent…", ["un bon transit intestinal", "la prise de poids", "la carie", "rien"], "Elles nourrissent aussi le microbiote."],
+    ["Les fibres alimentaires favorisent…", ["un bon transit intestinal", "une prise de poids rapide", "la formation de caries", "une hausse du sucre sanguin"], "Elles nourrissent aussi le microbiote."],
     ["Le cœur est un muscle.", ["Vrai", "Faux"], "Muscle creux."],
-    ["L’amidon se trouve surtout dans…", ["le pain et les pâtes", "la viande", "l’huile", "l’eau"], "Féculents."],
-    ["Les lipides sont digérés en…", ["acides gras et glycérol", "glucose", "acides aminés", "vitamines"], "Grâce à des enzymes (lipases)."]
+    ["L’amidon se trouve surtout dans…", ["le pain et les pâtes", "la viande et le poisson", "l’huile et le beurre", "l’eau et les fruits"], "Féculents."],
+    ["Les lipides sont digérés en…", ["acides gras et glycérol", "glucose et amidon", "acides aminés et eau", "vitamines et fibres"], "Grâce à des enzymes (lipases)."]
   ]
 };
 
@@ -10041,6 +10079,30 @@ var known = store.get("known", {});
 var scores = store.get("scores", {});
 var missed = store.get("missed", {});
 var qmode = store.get("qmode", "10");
+/* ---------- révision espacée : ce qui est su revient quelques jours plus tard ----------
+   Cartes : data.rev[id] = jour prévu × 10 + niveau (0 à 3). « Je sais » le jour prévu fait passer au niveau suivant, « À revoir » repart de zéro.
+   Une carte sue avant cette nouveauté n'a pas de date : elle revient à un jour fixe, étalé sur deux semaines, sans rien écrire (deux appareils sont donc d'accord).
+   Questions : une erreur corrigée quitte « Mes erreurs » (data.missed) et revient une fois 3 jours après (data.rattr[id] = jour prévu, 0 = terminé). */
+var REV_J = [2, 5, 14, 30], REV_0 = 20819, ERR_J = 3; /* REV_0 : 1er janvier 2027, en jours depuis 1970 */
+function jour() { var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+function revJour(R, id) { if (R[id]) return Math.floor(R[id] / 10); var h = 0; for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) % 9973; return REV_0 + h % 14; }
+function aRevoir(R, id) { return known[id] === 1 && revJour(R, id) <= jour(); }
+function noteCarte(id, su) {
+  var R = Object.assign({}, store.get("rev", {})), j = jour();
+  if (!su) R[id] = 0;
+  else if (known[id] !== 1) R[id] = (j + REV_J[0]) * 10;
+  else if (aRevoir(R, id)) { var n = Math.min(REV_J.length - 1, (R[id] ? R[id] % 10 : 0) + 1); R[id] = (j + REV_J[n]) * 10 + n; }
+  known[id] = su ? 1 : 0; store.set("known", known); store.set("rev", R);
+}
+/* d'abord les cartes à vérifier, puis les nouvelles et les ratées, enfin celles qui sont sues */
+function trieCartes(l) { var R = store.get("rev", {}), rang = function (x) { return known[x.id] !== 1 ? 1 : aRevoir(R, x.id) ? 0 : 2; }; return [0, 1, 2].reduce(function (a, k) { return a.concat(l.filter(function (x) { return rang(x) === k; })); }, []); }
+function errPrevue(T, id) { return !missed[id] && T[id] > 0 && T[id] <= jour(); }
+/* à appeler avant de modifier « missed ». Renvoie vrai si la question vient d'être corrigée et reviendra */
+function noteErreur(T, id, ok) {
+  if (ok && missed[id]) { T[id] = jour() + ERR_J; return true; }
+  if (T[id] > 0 && (!ok || T[id] <= jour())) T[id] = 0;
+  return false;
+}
 function isTF(o) { return o.length === 2 && o.indexOf("Vrai") > -1 && o.indexOf("Faux") > -1; }
 
 /* ---------- index ---------- */
@@ -10173,7 +10235,7 @@ function mountDeck(root, list, opt) {
       '<div class="deck-top"><span>Carte ' + (i + 1) + ' / ' + order.length + '</span><span class="pill" style="--sub:' + col(c.sub) + ';--ink:' + ink(c.sub) + '"><span>' + S[c.sub].name + ' · ' + c.chap + '</span></span></div>' +
       '<button class="fc" style="--sub:' + col(c.sub) + ';--ink:' + ink(c.sub) + '" data-act="flip" aria-label="Retourner la carte">' +
         '<span class="fc-in">' +
-          '<span class="fc-face fc-front"><span class="fc-k">Question</span><span class="fc-t">' + c.q + '</span><span class="fc-hint">' + (st === 1 ? "Déjà maîtrisée · " : st === 0 ? "À revoir · " : "") + 'Touche la carte pour voir la réponse</span></span>' +
+          '<span class="fc-face fc-front"><span class="fc-k">Question</span><span class="fc-t">' + c.q + '</span><span class="fc-hint">' + (aRevoir(store.get("rev", {}), c.id) ? "Tu la savais, et maintenant ? · " : st === 1 ? "Déjà maîtrisée · " : st === 0 ? "À revoir · " : "") + 'Touche la carte pour voir la réponse</span></span>' +
           '<span class="fc-face fc-back"><span class="fc-k">Réponse</span><span class="fc-t">' + c.a + '</span><span class="fc-st">Tu la savais ?</span></span>' +
         '</span></button>' +
       '<div class="deck-actions"><button class="btn" data-act="no">✕ À revoir</button><button class="btn btn-fill" data-act="yes">✓ Je sais</button></div>' +
@@ -10187,7 +10249,7 @@ function mountDeck(root, list, opt) {
   /* la carte « rentre » dans le bouton choisi, comme dans un dossier */
   function rate(a) {
     if (busy) return;
-    known[order[i].id] = a === "yes" ? 1 : 0; store.set("known", known); i++;
+    noteCarte(order[i].id, a === "yes"); i++;
     if (opt.onChange) opt.onChange();
     var fc = root.querySelector(".fc"), btn = root.querySelector('[data-act="' + a + '"]');
     if (calm || !fc || !btn || !fc.animate) { draw(); return; }
@@ -10307,6 +10369,7 @@ function mountQuiz(root, list, opt) {
     var q = items[i], ok = q.o[k].ok;
     if (ok) score++; else wrong.push(q);
     bySub[q.sub] = bySub[q.sub] || { n: 0, ok: 0 }; bySub[q.sub].n++; if (ok) bySub[q.sub].ok++;
+    var T = Object.assign({}, store.get("rattr", {})), revient = noteErreur(T, q.id, ok); store.set("rattr", T);
     if (!ok || missed[q.id]) logSet("mlog", q.id, !ok);
     if (ok) delete missed[q.id]; else missed[q.id] = 1;
     store.set("missed", missed);
@@ -10317,7 +10380,7 @@ function mountQuiz(root, list, opt) {
     root.querySelector(".qz-score").textContent = score;
     var fb = root.querySelector(".qz-fb");
     fb.hidden = false; fb.className = "qz-fb " + (ok ? "ok" : "ko");
-    fb.innerHTML = '<b>' + (ok ? "Bonne réponse." : "Pas tout à fait.") + '</b><p>' + q.ex + '</p><button class="btn btn-fill" data-act="next">' + (i + 1 < items.length ? "Question suivante →" : "Voir mon score") + '</button>' + repBtn(q.id, q.q);
+    fb.innerHTML = '<b>' + (ok ? "Bonne réponse." : "Pas tout à fait.") + '</b><p>' + q.ex + '</p>' + (revient ? '<p class="qz-rv">Elle reviendra dans ' + ERR_J + ' jours, pour vérifier que c’est acquis.</p>' : "") + '<button class="btn btn-fill" data-act="next">' + (i + 1 < items.length ? "Question suivante →" : "Voir mon score") + '</button>' + repBtn(q.id, q.q);
     linkify(fb, q.id.split("/")[0]);
     fb.querySelector("button").focus({ preventScroll: true });
   }
@@ -10490,14 +10553,14 @@ function daysLeft() { var t = new Date(); return Math.max(0, Math.round((new Dat
 var JOURS = ["DIMANCHE", "LUNDI", "MARDI", "MERCREDI", "JEUDI", "VENDREDI", "SAMEDI"];
 function shortName(s) { return s.name.split(" ·")[0]; }
 function viewHome2() {
-  var st = streakInfo(), days = defiDays(), sc = days[dayKey()], t = new Date(), j = daysLeft();
+  var st = streakInfo(), days = defiDays(), sc = days[dayKey()], t = new Date();
   return '<section class="wrap d2">' +
     '<p class="d2-hi">' + JOURS[t.getDay()] + ' ' + t.getDate() + (USER ? ' · ' + esc(USER.name.split(" ")[0]).toUpperCase() : "") + '</p>' +
     '<div class="d2-days"><b>AUJOURD’HUI</b>' + [1, 2, 3, 4].map(function (k) { return '<span>' + addDays(t, k).getDate() + '</span>'; }).join("") + '</div>' +
     (defiLocked() ? '<button type="button" class="d2-blk d2-defi is-locked" data-pay><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">ACCÈS COMPLET</span><span class="d2-n" aria-label="À débloquer">🔒</span></button>' + payBan() :
     '<a class="d2-blk d2-defi' + (st.today ? " is-done" : "") + '" href="#defi"><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">' + FLAME + ' ' + st.n + (st.n > 1 ? " JOURS" : " JOUR") + '</span><span class="d2-n">' + (st.today ? sc + "/10" : "10 Q") + '</span></a>' +
     weekStrip() + payBan()) +
-    '<a class="d2-blk d2-count" href="#examen"><span class="d2-t">J-' + j + '</span><span class="d2-n">BREVET · 24 JUIN</span></a>' +
+    '<a class="d2-blk d2-count" href="#examen"><span class="d2-t">' + jMoins() + '</span><span class="d2-n">BREVET · 24 JUIN</span></a>' +
     '<p class="d2-lab">MATIÈRES</p>' +
     SUBJECTS.map(function (s) { var p = subPct(s.id); return '<a class="d2-blk d2-sb' + (p >= 80 ? " is-done" : "") + '" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="d2-t">' + shortName(s).toUpperCase() + '</span><span class="d2-n">' + p + '%</span></a>'; }).join("") +
   '</section>';
@@ -10541,7 +10604,6 @@ function setupDA2() {
 }
 function viewHome() {
   if (DA2) return viewHome2();
-  var nb = function (k) { return CH.reduce(function (a, c) { return a + (c.locked ? c.nb[k] : c[k].length); }, 0); }, nCards = nb("cards"), nQ = nb("quiz"), nDg = nb("schema");
   return '' +
   '<section class="wrap hero">' +
     '<div><p class="eyebrow">' + (USER ? 'Bonjour ' + esc(USER.name) + ' · ' : '') + 'Brevet · Session 2027</p>' +
@@ -10555,10 +10617,7 @@ function viewHome() {
       var p = subPct(s.id);
       return '<a class="tile" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="tile-code">' + s.code + '</span><span class="tile-name">' + s.name + '</span><span class="tile-meta">' + plural(B[s.id].length, "chapitre") + '</span><span class="bar"><i style="width:' + p + '%"></i></span></a>';
     }).join("") +
-  '</div></section>' +
-  '<section class="wrap sec">' +
-  '<div class="stats"><div class="stat"><b>' + CH.length + '</b><span>chapitres</span></div><div class="stat"><b>' + nDg + '</b><span>schémas</span></div><div class="stat"><b>' + nCards + '</b><span>flashcards</span></div><div class="stat"><b>' + nQ + '</b><span>questions de quiz</span></div></div>' +
-  '</section>';
+  '</div></section>';
 }
 
 function viewSubject(s) {
@@ -10622,7 +10681,7 @@ function drawPanel(c, tab) {
     p.innerHTML = '<div class="dgs">' + c.schema.map(diagram).join("") + '</div>';
   } else if (tab === "flashcards") {
     p.innerHTML = '<div class="deck" id="deck"></div>' + DECK_HINT;
-    mountDeck(document.getElementById("deck"), cardsOf(c));
+    mountDeck(document.getElementById("deck"), trieCartes(cardsOf(c)));
   } else if (tab === "quiz") {
     p.innerHTML = '<div class="quiz" id="quiz"></div>';
     var nx = B[c.sub][c.n];
@@ -10646,8 +10705,8 @@ function chips(base, f, ch, count) {
   return out;
 }
 function pickFresh(pool, n) {
-  var seen = store.get("seenQ", {});
-  var t = pool.map(function (q) { return { q: q, k: (seen[q.id] || 0) + Math.random() * 1e5 }; });
+  var seen = store.get("seenQ", {}), T = store.get("rattr", {});
+  var t = pool.map(function (q) { return { q: q, k: errPrevue(T, q.id) ? -1 : (seen[q.id] || 0) + Math.random() * 1e5 }; }); /* une erreur corrigée il y a 3 jours passe en premier */
   t.sort(function (a, b) { return a.k - b.k; });
   var res = t.slice(0, n).map(function (x) { return x.q; }), now = Date.now();
   res.forEach(function (q) { seen[q.id] = now; });
@@ -10677,19 +10736,19 @@ function viewExam() {
   ];
   function sw(id) { return id === "sci" || id === "oral" ? "var(--fg)" : col(id); }
   return '<section class="wrap page-h"><p class="eyebrow">Session 2027</p><h1>Examen</h1><p class="lead">Le calendrier officiel, ce qui t’attend à chaque épreuve, et un plan pour aborder le jour J sereinement.</p></section>' + bbCard() + dicCard() +
-  '<section class="wrap"><div class="stats" style="margin-top:0"><div class="stat"><b>' + daysLeft() + '</b><span>jours avant le 24 juin</span></div><div class="stat"><b>5</b><span>épreuves finales</span></div><div class="stat"><b>' + CH.length + '</b><span>chapitres à réviser</span></div><div class="stat"><b>' + (daysLeft() ? Math.ceil(CH.length / Math.max(1, Math.floor(daysLeft() / 7))) : 0) + '</b><span>chapitres par semaine pour tout voir</span></div></div></section>' +
-  '<section class="wrap sec"><div class="sec-h"><h2>Le calendrier</h2><span>Toutes les épreuves le matin</span></div><div class="days">' +
+  '<section class="wrap"><div class="stats" style="margin-top:0"><div class="stat"><b>' + jMoins() + '</b><span>jeudi 24 juin, 8 h</span></div><div class="stat"><b>5</b><span>épreuves finales</span></div><div class="stat"><b>' + CH.length + '</b><span>chapitres à réviser</span></div><div class="stat"><b>' + (daysLeft() ? Math.ceil(CH.length / Math.max(1, Math.floor(daysLeft() / 7))) : 0) + '</b><span>chapitres par semaine pour tout voir</span></div></div></section>' +
+  '<section class="wrap ex-l"><details class="ex-f"><summary><span><b>Le calendrier</b><small>24, 25 et 28 juin, le matin</small></span></summary><div class="days">' +
     days.map(function (d) { return '<div class="day"><h3>' + d.d + '</h3>' + d.e.map(function (e) { return '<div class="ev"><span class="ev-sw" style="background:' + sw(e[0]) + '"></span><div><span class="ev-t">' + e[1] + '</span><b>' + e[2] + '</b><p>' + e[3] + '</p></div></div>'; }).join("") + '</div>'; }).join("") +
-  '</div><p class="note">Calendrier publié au Bulletin officiel spécial du 25 août 2026. Session de remplacement : 9 et 10 septembre 2027. Les épreuves finales comptent pour 60 % de la note et le contrôle continu pour 40 %. Programmes de 3e en vigueur en 2026-2027 : ceux du cycle 4 (BO du 30 juillet 2020), sauf en technologie et en EMC, où les programmes de 2024 s’appliquent en 3e depuis la rentrée 2026. Vérifie toujours ta convocation et les informations du collège.</p></section>' +
-  '<section class="wrap sec"><div class="sec-h"><h2>Plan de révision</h2><span>Suggestion</span></div><div class="plan">' +
+  '</div><p class="note">Calendrier publié au Bulletin officiel spécial du 25 août 2026. Session de remplacement : 9 et 10 septembre 2027. Les épreuves finales comptent pour 60 % de la note et le contrôle continu pour 40 %. Programmes de 3e en vigueur en 2026-2027 : ceux du cycle 4 (BO du 30 juillet 2020), sauf en technologie et en EMC, où les programmes de 2024 s’appliquent en 3e depuis la rentrée 2026. Vérifie toujours ta convocation et les informations du collège.</p></details>' +
+  '<details class="ex-f"><summary><span><b>Plan de révision</b><small>De décembre à juin</small></span></summary><div class="plan">' +
     '<div><b>Décembre → février</b><h3>Un chapitre par matière et par semaine</h3><p>Résumé, puis cours, puis quiz. Vise 80 % avant de passer au suivant.</p></div>' +
     '<div><b>Mars → avril</b><h3>Brevet blanc</h3><p>' + (PARENT ? "" : "Fais celui de l’appli, en haut de cette page. ") + 'Repère tes points faibles et refais les flashcards « à revoir ».</p></div>' +
     '<div><b>Mai</b><h3>Sujets complets</h3><p>Entraîne-toi en temps réel : 3 h de français, 2 h de maths, 2 h d’histoire-géo.</p></div>' +
     '<div><b>Juin</b><h3>Révisions éclair</h3><p>Un quiz express et vingt flashcards par jour. Repos complet la veille.</p></div>' +
-  '</div></section>' +
-  '<section class="wrap sec"><div class="sec-h"><h2>Conseils</h2></div><ul class="tips">' +
+  '</div></details>' +
+  '<details class="ex-f"><summary><span><b>Conseils</b><small>6 habitudes qui aident</small></span></summary><ul class="tips">' +
     ["Révise en séances courtes de 25 minutes, avec une pause de 5 minutes.", "Dis la réponse à voix haute avant de retourner une flashcard.", "Refais un quiz raté le lendemain, puis trois jours plus tard.", "En histoire, apprends les dates par frise : elles se tiennent entre elles.", "En maths, rédige toujours : données, propriété utilisée, calcul, conclusion.", "Dors au moins 8 heures : la mémoire se consolide pendant le sommeil."].map(function (t) { return '<li>' + t + '</li>'; }).join("") +
-  '</ul></section>';
+  '</ul></details></section>';
 }
 
 /* ---------- connexion ---------- */
@@ -12373,7 +12432,7 @@ function mountMap(root, c) {
    TUTO_V : à augmenter à chaque nouvelle fonctionnalité importante.
    Chaque étape porte « s » = version où elle est apparue (1 par défaut) :
    les comptes qui ont vu une version plus ancienne voient seulement les nouveautés. */
-var TUTO_V = 23;
+var TUTO_V = 24;
 function tutoSteps() {
   if (PARENT) return parentSteps();
   var tiles = '<div class="tv-tiles">' + SUBJECTS.map(function (s) { return '<span style="background:' + col(s.id) + ';color:' + ink(s.id) + '"><b>' + s.code + '</b><i>' + s.name.split(" ")[0] + '</i></span>'; }).join("") + '</div>';
@@ -12385,7 +12444,7 @@ function tutoSteps() {
       v: '<div class="tv-tabs">' + [["Résumé", "L’essentiel en quelques points"], ["Cours", "Le cours complet, avec exemples corrigés et pièges"], ["Carte", "La carte mentale du chapitre, et son jeu"], ["Schémas", "Photos et schémas, à agrandir d’un toucher"], ["Flash", "Les flashcards du chapitre"], ["Quiz", "Une série de 15 questions corrigées"]].map(function (x, i) { return '<div class="tv-tab' + (i === 1 ? " on" : "") + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("") + '</div>' },
     { k: "📚 Réviser un chapitre", t: "Les mots qui s’ouvrent", d: "Dans les cours, certains mots sont spéciaux : touche-les pour en savoir plus. Chaque définition que tu regardes s’ajoute à ton <b>carnet de mots</b> (dans ton menu), à réviser comme des flashcards.",
       v: '<div class="tv-words"><p>En 1916, la bataille de <span class="wk">Verdun</span> devient le symbole de la guerre d’<span class="dk">usure</span>.</p><ul><li><span class="wk">Bleu</span> : une photo ou une illustration</li><li><span class="dk">Pointillés</span> : la définition du mot</li><li><b>Appui long</b> sur n’importe quel mot (double-clic sur ordinateur) : le dictionnaire</li></ul></div>' },
-    { k: "📚 Réviser un chapitre", t: "Les flashcards", d: "Lis la question, réponds dans ta tête, puis <b>touche la carte</b> pour la retourner. <b>Glisse-la à droite</b> si tu savais, <b>à gauche</b> pour la revoir plus tard. Dans l’onglet Flashcards, choisis une matière puis un chapitre, ou tout à la fois.",
+    { k: "📚 Réviser un chapitre", s: 24, t: "Les flashcards", d: "Lis la question, réponds dans ta tête, puis <b>touche la carte</b> pour la retourner. <b>Glisse-la à droite</b> si tu savais, <b>à gauche</b> pour la revoir. Une carte que tu sais <b>revient quelques jours plus tard</b>, pour ne pas l’oublier. Tes erreurs de quiz aussi.",
       v: '<div class="tv-fc"><span class="tv-arrow tv-l">← À revoir</span><div class="tv-card"><small>QUESTION</small><b>Quelle est la date de l’armistice de 1918 ?</b></div><span class="tv-arrow tv-r">Je sais →</span></div>' },
     { k: "📚 Réviser un chapitre", t: "Les quiz", d: "Dans un chapitre, une série de 15 questions. Dans l’onglet Quiz : séries de 10 ou 20, mode <b>Vrai ou faux</b>, et <b>Mes erreurs</b> pour retravailler ce que tu as raté. Chaque réponse est corrigée et expliquée, et les questions que tu n’as jamais vues passent en priorité.",
       v: '<div class="tv-quiz"><b>Qui commet le génocide des Arméniens ?</b><span class="ok"><i>A</i> L’Empire ottoman</span><span><i>B</i> L’Allemagne</span><span><i>C</i> La Russie</span></div>' },
@@ -12799,14 +12858,15 @@ function bbBuild(e) {
 /* rend la copie : note, erreurs ajoutées à « Mes erreurs », copie gardée pour la correction */
 function bbRendre(id) {
   var b = bbAll(), r = b.r[id]; if (!r) return;
-  var ok = 0; missed = store.get("missed", {});
+  var ok = 0, T = Object.assign({}, store.get("rattr", {})); missed = store.get("missed", {});
   r.q.forEach(function (q, k) {
     var good = r.a[k] === 0; if (good) ok++;
+    noteErreur(T, q, good);
     if (!good || missed[q]) logSet("mlog", q, !good);
     if (good) delete missed[q]; else missed[q] = 1;
   });
-  store.set("missed", missed);
-  var note = Math.round(ok / r.q.length * 40) / 2, n = Object.assign({}, bbNotes()), old = n[id], fin = Math.min(Date.now(), r.end);
+  store.set("missed", missed); store.set("rattr", T);
+  var note =Math.round(ok / r.q.length * 40) / 2, n = Object.assign({}, bbNotes()), old = n[id], fin = Math.min(Date.now(), r.end);
   n[id] = { n: note, t: fin, best: Math.max(note, old ? +old.best || 0 : 0) }; store.set("bb", n);
   b.c[id] = { n: note, ok: ok, t: fin, d: fin - r.t, q: r.q, o: r.o, a: r.a }; delete b.r[id]; bbPut(b);
 }
@@ -13062,16 +13122,10 @@ function mountDictee(root, d) {
 }
 
 /* ---------- compte à rebours ---------- */
-var cdT = null;
-function tickCount() {
-  var el = document.getElementById("cd"); if (!el) { clearInterval(cdT); cdT = null; return; }
-  var ms = Math.max(0, EXAM - new Date()), v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
-  Array.prototype.forEach.call(el.querySelectorAll("b"), function (b, k) { var t = k ? pad(v[k]) : String(v[k]); if (b.textContent !== t) { b.textContent = t; if (k === 3) { b.classList.remove("tk"); void b.offsetWidth; b.classList.add("tk"); } } });
-}
+/* le même nombre partout (accueil des deux designs, page Examen) : pas d'heures ni de secondes, pour ne pas stresser */
+function jMoins() { var j = daysLeft(), t = new Date(); return j ? "J-" + j : t.getFullYear() === EXAM.getFullYear() && t.getMonth() === EXAM.getMonth() && t.getDate() === EXAM.getDate() ? "Jour J" : "Terminé"; }
 function countHtml() {
-  return '<a class="count" href="#examen" aria-label="Voir la page Examen"><span class="count-l">Avant les écrits du brevet</span>' +
-    '<div class="cd" id="cd">' + [["jours"], ["heures"], ["min"], ["s"]].map(function (u) { return '<span><b>–</b><small>' + u[0] + '</small></span>'; }).join("") + '</div>' +
-    '<span class="count-s">Jeudi 24 juin 2027 · 8 h · Épreuve de français</span></a>';
+  return '<a class="count count-j" href="#examen" aria-label="Voir la page Examen"><b>' + jMoins() + '</b><span><span class="count-l">Avant les écrits du brevet</span><span class="count-s">Jeudi 24 juin 2027 · 8 h · Épreuve de français</span></span></a>';
 }
 
 document.addEventListener("click", function (e) { if (e.target.closest("[data-open-acc]")) openAccount(); });
@@ -13120,7 +13174,7 @@ function route() {
     app.innerHTML = viewDeck(f, fch && fch.id); setNav("flashcards"); document.title = "Flashcards · GWENA";
     var pool = fch ? cardsOf(fch) : flat(f === "all" ? CH : B[f], cardsOf);
     var box = document.getElementById("only-review");
-    var start = function () { var l = box.checked ? pool.filter(function (x) { return known[x.id] !== 1; }) : pool; mountDeck(document.getElementById("deck"), shuffle(l), { empty: "Bravo, toutes les cartes de cette sélection sont sues." }); };
+    var start = function () { var R = store.get("rev", {}), l = box.checked ? pool.filter(function (x) { return known[x.id] !== 1 || aRevoir(R, x.id); }) : pool; mountDeck(document.getElementById("deck"), trieCartes(shuffle(l)), { empty: "Bravo, toutes les cartes de cette sélection sont sues." }); };
     box.onchange = start; start();
   } else if (parts[0] === "quiz") {
     if (parts[1] === "erreurs") { qmode = "err"; store.set("qmode", qmode); }
@@ -13130,11 +13184,11 @@ function route() {
     app.innerHTML = viewQuiz(fq, qch && qch.id); setNav("quiz"); document.title = "Quiz · GWENA";
     var qpool = qch ? quizOf(qch) : flat(fq === "all" ? CH : B[fq], quizOf);
     /* le mode « Mes erreurs » choisi une fois ne doit pas cacher les questions d’un autre quiz où il n’y a aucune erreur */
-    if (qmode === "err" && parts[1] !== "erreurs" && !qpool.some(function (q) { return missed[q.id]; })) { qmode = "10"; store.set("qmode", qmode); }
+    if (qmode === "err" && parts[1] !== "erreurs" && !qpool.some(function (q) { return missed[q.id] || errPrevue(store.get("rattr", {}), q.id); })) { qmode = "10"; store.set("qmode", qmode); }
     var seg = document.getElementById("qmodes");
     var run = function () {
       Array.prototype.forEach.call(seg.children, function (b) { var on = b.dataset.mode === qmode; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-      var errs = qpool.filter(function (q) { return missed[q.id]; });
+      var T = store.get("rattr", {}), errs = qpool.filter(function (q) { return missed[q.id] || errPrevue(T, q.id); });
       document.getElementById("nerr").textContent = errs.length ? errs.length : "";
       var p = qmode === "vf" ? qpool.filter(function (q) { return isTF(q.opts); }) : qmode === "err" ? errs : qpool;
       var n = qmode === "20" ? 20 : qmode === "err" ? p.length : 10;
@@ -13142,7 +13196,7 @@ function route() {
         mixed: true, restart: run,
         restartLabel: qmode === "err" ? "Revoir mes erreurs" : "Nouvelle série",
         emptyTitle: qmode === "err" ? "Aucune erreur en attente." : "Aucune question ici.",
-        empty: qmode === "err" ? "Les questions ratées dans les quiz apparaîtront ici jusqu’à ce que tu y répondes juste." : "Change de matière."
+        empty: qmode === "err" ? "Les questions ratées dans les quiz apparaîtront ici jusqu’à ce que tu y répondes juste, puis une dernière fois 3 jours après." : "Change de matière."
       });
     };
     seg.onclick = function (e) { var b = e.target.closest("[data-mode]"); if (!b) return; qmode = b.dataset.mode; store.set("qmode", qmode); run(); };
@@ -13174,9 +13228,7 @@ function route() {
   } else if (h === "examen") {
     app.innerHTML = viewExam(); setNav("examen"); document.title = "Examen · GWENA";
   } else {
-    app.innerHTML = viewHome(); setNav("home"); document.title = "GWENA";
-    clearInterval(cdT); tickCount(); cdT = setInterval(tickCount, 1000);
-  }
+    app.innerHTML = viewHome(); setNav("home"); document.title = "GWENA";  }
   window.scrollTo(0, 0);
   Array.prototype.forEach.call(document.querySelectorAll(".chips"), function (row) {
     var on = row.querySelector(".chip.on");
