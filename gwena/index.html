@@ -1502,6 +1502,76 @@ body:not(.da2) .defi-push-on{background:#B85000;border-color:#B85000;color:#fff}
 .dic-li b{flex:none}
 .dic-li span{text-align:right}
 @media (prefers-reduced-motion:reduce){.parle .dic-onde i{animation:none;height:70px}}
+/* accueil : petit bouton « Continuer » à droite du J-xx, seulement si un chapitre est commencé et pas fini */
+.duo{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.cont{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:12px 16px;border-radius:var(--r-lg);background:var(--sub);color:var(--ink,#fff);text-decoration:none;transition:transform .12s}
+.cont:active{transform:scale(.97)}
+.cont b{font-size:17px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.cont small{font-size:13px;font-weight:600;line-height:1.15;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.duo .count.count-j{padding:14px 18px}
+/* chapitre en 3 étapes */
+.ets{padding-block:4px 20px}
+.et-l{display:flex;flex-direction:column;gap:8px}
+.et{display:flex;align-items:center;gap:16px;width:100%;min-height:82px;padding:14px 18px;border:var(--bw) solid var(--hair);border-radius:var(--r-lg);background:var(--bg);color:var(--fg);font:inherit;text-align:left;cursor:pointer;transition:transform .12s}
+.et:active{transform:scale(.98)}
+.et i{flex:none;width:44px;height:44px;border-radius:50%;border:var(--bw) solid currentColor;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:800}
+.et b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.et small{display:block;margin-top:3px;font-size:14px;font-weight:600;color:var(--mute);line-height:1.25}
+.et.on{background:var(--sub);border-color:var(--sub);color:var(--ink,#fff)}
+.et.on small{color:inherit}
+.et.fait i{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.et-fin{margin:10px 0 0}
+.et-fin span small{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.et-lab{margin:24px 0 8px;font-size:14px;font-weight:700;color:var(--mute)}
+.et-plus{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.et-plus .tab{min-height:58px;padding:8px 4px!important;font-size:15px!important;font-weight:800;color:var(--fg);background:var(--soft);border-radius:16px}
+.et-nav{display:flex;align-items:center;gap:6px}
+.et-nav > b{font-size:20px;font-weight:800;letter-spacing:-.02em;margin-left:6px}
+.et-ret{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--soft);color:var(--fg);font:inherit;font-size:20px;font-weight:800;cursor:pointer}
+.et-s{flex:1;min-width:0;min-height:46px;padding:0 4px;border:0;border-radius:99px;background:var(--soft);color:var(--fg);font:inherit;font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}
+.et-s.on{background:var(--sub);color:var(--ink,#fff)}
+.chead.in-panel .chead-meta{display:none}
+@media (max-width:760px){.chead.in-panel .chead-n{display:none}.chead.in-panel h1{font-size:24px}.chead.in-panel .ccover{display:none}}
+/* flashcards par paquets */
+.pq-p{padding-block:4px 10px}
+.pq-l{list-style:none;margin:0;padding:0}
+.pq-l li{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--hair);font-weight:600}
+.pq-choix{padding-top:14px;padding-bottom:40px}
+.pq-p .kbd{display:none}
+.pq-on .pq-p .kbd{display:block}
+.pq-on .page-h,.pq-on .pq-choix{display:none}
+.pq-on .pq-p{padding-top:18px}
+/* automatismes */
+.au-h{font-size:clamp(1.9rem,9.4vw,3.6rem)}
+.au-go{width:100%;min-height:58px;font-size:18px}
+.au-x{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}
+.au-q{font-size:clamp(26px,8.4vw,40px);font-weight:800;letter-spacing:-.035em;line-height:1.12;margin:14px 0 18px;text-wrap:balance}
+.au-rep{min-height:74px;display:flex;align-items:center;justify-content:center;gap:10px;border:3px solid var(--fg);border-radius:var(--r-lg);font-size:36px;font-weight:800;font-variant-numeric:tabular-nums}
+.au-rep small{font-size:20px;color:var(--mute)}
+.au-rep.ok{border-color:var(--ok);color:var(--ok)}
+.au-rep.ko{border-color:var(--ko);color:var(--ko)}
+.au-ex{margin-top:18px;font-size:17px;line-height:1.4}
+.au-ex b{font-size:22px;letter-spacing:-.02em}
+.au-ex p{margin:6px 0 12px}
+.au-pav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.au-pav button{min-height:clamp(50px,7.6vh,66px);border:0;border-radius:18px;background:var(--soft);color:var(--fg);font:inherit;font-size:26px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.au-pav button:active{background:var(--fg);color:var(--bg)}
+.au-duo{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.au-l{list-style:none;margin:20px 0 0;padding:0}
+.au-l li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.au-l i{flex:none;font-style:normal;font-weight:800;font-size:20px;color:var(--ok)}
+.au-l .ko i{color:var(--ko)}
+.au-l b{display:block;font-size:17px;line-height:1.25}
+.au-l span{font-size:15px;color:var(--mute);line-height:1.35}
+/* pendant un calcul, tout tient à l'écran : pas de place gardée pour la barre du bas */
+body.defi-mode:has(#auto){padding-bottom:0}
+body.defi-mode #auto{padding-block:12px max(14px,env(safe-area-inset-bottom,0px))}
+body.defi-mode #auto .dic-bas{padding-top:12px}
+@media (max-height:700px){.au-rep{min-height:56px;font-size:30px}.au-q{font-size:24px;margin:4px 0 10px}#auto .qz-bar{margin:6px 0 10px}#auto .au-pav{gap:6px}#auto .dic-bas .btn{min-height:50px}}
+.deck:has(.done) + .kbd,.deck:has(.empty) + .kbd{display:none}
+.pq-on .deck .pill{margin-bottom:12px}
+.chead.in-panel .crumb{display:none}
+.chead.in-panel .chead-row{margin:14px 0 8px}
 /* ===================================================================
    GWENA · direction artistique n° 2 (test sur /gwena-da2/)
    Noir permanent, gros titres très gras, blocs pleins de couleur vive,
@@ -1520,7 +1590,7 @@ body.da2{background:#000;color:#fff}
 .da2 .avatar{background:#fff;color:#000}
 
 /* textes d'explication : on allège */
-.da2 .lead,.da2 .hero-lead,.da2 .kbd,.da2 .wk-hint,.da2 .chips-l,.da2 .note,.da2 .dcal-s,.da2 .sv-foot,.da2 .chead-meta{display:none!important}
+.da2 .lead,.da2 .hero-lead,.da2 .kbd,.da2 .wk-hint,.da2 .chips-l,.da2 .note,.da2 .dcal-s,.da2 .sv-foot{display:none!important}
 
 /* ---------- blocs ---------- */
 .d2{padding-top:10px;display:flex;flex-direction:column;gap:8px}
@@ -1718,6 +1788,17 @@ body.defi-mode .fab-bar,body.wk-open .fab-bar,body.locked .fab-bar,body.d2-nav-o
 .da2 .dic-nb{color:#EAF51C}
 .da2 .dic-nb small{color:#fff}
 .da2 .d2-dic{--sub:#EAF51C;--ink:#000}
+/* accueil : J-xx et « Continuer » sur la même ligne ; chapitre en 3 étapes */
+.da2 .duo .d2-count{min-height:84px;padding:12px 22px;gap:10px}
+.da2 .duo .d2-count .d2-t{font-size:clamp(28px,8.6vw,38px)}
+.da2 .duo .d2-count .d2-n{font-size:11px;line-height:1.25;text-align:right;letter-spacing:.03em}
+.da2 .cont{border-radius:42px;padding:10px 20px}
+.da2 .et{border-color:#333}
+.da2 .et.on{border-color:var(--sub)}
+.da2 .et-plus .tab{border:2px solid #333;border-radius:999px;background:none}
+.da2 .au-pav button{border-radius:999px}
+.da2 main#app:has(#auto.dic-run){padding-bottom:0}
+@media (max-width:760px){.da2 .chead.in-panel h1{font-size:26px}}
 </style>
 </head>
 <body>
@@ -9886,6 +9967,69 @@ var BREVET_DICTEES = [
 ];
 /* fait par dictees/range.py : fichier de voix de chaque dictée et taille de chaque son */
 (function (s) { BREVET_DICTEES.forEach(function (d) { d.son = s[d.id]; }); })({"flaubert":{"f":"dictee-flaubert-6bdd93012860.mp3","c":[["m00",11180],["m01",14348],["m02",13196],["m03",16364],["m04",12332],["m05",12620],["m06",12332],["m07",10604],["m08",13484],["m09",11180],["m10",14060],["m11",27308],["m12",12332],["m13",17804],["m14",13484],["m15",10316],["m16",13484],["m17",14348],["m18",14348],["m19",15212],["m20",15788],["m21",10316],["r00",77708],["r01",11180],["r02",10316],["r03",21836],["r04",78284],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"hugo":{"f":"dictee-hugo-e09de5d35990.mp3","c":[["m00",9740],["m01",10892],["m02",11180],["m03",10316],["m04",10604],["m05",12044],["m06",12620],["m07",12044],["m08",11180],["m09",12044],["m10",12332],["m11",14636],["m12",10316],["m13",11756],["m14",10892],["m15",10604],["m16",10316],["m17",12908],["m18",10604],["m19",12908],["m20",13484],["m21",12332],["m22",10028],["m23",12620],["m24",12332],["m25",15212],["m26",12620],["r00",38828],["r01",35660],["r02",12332],["r03",16364],["r04",23564],["r05",19532],["r06",25004],["r07",43148],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"moliere":{"f":"dictee-moliere-e2fbdff2e9c4.mp3","c":[["m00",12332],["m01",12908],["m02",11468],["m03",9740],["m04",11756],["m05",10892],["m06",12044],["m07",13772],["m08",11180],["m09",15212],["m10",12620],["m11",11756],["m12",11756],["m13",20108],["m14",9740],["m15",10892],["m16",11468],["m17",11180],["m18",12332],["m19",13484],["m20",19820],["m21",13772],["m22",14636],["m23",11468],["r00",70220],["r01",110540],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"moulin":{"f":"dictee-moulin-1c6ca1266629.mp3","c":[["m00",9164],["m01",12044],["m02",16076],["m03",12332],["m04",13772],["m05",18668],["m06",13196],["m07",14060],["m08",12620],["m09",13196],["m10",11180],["m11",11468],["m12",12908],["m13",10604],["m14",13196],["m15",10892],["m16",13772],["m17",12332],["m18",13772],["m19",12332],["m20",10316],["m21",12332],["r00",35084],["r01",28172],["r02",44012],["r03",73964],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"renard":{"f":"dictee-renard-42be76f8caf8.mp3","c":[["m00",12620],["m01",12044],["m02",14924],["m03",10028],["m04",10892],["m05",11468],["m06",13772],["m07",12620],["m08",16940],["m09",13772],["m10",12044],["m11",13196],["m12",12908],["m13",12908],["m14",10892],["m15",10892],["m16",12332],["m17",13484],["m18",9740],["r00",47756],["r01",13484],["r02",22124],["r03",29612],["r04",15788],["r05",23564],["r06",9452],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"verne":{"f":"dictee-verne-10ad3e4e5038.mp3","c":[["m00",17228],["m01",11468],["m02",14060],["m03",11180],["m04",18380],["m05",12620],["m06",12620],["m07",12332],["m08",15788],["m09",15212],["m10",14636],["m11",12044],["m12",14060],["m13",12044],["m14",10028],["m15",13196],["m16",11180],["m17",12332],["m18",10892],["m19",12620],["m20",13196],["m21",10604],["m22",14348],["r00",65036],["r01",88652],["r02",30476],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"woodstown":{"f":"dictee-woodstown-ac8341d9e82d.mp3","c":[["m00",10316],["m01",12332],["m02",13772],["m03",11756],["m04",11180],["m05",12044],["m06",11756],["m07",13772],["m08",13196],["m09",15212],["m10",14060],["m11",10028],["m12",11468],["m13",13772],["m14",14060],["m15",20972],["m16",12332],["m17",12908],["m18",20972],["m19",12908],["m20",13196],["m21",11756],["m22",13484],["r00",66764],["r01",32780],["r02",18092],["r03",29612],["r04",12620],["r05",27308],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]},"zola":{"f":"dictee-zola-89527991034c.mp3","c":[["m00",10604],["m01",10316],["m02",15212],["m03",14060],["m04",11180],["m05",11468],["m06",13196],["m07",12908],["m08",11756],["m09",17516],["m10",13772],["m11",10316],["m12",12044],["m13",12908],["m14",14636],["m15",12332],["m16",11180],["m17",11180],["m18",14348],["m19",14348],["m20",11468],["m21",12908],["m22",12908],["m23",11756],["m24",10892],["r00",66188],["r01",26156],["r02",27308],["r03",31628],["r04",13772],["r05",16364],["r06",12620],["r07",18380],[",",9452],[".",7724],[";",10316],[":",9164],["!",11180],["…",11468],["«",11180],["»",10604],["¶",9740]]}});
+/* Automatismes de maths (page #automatismes) : calculs tirés au hasard, réponses en nombre. Essai : payant/test/automatismes.js
+   Une série = 1 calcul par famille (6), plus 1 au hasard, jamais deux fois le même genre. Chaque calcul : q (question), r (réponse), e (explication), u (unité affichée). */
+var BREVET_AUTO = (function () {
+  var h = function (a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }, un = function (l) { return l[h(0, l.length - 1)]; };
+  var rond = function (n) { return Math.round(n * 1e6) / 1e6; };
+  var f = function (n) { return String(rond(n)).replace(".", ",").replace("-", "−"); };
+  var p = function (n) { return n < 0 ? "(" + f(n) + ")" : f(n); };
+  var F = {
+    calcul: [
+      function () { var a = h(6, 9), b = h(3, 12); return { q: a + " × " + b, r: a * b, e: a + " × " + b + " = " + a * b }; },
+      function () { var a = -h(2, 15), b = h(2, 15); return { q: f(a) + " + " + b, r: a + b, e: "On part de " + f(a) + " et on avance de " + b + " : " + f(a + b) }; },
+      function () { var a = h(-9, 9), b = h(2, 9); return { q: f(a) + " − (−" + b + ")", r: a + b, e: "Soustraire −" + b + ", c’est ajouter " + b + " : " + f(a) + " + " + b + " = " + f(a + b) }; },
+      function () { var a = -h(2, 9), b = un([1, -1]) * h(2, 9); return { q: f(a) + " × " + p(b), r: a * b, e: (b < 0 ? "Deux nombres négatifs : le résultat est positif. " : "Un seul nombre négatif : le résultat est négatif. ") + f(a) + " × " + p(b) + " = " + f(a * b) }; },
+      function () { var a = h(2, 12), b = h(2, 9), c = h(2, 9); return { q: a + " + " + b + " × " + c, r: a + b * c, e: "La multiplication d’abord : " + a + " + " + b * c + " = " + (a + b * c) }; }
+    ],
+    fractions: [
+      function () { var t = un([10, 20, 25, 50, 75]), n = 20 * h(2, 15); return { q: t + " % de " + n, r: n * t / 100, e: n + " × " + t + " ÷ 100 = " + f(n * t / 100) }; },
+      function () { var t = un([10, 20, 50]), n = 10 * h(2, 12), s = un([1, -1]), r = n + s * n * t / 100; return { q: "Un prix de " + n + " € " + (s > 0 ? "augmente" : "baisse") + " de " + t + " %. Nouveau prix ?", u: "€", r: r, e: t + " % de " + n + " = " + f(n * t / 100) + ", puis " + n + (s > 0 ? " + " : " − ") + f(n * t / 100) + " = " + f(r) }; },
+      function () { var x = un([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [7, 10], [3, 2], [5, 4]]); return { q: x[0] + "/" + x[1] + " en nombre décimal", r: x[0] / x[1], e: x[0] + " ÷ " + x[1] + " = " + f(x[0] / x[1]) }; },
+      function () { var x = un([[2, 3], [3, 4], [2, 5], [3, 5], [5, 6]]), k = h(2, 9); return { q: x[0] + "/" + x[1] + " de " + x[1] * k, r: x[0] * k, e: x[1] * k + " ÷ " + x[1] + " = " + k + ", puis " + k + " × " + x[0] + " = " + x[0] * k }; }
+    ],
+    algebre: [
+      function () { var a = h(2, 9), x = h(2, 12); return { q: a + "x = " + a * x + ", x = ?", r: x, e: "On divise par " + a + " : x = " + a * x + " ÷ " + a + " = " + x }; },
+      function () { var a = h(3, 15), x = h(-9, 12); return { q: "x + " + a + " = " + f(x + a) + ", x = ?", r: x, e: "On enlève " + a + " : x = " + f(x + a) + " − " + a + " = " + f(x) }; },
+      function () { var a = h(2, 6), x = h(2, 9), b = h(1, 9); return { q: a + "x + " + b + " = " + (a * x + b) + ", x = ?", r: x, e: a + "x = " + a * x + ", donc x = " + a * x + " ÷ " + a + " = " + x }; },
+      function () { var a = h(2, 7), x = h(-5, 6), b = h(1, 9); return { q: "Si x = " + f(x) + ", combien vaut " + a + "x + " + b + " ?", r: a * x + b, e: a + " × " + p(x) + " + " + b + " = " + f(a * x) + " + " + b + " = " + f(a * x + b) }; },
+      function () { var a = h(2, 6), x = h(2, 8), b = h(1, 9); return { q: "f(x) = " + a + "x − " + b + ". Image de " + x + " par f ?", r: a * x - b, e: "On remplace x par " + x + " : " + a + " × " + x + " − " + b + " = " + f(a * x - b) }; }
+    ],
+    puissances: [
+      function () { var n = h(4, 12); return { q: n + "²", r: n * n, e: n + " × " + n + " = " + n * n }; },
+      function () { var n = h(3, 12); return { q: "√" + n * n, r: n, e: n + " × " + n + " = " + n * n + ", donc √" + n * n + " = " + n }; },
+      function () { var a = h(11, 98) / 10, k = h(2, 3); return { q: f(a) + " × 10" + "²³"[k - 2], r: a * Math.pow(10, k), e: "La virgule avance de " + k + " rangs : " + f(a * Math.pow(10, k)) }; },
+      function () { var k = h(3, 5); return { q: "2" + "³⁴⁵"[k - 3], r: Math.pow(2, k), e: new Array(k + 1).join("2 × ").slice(0, -3) + " = " + Math.pow(2, k) }; },
+      function () { var a = h(2, 30) * 2; return { q: a + " × 0,5", r: a / 2, e: "Multiplier par 0,5, c’est prendre la moitié : " + a + " ÷ 2 = " + a / 2 }; }
+    ],
+    grandeurs: [
+      function () { var x = un([["km", "m", 1000], ["m", "cm", 100], ["kg", "g", 1000], ["L", "cL", 100]]), a = h(11, 79) / 10; return { q: f(a) + " " + x[0] + " en " + x[1], u: x[1], r: a * x[2], e: "1 " + x[0] + " = " + x[2] + " " + x[1] + ", donc " + f(a) + " × " + x[2] + " = " + f(a * x[2]) }; },
+      function () { var a = h(1, 5) + un([.25, .5, .75]); return { q: f(a) + " h en minutes", u: "min", r: a * 60, e: f(a) + " × 60 = " + f(a * 60) }; },
+      function () { var v = 10 * h(4, 12), t = un([.5, 1.5, 2, 2.5, 3]); return { q: f(v * t) + " km en " + f(t) + " h. Vitesse moyenne ?", u: "km/h", r: v, e: "Vitesse = distance ÷ temps : " + f(v * t) + " ÷ " + f(t) + " = " + v }; },
+      function () { var a = h(2, 5), c = h(2, 6), b = a + h(1, 4); return { q: a + " cahiers coûtent " + a * c + " €. Prix de " + b + " cahiers ?", u: "€", r: b * c, e: "Un cahier coûte " + a * c + " ÷ " + a + " = " + c + " €, donc " + b + " × " + c + " = " + b * c }; },
+      function () { var a = 5 * h(6, 16), b = 5 * h(6, 16); return { q: "Deux angles d’un triangle mesurent " + a + "° et " + b + "°. Le troisième ?", u: "°", r: 180 - a - b, e: "La somme fait 180° : 180 − " + a + " − " + b + " = " + (180 - a - b) }; },
+      function () { var a = h(3, 9), b = h(3, 12); return { q: "Aire d’un rectangle de " + a + " cm sur " + b + " cm", u: "cm²", r: a * b, e: "Longueur × largeur : " + b + " × " + a + " = " + a * b }; }
+    ],
+    donnees: [
+      function () { var m = h(8, 15), d = h(1, 5), g = h(0, 3), l = [m - d, m + d + g, m - g]; return { q: "Moyenne de " + l.join(" ; "), r: m, e: "(" + l.join(" + ") + ") ÷ 3 = " + m * 3 + " ÷ 3 = " + m }; },
+      function () { var l = [], x = h(2, 6); while (l.length < 5) { l.push(x); x += h(1, 4); } return { q: "Médiane de " + [l[3], l[0], l[4], l[2], l[1]].join(" ; "), r: l[2], e: "On range : " + l.join(" ; ") + ". Celui du milieu est " + l[2] }; },
+      function () { var t = un([4, 5, 10]), a = h(1, t - 1); return { q: "Un sac contient " + a + (a > 1 ? " boules rouges" : " boule rouge") + " et " + (t - a) + (t - a > 1 ? " bleues" : " bleue") + ". Probabilité de tirer une rouge, en nombre décimal ?", r: a / t, e: a + " ÷ " + t + " = " + f(a / t) }; }
+    ]
+  };
+  var K = Object.keys(F);
+  return {
+    f: f,
+    /* « 3,50 », « 3.5 » et « −3,5 » sont compris ; null si ce n'est pas un nombre */
+    lit: function (t) { t = String(t).replace(/−/g, "-").replace(",", "."); return /^-?(\d+\.?\d*|\.\d+)$/.test(t) ? +t : null; },
+    serie: function () {
+      var sup = un(K), l = [];
+      K.forEach(function (k) { var a = F[k].slice(), n = k === sup ? 2 : 1; while (n--) { var g = a.splice(h(0, a.length - 1), 1)[0](); g.r = rond(g.r); l.push(g); } });
+      for (var i = l.length - 1; i > 0; i--) { var j = h(0, i), x = l[i]; l[i] = l[j]; l[j] = x; }
+      return l;
+    },
+    F: F
+  };
+})();
 (function () {
 "use strict";
 var B = window.BREVET;
@@ -10003,7 +10147,7 @@ function localData(prefix) {
   for (var i = 0; i < LS.length; i++) { var k = LS.key(i); if (k && k.indexOf(prefix) === 0 && k.slice(prefix.length, prefix.length + 2) !== "__") { try { o[k.slice(prefix.length)] = JSON.parse(LS.getItem(k)); } catch (e) {} } }
   return o;
 }
-var MAXKEYS = { defiBest: 1, tutoDone: 1 }, MAXMAPS = { scores: 1, defiDays: 1 };
+var MAXKEYS = { defiBest: 1, tutoDone: 1, autoBest: 1 }, MAXMAPS = { scores: 1, defiDays: 1, lu: 1, trav: 1 };
 function isObj(v) { return v && typeof v === "object" && !Array.isArray(v); }
 /* journaux des suppressions : la fusion garde tout ce qui existe d'un côté ou de l'autre, donc une erreur corrigée ou un mot retiré
    du carnet reviendrait. mlog (erreurs) et wlog (mots) notent la date du dernier geste : positive = ajouté, négative = retiré. */
@@ -10147,6 +10291,26 @@ function chapPct(c) {
   if (!cs.length) return 0; /* chapitre à débloquer (version payante) */
   return Math.round(k / cs.length * 50 + (scores[c.id] || 0) / 2);
 }
+/* ---------- chapitre en 3 étapes et bouton « Continuer » (30/12/2026) ----------
+   ETAPES = false remet les 6 onglets d'avant ; PAQUETS = 0 remet les flashcards d'avant (toutes les cartes à la suite).
+   data.lu[chapitre] = résumé lu, data.trav[chapitre] = dernière fois que l'élève y a vraiment travaillé (dates). */
+var ETAPES = true, PAQUETS = 10;
+function noteChap(k, id) { var o = Object.assign({}, store.get(k, {})); o[id] = Date.now(); store.set(k, o); }
+function nbSues(c) { return cardsOf(c).filter(function (x) { return known[x.id] === 1; }).length; }
+function etapes(c) { var q = scores[c.id] != null; return [{ id: "resume", ok: q || !!store.get("lu", {})[c.id] }, { id: "flashcards", ok: nbSues(c) >= c.cards.length }, { id: "quiz", ok: q }]; }
+function resteEtape(c) { return etapes(c).filter(function (e) { return !e.ok; })[0] || null; }
+/* le dernier chapitre commencé depuis moins de 3 semaines et pas fini ; sinon rien */
+function aFinir() {
+  if (!ETAPES || PARENT) return null;
+  var T = store.get("trav", {}), lim = Date.now() - 21 * 864e5;
+  return CH.filter(function (c) { return !c.locked && T[c.id] > lim && resteEtape(c); }).sort(function (a, b) { return T[b.id] - T[a.id]; })[0] || null;
+}
+function contBtn() {
+  var c = aFinir(); if (!c) return "";
+  var e = resteEtape(c).id;
+  return '<a class="cont" href="#' + c.id + '" data-cont="' + e + '" style="--sub:' + col(c.sub) + ';--ink:' + ink(c.sub) + '" aria-label="Continuer ' + esc(strip(c.title)) + ', il reste ' + { resume: "le résumé", flashcards: "les cartes", quiz: "le quiz" }[e] + '"><b>Continuer</b><small>' + (MAPS[c.id] ? esc(MAPS[c.id].c) : c.title) + '</small></a>';
+}
+document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest("[data-cont]"); if (a) window.__goto = { tab: a.dataset.cont }; }, true);
 function subPct(id) { var l = B[id]; return Math.round(l.reduce(function (a, c) { return a + chapPct(c); }, 0) / l.length); }
 
 var app = document.getElementById("app");
@@ -10227,19 +10391,26 @@ function mountDeck(root, list, opt) {
     }
     if (i >= order.length) {
       var k = order.filter(function (c) { return known[c.id] === 1; }).length;
+      if (opt.paquet) {
+        var ko = order.length - k, r = opt.reste();
+        root.innerHTML = '<div class="done"><span class="done-n">' + k + '/' + order.length + '</span><p>' + (ko ? (ko > 1 ? "Les " + ko + " cartes à revoir reviendront" : "La carte à revoir reviendra") + " dans tes prochains paquets." : "Tout est su ! Ces cartes reviendront dans quelques jours.") + '</p><div class="row" style="justify-content:center">' +
+          (r ? '<button class="btn btn-sub" data-act="more">Encore ' + plural(r, "carte") + '</button>' : opt.apres || "") + '<button class="btn" data-act="stop">J’arrête là</button></div></div>';
+        return;
+      }
       root.innerHTML = '<div class="done"><span class="done-n">' + k + '/' + order.length + '</span><p>cartes maîtrisées dans ce paquet.</p><div class="row" style="justify-content:center"><button class="btn btn-sub" data-act="again">Recommencer</button>' + (k < order.length ? '<button class="btn" data-act="review">Revoir les cartes « à revoir »</button>' : "") + '</div></div>';
       return;
     }
     var c = order[i], st = known[c.id];
     root.innerHTML =
-      '<div class="deck-top"><span>Carte ' + (i + 1) + ' / ' + order.length + '</span><span class="pill" style="--sub:' + col(c.sub) + ';--ink:' + ink(c.sub) + '"><span>' + S[c.sub].name + ' · ' + c.chap + '</span></span></div>' +
+      '<div class="deck-top"><span>Carte ' + (i + 1) + ' / ' + order.length + '</span>' + (opt.arret ? '<button type="button" class="link" data-act="stop">Arrêter</button></div>' : opt.paquet ? '</div>' : "") + (opt.paquet ? '<div class="qz-bar"><i style="width:' + (i / order.length * 100) + '%"></i></div>' : "") +
+      (opt.paquet && !opt.arret ? "" : '<span class="pill" style="--sub:' + col(c.sub) + ';--ink:' + ink(c.sub) + '"><span>' + S[c.sub].name + ' · ' + c.chap + '</span></span>') + (opt.paquet ? "" : '</div>') +
       '<button class="fc" style="--sub:' + col(c.sub) + ';--ink:' + ink(c.sub) + '" data-act="flip" aria-label="Retourner la carte">' +
         '<span class="fc-in">' +
           '<span class="fc-face fc-front"><span class="fc-k">Question</span><span class="fc-t">' + c.q + '</span><span class="fc-hint">' + (aRevoir(store.get("rev", {}), c.id) ? "Tu la savais, et maintenant ? · " : st === 1 ? "Déjà maîtrisée · " : st === 0 ? "À revoir · " : "") + 'Touche la carte pour voir la réponse</span></span>' +
           '<span class="fc-face fc-back"><span class="fc-k">Réponse</span><span class="fc-t">' + c.a + '</span><span class="fc-st">Tu la savais ?</span></span>' +
         '</span></button>' +
       '<div class="deck-actions"><button class="btn" data-act="no">✕ À revoir</button><button class="btn btn-fill" data-act="yes">✓ Je sais</button></div>' +
-      '<div class="deck-foot"><button class="link" data-act="prev"' + (i ? "" : ' style="visibility:hidden"') + '>← Précédente</button><button class="link" data-act="shuffle">Mélanger le paquet</button></div>';
+      '<div class="deck-foot"><button class="link" data-act="prev"' + (i ? "" : ' style="visibility:hidden"') + '>← Précédente</button>' + (opt.paquet ? "" : '<button class="link" data-act="shuffle">Mélanger le paquet</button>') + '</div>';
     var fcEl = root.querySelector(".fc");
     if (enter && !calm) { fcEl.classList.add("fc-enter-" + enter); fcEl.addEventListener("animationend", function () { fcEl.classList.remove("fc-enter-" + enter); }, { once: true }); }
     enter = "";
@@ -10323,6 +10494,8 @@ function mountDeck(root, list, opt) {
     if (a === "flip") b.classList.toggle("is-flipped");
     else if (a === "yes" || a === "no") rate(a);
     else if (a === "prev") { if (i > 0) { i--; draw(); } }
+    else if (a === "more") opt.encore();
+    else if (a === "stop") opt.stop();
     else if (a === "shuffle") shuffleAnim();
     else if (a === "again") { i = 0; draw(); }
     else if (a === "review") { order = list.filter(function (c) { return known[c.id] !== 1; }); i = 0; draw(); }
@@ -10336,6 +10509,33 @@ function mountDeck(root, list, opt) {
     else if (e.key === "ArrowLeft") root.querySelector('[data-act="no"]').click();
   };
   draw();
+}
+
+/* paquet de 10 : 6 cartes à vérifier au plus, 5 « à revoir » au plus, puis des nouvelles ; on complète avec ce qui reste */
+function paquet(pool) {
+  var R = store.get("rev", {}), due = [], ko = [], neuf = [];
+  pool.forEach(function (x) { var k = known[x.id]; if (k === 1) { if (aRevoir(R, x.id)) due.push(x); } else (k === 0 ? ko : neuf).push(x); });
+  var reste = due.length + ko.length + neuf.length, d = due.splice(0, 6), k = ko.splice(0, Math.min(5, PAQUETS - d.length)), n = neuf.splice(0, PAQUETS - d.length - k.length);
+  d = d.concat(due.splice(0, PAQUETS - d.length - k.length - n.length)); k = k.concat(ko.splice(0, PAQUETS - d.length - k.length - n.length));
+  return { l: d.concat(k, n), due: d.length, ko: k.length, neuf: n.length, reste: reste };
+}
+/* o : titre (page Flashcards : écran de départ), joue(vrai/faux), change(), quitte(), apres (bouton quand tout est su) */
+function mountPaquets(root, pool, o) {
+  function jeu(l) {
+    if (o.joue) o.joue(true);
+    mountDeck(root, l, { paquet: true, arret: !!o.titre, apres: o.apres, onChange: o.change, reste: function () { return Math.min(PAQUETS, paquet(pool).reste); }, encore: suite, stop: function () { if (o.titre) depart(); else o.quitte(); } });
+  }
+  function suite() { if (o.titre) pool = shuffle(pool); var p = paquet(pool); if (p.l.length) jeu(p.l); else depart(); }
+  function depart() {
+    keyFn = null; if (o.joue) o.joue(false);
+    if (o.titre) pool = shuffle(pool);
+    var p = paquet(pool);
+    root.innerHTML = p.l.length ? '<button type="button" class="bb-card" data-pq="go"><span><b>' + plural(p.l.length, "carte") + '</b><small>' + o.titre + ', environ ' + Math.max(1, Math.round(p.l.length * .3)) + ' min</small></span><i>→</i></button>' +
+        '<ul class="pq-l">' + [["Déjà sues, à vérifier", p.due], ["À revoir", p.ko], ["Nouvelles", p.neuf]].filter(function (x) { return x[1]; }).map(function (x) { return '<li>' + x[0] + '<b>' + x[1] + '</b></li>'; }).join("") + '</ul>'
+      : '<div class="empty"><b>Tout est su ici, bravo !</b><p class="mute">Ces cartes reviendront dans quelques jours, pour vérifier que tu les sais toujours.</p>' + (o.apres || "") + '<button type="button" class="btn" data-pq="tout">Revoir quand même ' + plural(Math.min(PAQUETS, pool.length), "carte") + '</button></div>';
+    root.onclick = function (e) { var b = e.target.closest("[data-pq]"); if (!b) return; if (b.dataset.pq === "go") jeu(p.l); else jeu(shuffle(pool).slice(0, PAQUETS)); };
+  }
+  if (o.titre) depart(); else suite();
 }
 
 /* ---------- quiz ---------- */
@@ -10560,7 +10760,7 @@ function viewHome2() {
     (defiLocked() ? '<button type="button" class="d2-blk d2-defi is-locked" data-pay><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">ACCÈS COMPLET</span><span class="d2-n" aria-label="À débloquer">🔒</span></button>' + payBan() :
     '<a class="d2-blk d2-defi' + (st.today ? " is-done" : "") + '" href="#defi"><span class="d2-t">DÉFI DU JOUR</span><span class="d2-sub">' + FLAME + ' ' + st.n + (st.n > 1 ? " JOURS" : " JOUR") + '</span><span class="d2-n">' + (st.today ? sc + "/10" : "10 Q") + '</span></a>' +
     weekStrip() + payBan()) +
-    '<a class="d2-blk d2-count" href="#examen"><span class="d2-t">' + jMoins() + '</span><span class="d2-n">BREVET · 24 JUIN</span></a>' +
+    (function (k) { return (k ? '<div class="duo">' : "") + '<a class="d2-blk d2-count" href="#examen"><span class="d2-t">' + jMoins() + '</span><span class="d2-n">BREVET' + (k ? "<br>" : " · ") + '24 JUIN</span></a>' + (k ? k + '</div>' : ""); })(contBtn()) +
     '<p class="d2-lab">MATIÈRES</p>' +
     SUBJECTS.map(function (s) { var p = subPct(s.id); return '<a class="d2-blk d2-sb' + (p >= 80 ? " is-done" : "") + '" href="#' + s.id + '" style="--sub:' + col(s.id) + ';--ink:' + ink(s.id) + '"><span class="d2-t">' + shortName(s).toUpperCase() + '</span><span class="d2-n">' + p + '%</span></a>'; }).join("") +
   '</section>';
@@ -10572,7 +10772,7 @@ function viewSubject2(s) {
     '<h1 class="d2-h">' + shortName(s).toUpperCase() + '</h1>' +
     '<p class="d2-hi">' + plural(list.length, "chapitre").toUpperCase() + (PARENT ? "" : ' · ' + p + ' % MAÎTRISÉ') + '</p>' +
     '<div class="d2-two"><a class="d2-blk d2-mini" href="#flashcards-' + s.id + '"><span class="d2-t">FLASHCARDS</span></a><a class="d2-blk d2-mini" href="#quiz-' + s.id + '"><span class="d2-t">QUIZ</span></a></div>' +
-    (s.id === "fr" && !PARENT && DIC.length ? '<a class="d2-blk d2-mini d2-dic" href="#dictee"><span class="d2-t">DICTÉES</span></a>' : "") +
+    (s.id === "fr" && !PARENT && DIC.length ? '<a class="d2-blk d2-mini d2-dic" href="#dictee"><span class="d2-t">DICTÉES</span></a>' : "") + (s.id === "ma" && !PARENT ? '<a class="d2-blk d2-mini d2-dic" href="#automatismes"><span class="d2-t">AUTOMATISMES</span></a>' : "") +
     list.map(function (c) { var cp = chapPct(c); return '<a class="d2-blk d2-chap' + (!PARENT && cp >= 80 ? " is-done" : "") + (c.locked ? " is-locked" : "") + '" href="#' + c.id + '"><span class="d2-num">' + pad(c.n) + '</span><span class="d2-t">' + c.title + '</span>' + (c.locked ? '<span class="d2-n" aria-label="À débloquer">🔒</span>' : PARENT ? "" : '<span class="d2-n">' + cp + '%</span>') + '</a>'; }).join("") +
   '</section>';
 }
@@ -10628,7 +10828,10 @@ function viewSubject(s) {
     '<nav class="crumb"><a href="#">Matières</a><span>/</span><span style="opacity:1">' + s.name + '</span></nav>' +
     '<h1>' + s.name + '</h1><p>' + s.blurb + '</p>' +
     '<div class="band-meta"><span>' + s.exam + '</span><span>' + plural(list.length, "chapitre") + '</span><span>' + p + ' % maîtrisé</span></div>' +
-    '<div class="row"><a class="btn" href="#' + list[0].id + '">' + (PARENT ? "Lire le chapitre 1" : "Commencer au chapitre 1") + '</a><a class="btn ghost" href="#flashcards-' + s.id + '">Flashcards</a><a class="btn ghost" href="#quiz-' + s.id + '">Quiz de la matière</a>' + (s.id === "fr" && !PARENT && DIC.length ? '<a class="btn ghost" href="#dictee">Dictées</a>' : "") + '</div>' +
+    '<div class="row">' + (function () {
+      var t = PARENT ? null : list.filter(function (c) { return !c.locked && resteEtape(c); })[0], c = t || list[0];
+      return '<a class="btn" href="#' + c.id + '">' + (PARENT ? "Lire" : !t ? "Revoir" : c.n > 1 || etapes(c).some(function (e) { return e.ok; }) ? "Continuer au" : "Commencer au") + (PARENT || !t ? " le" : "") + ' chapitre ' + c.n + '</a>';
+    })() + '<a class="btn ghost" href="#flashcards-' + s.id + '">Flashcards</a><a class="btn ghost" href="#quiz-' + s.id + '">Quiz de la matière</a>' + (s.id === "fr" && !PARENT && DIC.length ? '<a class="btn ghost" href="#dictee">Dictées</a>' : "") + (s.id === "ma" && !PARENT ? '<a class="btn ghost" href="#automatismes">Automatismes</a>' : "") + '</div>' +
   '</div></section>' +
   '<section class="wrap sec"><div class="sec-h"><h2>Programme</h2><span>Ordre conseillé</span></div><ol class="chaps">' +
     list.map(function (c) {
@@ -10656,19 +10859,38 @@ function viewChapter(c) {
     '<nav class="crumb"><a href="#">Matières</a><span>/</span><a href="#' + s.id + '">' + s.name + '</a></nav>' +
     '<div class="chead-row"><div class="chead-n">' + pad(c.n) + '</div><div class="chead-t"><span class="tag">' + c.tag + '</span><h1>' + c.title + '</h1></div></div>' +
     '<div class="ccover wk" id="ccover" role="button" tabindex="0" hidden></div>' +
-    '<div class="chead-meta"><span>≈ <b>' + readMin(c) + ' min</b> de lecture</span><span><b>' + c.cours.length + '</b> parties de cours</span><span><b>' + c.schema.length + '</b> ' + (c.schema.length > 1 ? "schémas" : "schéma") + '</span><span><b>' + c.cards.length + '</b> flashcards</span><span><b>' + c.quiz.length + '</b> questions</span><span>Meilleur score : <b id="best">' + (scores[c.id] != null ? scores[c.id] + " %" : "pas encore") + '</b></span></div>' +
+    '<div class="chead-meta"><span><b>' + readMin(c) + ' min</b> de lecture</span>' + (PARENT ? "" : '<span>Meilleur score : <b id="best">' + (scores[c.id] != null ? scores[c.id] + " %" : "pas encore") + '</b></span>') + '</div>' +
   '</div></section>' +
-  '<div class="tabs-wrap"><div class="wrap"><div class="tabs" role="tablist">' + TABS.filter(function (t) { return !PARENT || (t[0] !== "flashcards" && t[0] !== "quiz"); }).map(function (t) { return '<button role="tab" class="tab" data-tab="' + t[0] + '">' + t[1] + '<small>' + counts[t[0]] + '</small></button>'; }).join("") + '</div></div></div>' +
+  (ETAPES && !PARENT ? '<section class="wrap ets" id="ets"></section>' : '<div class="tabs-wrap"><div class="wrap"><div class="tabs" role="tablist">' + TABS.filter(function (t) { return !PARENT || (t[0] !== "flashcards" && t[0] !== "quiz"); }).map(function (t) { return '<button role="tab" class="tab" data-tab="' + t[0] + '">' + t[1] + '<small>' + counts[t[0]] + '</small></button>'; }).join("") + '</div></div></div>') +
   '<section class="wrap panel" id="panel"></section>' +
   '<nav class="wrap pn">' + (prev ? '<a href="#' + prev.id + '" class="pn-a"><span>← Chapitre précédent</span><b>' + prev.title + '</b></a>' : '<span></span>') + (next ? '<a href="#' + next.id + '" class="pn-a pn-next"><span>Chapitre suivant →</span><b>' + next.title + '</b></a>' : '<a href="#' + s.id + '" class="pn-a pn-next"><span>Fin de la matière</span><b>Retour au programme</b></a>') + '</nav>';
 }
+/* tab vide : les 3 étapes et le reste du chapitre ; sinon une petite barre pour passer d'une étape à l'autre */
+function drawEtapes(c, tab) {
+  var box = document.getElementById("ets"); if (!box) return;
+  var e = etapes(c), d = resteEtape(c), su = nbSues(c), n = c.cards.length, nx = B[c.sub][c.n], T = {};
+  TABS.forEach(function (t) { T[t[0]] = t[1]; });
+  app.querySelector(".chead").classList.toggle("in-panel", !!tab);
+  if (tab) {
+    box.innerHTML = '<div class="et-nav"><button type="button" class="et-ret" data-tab="" aria-label="Retour au chapitre">←</button>' + (e.some(function (x) { return x.id === tab; })
+      ? e.map(function (x, k) { var on = x.id === tab; return '<button type="button" class="et-s' + (on ? " on" : "") + '" data-tab="' + x.id + '"' + (on ? ' aria-current="step"' : "") + '>' + (x.ok ? "✓ " : "") + ["Résumé", "Cartes", "Quiz"][k] + '</button>'; }).join("")
+      : '<b>' + { cours: "Le cours", carte: "La carte mentale", schemas: "Les schémas" }[tab] + '</b>') + '</div>';
+    return;
+  }
+  var L = [["Lire le résumé", "L’essentiel en " + c.resume.length + " points", "Fait"], ["Apprendre les cartes", su ? su + " sur " + n + " sues" : n + " cartes, par paquets de " + PAQUETS, "Toutes sues"], ["Faire le quiz", Math.min(15, c.quiz.length) + " questions corrigées", "Fait"]];
+  box.innerHTML = '<div class="et-l">' + e.map(function (x, k) { return '<button type="button" class="et' + (x.ok ? " fait" : x === e.filter(function (y) { return !y.ok; })[0] ? " on" : "") + '" data-tab="' + x.id + '"><i aria-hidden="true">' + (x.ok ? "✓" : k + 1) + '</i><span><b>' + L[k][0] + '</b><small>' + L[k][x.ok ? 2 : 1] + '</small></span></button>'; }).join("") + '</div>' +
+    (d || !nx || nx.locked ? "" : '<a class="bb-card et-fin" href="#' + nx.id + '"><span><b>Chapitre fini</b><small>Suivant : ' + nx.title + '</small></span><i>→</i></a>') +
+    '<p class="et-lab">Pour aller plus loin</p><div class="et-plus">' + ["cours", "carte", "schemas"].map(function (k) { return '<button type="button" class="tab" data-tab="' + k + '">' + T[k] + '</button>'; }).join("") + '</div>';
+}
 function drawPanel(c, tab) {
   keyFn = null;
+  if (ETAPES && !PARENT) { drawEtapes(c, tab); if (!tab) { var vide = document.getElementById("panel"); vide.innerHTML = ""; vide.hidden = true; return; } document.getElementById("panel").hidden = false; }
   Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) { var on = b.dataset.tab === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
   var p = document.getElementById("panel");
   if (tab === "resume") {
     p.innerHTML = '<div class="resume"><h2 class="ph">L’essentiel en ' + c.resume.length + ' points</h2><ol>' + c.resume.map(function (r, k) { return '<li><span class="rn">' + (k + 1) + '</span><p>' + r + '</p></li>'; }).join("") + '</ol>' +
-      '<div class="row next-steps"><button class="btn btn-sub" data-goto="cours">Lire le cours complet</button><button class="btn" data-goto="flashcards">Passer aux flashcards</button><button class="btn" data-goto="quiz">Faire le quiz</button></div></div>';
+      (ETAPES && !PARENT ? '<div class="row next-steps"><button class="btn btn-sub" data-goto="flashcards">J’ai lu, étape 2 : les cartes</button><button class="btn" data-goto="cours">Lire le cours complet</button></div></div>'
+        : '<div class="row next-steps"><button class="btn btn-sub" data-goto="cours">Lire le cours complet</button><button class="btn" data-goto="flashcards">Passer aux flashcards</button><button class="btn" data-goto="quiz">Faire le quiz</button></div></div>');
   } else if (tab === "cours") {
     p.innerHTML = '<div class="cours"><nav class="toc">' + c.cours.map(function (x, k) { return '<a href="#' + c.id + '" data-scroll="cs' + k + '">' + x.h + '</a>'; }).join("") + '</nav><div class="cbody"><p class="wk-hint">Touche les mots <i>en bleu</i> pour voir une photo ou une illustration.</p>' +
       c.cours.map(function (x, k) {
@@ -10681,14 +10903,16 @@ function drawPanel(c, tab) {
     p.innerHTML = '<div class="dgs">' + c.schema.map(diagram).join("") + '</div>';
   } else if (tab === "flashcards") {
     p.innerHTML = '<div class="deck" id="deck"></div>' + DECK_HINT;
-    mountDeck(document.getElementById("deck"), trieCartes(cardsOf(c)));
+    var note = function () { noteChap("trav", c.id); drawEtapes(c, tab); };
+    if (PAQUETS) mountPaquets(document.getElementById("deck"), cardsOf(c), { change: note, quitte: function () { drawPanel(c, ETAPES ? "" : "resume"); window.scrollTo(0, 0); }, apres: '<button type="button" class="btn btn-sub" data-goto="quiz">Faire le quiz</button>' });
+    else mountDeck(document.getElementById("deck"), trieCartes(cardsOf(c)), { onChange: note });
   } else if (tab === "quiz") {
     p.innerHTML = '<div class="quiz" id="quiz"></div>';
     var nx = B[c.sub][c.n];
     mountQuiz(document.getElementById("quiz"), pickFresh(quizOf(c), 15), {
       save: c.id, restart: function () { drawPanel(c, "quiz"); }, restartLabel: "Nouvelle série",
       more: nx ? '<a class="btn" href="#' + nx.id + '">Chapitre suivant →</a>' : "",
-      onEnd: function () { var b = document.getElementById("best"); if (b) b.textContent = scores[c.id] + " %"; }
+      onEnd: function () { var b = document.getElementById("best"); if (b) b.textContent = scores[c.id] + " %"; noteChap("trav", c.id); drawEtapes(c, tab); }
     });
   }
   if (tab === "resume" || tab === "cours" || tab === "schemas") linkify(p, c.id);
@@ -10714,6 +10938,9 @@ function pickFresh(pool, n) {
   return shuffle(res);
 }
 function viewDeck(f, ch) {
+  if (PAQUETS) return '<section class="wrap page-h"><p class="eyebrow">Mode révision</p><h1>Flashcards</h1></section>' +
+    '<section class="wrap pq-p"><div class="deck" id="deck"></div>' + DECK_HINT + '</section>' +
+    '<section class="wrap pq-choix">' + chips("flashcards", f, ch, function (c) { return c.cards.length; }) + '<a class="chip carnet-chip" href="#carnet">Mon carnet de mots <small>' + store.get("words", []).length + '</small></a></section>';
   return '<section class="wrap page-h"><p class="eyebrow">Mode révision</p><h1>Flashcards</h1><p class="lead">Choisis une matière, puis un chapitre ou tous à la fois. Lis la question, réponds dans ta tête, retourne la carte et classe-la : « Je sais » ou « À revoir ».</p>' + chips("flashcards", f, ch, function (c) { return c.cards.length; }) +
     '<a class="chip carnet-chip" href="#carnet">Mon carnet de mots <small>' + store.get("words", []).length + '</small></a>' +
     '<label class="toggle" for="only-review"><input type="checkbox" id="only-review"> Seulement les cartes à revoir ou jamais vues</label></section>' +
@@ -10735,7 +10962,7 @@ function viewExam() {
     { d: "Avant les écrits", e: [["oral", "Date fixée par le collège", "Oral", "15 min. Présentation d’un projet mené au collège, puis entretien avec le jury."]] }
   ];
   function sw(id) { return id === "sci" || id === "oral" ? "var(--fg)" : col(id); }
-  return '<section class="wrap page-h"><p class="eyebrow">Session 2027</p><h1>Examen</h1><p class="lead">Le calendrier officiel, ce qui t’attend à chaque épreuve, et un plan pour aborder le jour J sereinement.</p></section>' + bbCard() + dicCard() +
+  return '<section class="wrap page-h"><p class="eyebrow">Session 2027</p><h1>Examen</h1><p class="lead">Le calendrier officiel, ce qui t’attend à chaque épreuve, et un plan pour aborder le jour J sereinement.</p></section>' + bbCard() + autoCard() + dicCard() +
   '<section class="wrap"><div class="stats" style="margin-top:0"><div class="stat"><b>' + jMoins() + '</b><span>jeudi 24 juin, 8 h</span></div><div class="stat"><b>5</b><span>épreuves finales</span></div><div class="stat"><b>' + CH.length + '</b><span>chapitres à réviser</span></div><div class="stat"><b>' + (daysLeft() ? Math.ceil(CH.length / Math.max(1, Math.floor(daysLeft() / 7))) : 0) + '</b><span>chapitres par semaine pour tout voir</span></div></div></section>' +
   '<section class="wrap ex-l"><details class="ex-f"><summary><span><b>Le calendrier</b><small>24, 25 et 28 juin, le matin</small></span></summary><div class="days">' +
     days.map(function (d) { return '<div class="day"><h3>' + d.d + '</h3>' + d.e.map(function (e) { return '<div class="ev"><span class="ev-sw" style="background:' + sw(e[0]) + '"></span><div><span class="ev-t">' + e[1] + '</span><b>' + e[2] + '</b><p>' + e[3] + '</p></div></div>'; }).join("") + '</div>'; }).join("") +
@@ -11737,7 +11964,7 @@ function showPay() {
   function draw(kids) {
     var ouverte = OFFRE && OFFRE.ouverte, total = function (k) { return CH.reduce(function (a, c) { return a + (c.locked ? c.nb[k] : 0); }, 0); };
     ov.innerHTML = '<div class="rc-card nt-card" role="dialog" aria-modal="true" aria-label="Accès complet"><div class="rc-top"><span class="rc-k">🔓 Accès complet</span><button type="button" class="rc-x" data-py="close" aria-label="Fermer">✕</button></div>' +
-      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus ' + (PARENT ? "et le brevet blanc" : "dans les 6 matières") + '</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li>' + (PARENT ? "" : '<li>Défi du jour, brevet blanc et dictées</li>') + '<li>Comptes parents et nouveautés compris</li></ul>' +
+      '<h2>Tout le programme du brevet</h2><ul class="pay-l"><li>' + nbLocked() + ' chapitres de plus ' + (PARENT ? "et le brevet blanc" : "dans les 6 matières") + '</li><li>' + total("cards") + ' flashcards et ' + total("quiz") + ' questions en plus</li>' + (PARENT ? "" : '<li>Défi, brevet blanc, calculs et dictées</li>') + '<li>Comptes parents et nouveautés compris</li></ul>' +
       '<p class="pay-evo">💬 <b>GWENA évolue avec vos retours.</b> Une idée, une erreur ? Corentin, son créateur, répond à chaque message.</p>' +
       '<div class="pay-prix"><b>' + payPrix() + '</b><span>par élève, une seule fois, sans abonnement<br>Accès jusqu’au ' + payFin() + '</span></div>' +
       (!OFFRE ? '<p class="nt-lead">Connecte-toi à internet pour ouvrir la page de paiement.</p>'
@@ -12432,30 +12659,28 @@ function mountMap(root, c) {
    TUTO_V : à augmenter à chaque nouvelle fonctionnalité importante.
    Chaque étape porte « s » = version où elle est apparue (1 par défaut) :
    les comptes qui ont vu une version plus ancienne voient seulement les nouveautés. */
-var TUTO_V = 24;
+var TUTO_V = 25;
 function tutoSteps() {
   if (PARENT) return parentSteps();
   var tiles = '<div class="tv-tiles">' + SUBJECTS.map(function (s) { return '<span style="background:' + col(s.id) + ';color:' + ink(s.id) + '"><b>' + s.code + '</b><i>' + s.name.split(" ")[0] + '</i></span>'; }).join("") + '</div>';
   return [
-    { t: "Bienvenue" + (USER ? ", " + esc(USER.name) : "") + " !", d: "GWENA regroupe tout le programme de 3e : <b>52 chapitres</b> dans les 6 matières de l’examen. Voici un tour rapide en " + (defiLocked() ? "4 parties : <b>réviser un chapitre</b>" : "6 parties : <b>réviser un chapitre</b>, <b>le défi du jour</b>, <b>le brevet blanc</b>") + ", <b>la dictée</b>, <b>ton compte</b> et <b>ton téléphone</b>.", v: tiles },
+    { t: "Bienvenue" + (USER ? ", " + esc(USER.name) : "") + " !", d: "GWENA regroupe tout le programme de 3e : <b>52 chapitres</b> dans les 6 matières de l’examen. Voici un tour rapide en " + (defiLocked() ? "4 parties : <b>réviser un chapitre</b>" : "5 parties : <b>réviser un chapitre</b>, <b>le défi du jour</b>") + ", <b>l’examen</b>, <b>ton compte</b> et <b>ton téléphone</b>.", v: tiles },
     { k: "📚 Réviser un chapitre", t: "Choisis une matière, puis un chapitre", d: "Sur l’accueil, touche une case de couleur. Les chapitres s’affichent dans l’ordre du programme, avec une barre qui montre ta progression.",
       v: '<div class="tv-list"><span style="--sub:var(--hg)"><b>01</b> La Première Guerre mondiale<i></i></span><span style="--sub:var(--hg)"><b>02</b> Démocraties et totalitarismes<i style="width:40%"></i></span><span style="--sub:var(--hg)"><b>03</b> La Seconde Guerre mondiale<i style="width:15%"></i></span></div>' },
-    { k: "📚 Réviser un chapitre", t: "Les 6 onglets d’un chapitre", d: "",
-      v: '<div class="tv-tabs">' + [["Résumé", "L’essentiel en quelques points"], ["Cours", "Le cours complet, avec exemples corrigés et pièges"], ["Carte", "La carte mentale du chapitre, et son jeu"], ["Schémas", "Photos et schémas, à agrandir d’un toucher"], ["Flash", "Les flashcards du chapitre"], ["Quiz", "Une série de 15 questions corrigées"]].map(function (x, i) { return '<div class="tv-tab' + (i === 1 ? " on" : "") + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("") + '</div>' },
+    { k: "📚 Réviser un chapitre", s: 25, t: "Un chapitre en 3 étapes", d: "Suis l’ordre, chaque étape faite est cochée. Le <b>cours complet</b>, la <b>carte mentale</b> et les <b>schémas</b> sont juste en dessous. Un chapitre pas fini ? Le bouton <b>Continuer</b> de l’accueil t’y ramène.",
+      v: '<div class="tv-tabs" style="grid-template-columns:1fr">' + [["✓ Résumé", "L’essentiel en quelques points"], ["2 Cartes", "Les flashcards du chapitre, 10 par 10"], ["3 Quiz", "Une série de 15 questions corrigées"]].map(function (x, i) { return '<div class="tv-tab' + (i === 1 ? " on" : "") + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("") + '</div>' },
     { k: "📚 Réviser un chapitre", t: "Les mots qui s’ouvrent", d: "Dans les cours, certains mots sont spéciaux : touche-les pour en savoir plus. Chaque définition que tu regardes s’ajoute à ton <b>carnet de mots</b> (dans ton menu), à réviser comme des flashcards.",
       v: '<div class="tv-words"><p>En 1916, la bataille de <span class="wk">Verdun</span> devient le symbole de la guerre d’<span class="dk">usure</span>.</p><ul><li><span class="wk">Bleu</span> : une photo ou une illustration</li><li><span class="dk">Pointillés</span> : la définition du mot</li><li><b>Appui long</b> sur n’importe quel mot (double-clic sur ordinateur) : le dictionnaire</li></ul></div>' },
-    { k: "📚 Réviser un chapitre", s: 24, t: "Les flashcards", d: "Lis la question, réponds dans ta tête, puis <b>touche la carte</b> pour la retourner. <b>Glisse-la à droite</b> si tu savais, <b>à gauche</b> pour la revoir. Une carte que tu sais <b>revient quelques jours plus tard</b>, pour ne pas l’oublier. Tes erreurs de quiz aussi.",
+    { k: "📚 Réviser un chapitre", s: 25, t: "Les flashcards", d: "Elles arrivent par <b>paquets de 10</b>. Lis la question, réponds dans ta tête, puis <b>touche la carte</b> pour la retourner. <b>Glisse-la à droite</b> si tu savais, <b>à gauche</b> pour la revoir. Une carte que tu sais <b>revient quelques jours plus tard</b>, pour ne pas l’oublier. Tes erreurs de quiz aussi.",
       v: '<div class="tv-fc"><span class="tv-arrow tv-l">← À revoir</span><div class="tv-card"><small>QUESTION</small><b>Quelle est la date de l’armistice de 1918 ?</b></div><span class="tv-arrow tv-r">Je sais →</span></div>' },
-    { k: "📚 Réviser un chapitre", t: "Les quiz", d: "Dans un chapitre, une série de 15 questions. Dans l’onglet Quiz : séries de 10 ou 20, mode <b>Vrai ou faux</b>, et <b>Mes erreurs</b> pour retravailler ce que tu as raté. Chaque réponse est corrigée et expliquée, et les questions que tu n’as jamais vues passent en priorité.",
+    { k: "📚 Réviser un chapitre", t: "Les quiz", d: "Dans un chapitre, une série de 15 questions. Dans l’onglet Quiz : séries de 10 ou 20, mode <b>Vrai ou faux</b>, et <b>Mes erreurs</b> pour retravailler ce que tu as raté. Chaque réponse est expliquée. Une erreur dans une question ? Touche <b>« Signaler une erreur »</b>.",
       v: '<div class="tv-quiz"><b>Qui commet le génocide des Arméniens ?</b><span class="ok"><i>A</i> L’Empire ottoman</span><span><i>B</i> L’Allemagne</span><span><i>C</i> La Russie</span></div>' },
     { k: "🔥 Chaque jour", s: 2, t: "Le défi du jour", d: "Chaque jour, <b>10 exercices variés</b> sur tout le programme : QCM, vrai ou faux, réponses à écrire, cartes mentales à compléter, photos à reconnaître, paires à associer. Fais-le tous les jours pour garder ta <b>flamme</b> allumée et allonger ta série. Ton historique est dans le rond avec ton initiale.",
       v: '<div class="tv-defi"><div class="tv-defi-top"><span class="tv-fl">🔥</span><b>3</b><span>jours de suite</span></div><div class="tv-defi-wk">' + WD.map(function (l, k) { return '<span><small>' + l + '</small><i>' + (k < 3 ? "🔥" : "") + '</i></span>'; }).join("") + '</div><span class="tv-defi-btn">Commencer le défi du jour</span></div>' },
     { k: "🔥 Chaque jour", s: 9, t: "Tes rappels 🔔", d: "Choisis <b>l’heure de tes 2 rappels</b> (par exemple 8 h et 18 h) : tu reçois une notification à ces heures-là, seulement si ton défi du jour n’est pas fait. Tu peux les changer à tout moment dans le rond avec ton initiale. Sur iPhone, installe d’abord l’appli sur l’écran d’accueil (voir plus loin).",
       v: '<div class="tv-notif"><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>🔥 12 jours de suite !</b><span>C’est l’heure du défi du jour pour garder ta flamme allumée.</span></div><small>15:00</small></div><div class="tv-n"><span class="tv-n-ic">' + GLOGO + '</span><div><b>⏰ Plus que quelques heures !</b><span>Ta série de 12 jours s’éteint à minuit.</span></div><small>19:00</small></div></div>' },
-    { k: "🎓 Le brevet blanc", s: 22, t: "Entraîne-toi en temps réel", d: "En haut de la page <b>Examen</b> : 4 épreuves de 25 questions, 30 minutes chacune. Tu as une <b>note sur 20 par matière</b> et la correction à la fin. Une erreur dans une question ? Touche <b>« Signaler une erreur »</b> sous la correction.",
-      v: '<div class="tv-list">' + [["fr", "Français", "12 / 20"], ["ma", "Maths", "15 / 20"], ["hg", "Histoire-géo", "À faire"]].map(function (x) { return '<span class="tv-bb" style="background:' + col(x[0]) + ';color:' + ink(x[0]) + '">' + x[1] + '<b>' + x[2] + '</b></span>'; }).join("") + '</div>' },
-    { k: "✍️ La dictée", s: 23, t: "Fais une vraie dictée du brevet", d: "Dans la page <b>Examen</b>, touche <b>Dictées</b>, prends une feuille et choisis : <b>tout seul</b>, une voix te dicte le texte morceau par morceau, ou <b>avec quelqu’un</b>, à qui tu passes ton téléphone. À la fin, touche les mots ratés pour lire l’explication." + (DIC.some(function (x) { return x.locked; }) ? " La première dictée est ouverte à tous." : ""),
-      v: '<div class="tv-list"><span class="tv-bb" style="background:#EAF51C;color:#000">Tout seul<b>une voix dicte</b></span><span class="tv-bb" style="background:var(--fg);color:var(--bg)">Avec quelqu’un<b>il lit à l’écran</b></span></div>' },
+    { k: "🎓 L’examen", s: 25, t: "3 entraînements pour le jour J", d: "Dans la page <b>Examen</b> : le <b>brevet blanc</b> te donne une note sur 20 par matière, les <b>automatismes</b> t’entraînent au calcul sans calculatrice, et la <b>dictée</b> est lue par une voix ou par quelqu’un." + (defiLocked() ? " La première dictée est ouverte à tous." : ""),
+      v: '<div class="tv-list">' + [["#EAF51C", "#000", "Brevet blanc", "4 épreuves"], [col("ma"), ink("ma"), "Automatismes", "7 calculs"], [col("fr"), ink("fr"), "Dictées", "8 textes"]].map(function (x, k) { return '<span class="tv-bb" style="background:' + x[0] + ';color:' + x[1] + '">' + x[2] + '<b>' + (k < 2 && defiLocked() ? "🔒" : x[3]) + '</b></span>'; }).join("") + '</div>' },
     { k: "👤 Ton compte", s: 7, t: "Un parent peut te suivre 👨‍👩‍👧", d: "Dans le rond avec ton initiale, touche <b>« Inviter un parent »</b> : un code s’affiche. Ton parent le tape dans son compte GWENA pour voir tes séries et tes progrès, <b>sans rien pouvoir modifier</b>. Tu peux le retirer quand tu veux.",
       v: '<div class="tv-code"><small>Code à donner à ton parent</small><b>K7P 2QX</b><span>Valable 24 h, une seule fois</span></div>' },
     { k: "👤 Ton compte", s: 11, t: "Choisis ton design 🎨", d: "Deux designs au choix, avec exactement les mêmes fonctions : <b>clair et classique</b> ou <b>noir et couleurs vives</b>. Change quand tu veux dans ton menu (rond avec ton initiale) → <b>Personnaliser</b>.",
@@ -12467,7 +12692,7 @@ function tutoSteps() {
       v: installHtml() },
     { k: "📱 Sur ton téléphone", s: 17, t: "Même sans réseau", d: "Une fois ouverte avec internet, GWENA marche aussi <b>hors connexion</b> : cours, flashcards" + (defiLocked() ? " et quiz" : ", quiz et défi du jour") + ". Ta progression est gardée sur ton téléphone et envoyée dès que le réseau revient.",
       v: '<div class="tv-off"><span class="off-bar is-off"><b>Hors connexion</b><span>Tu peux réviser : ta progression sera envoyée au retour du réseau.</span></span></div>' },
-  ].filter(function (x) { return !defiLocked() || (x.k !== "🔥 Chaque jour" && x.k !== "🎓 Le brevet blanc"); }).concat(PAY && nbLocked() ? [{ k: "🔓 Accès complet", t: "Les chapitres avec un cadenas", d: "Le premier chapitre de chaque matière est ouvert à tous. Les autres, le <b>défi du jour</b> et le <b>brevet blanc</b>, marqués 🔒, s’ouvrent avec l’accès complet, payé une seule fois par un adulte. Tout est expliqué dans ton menu → <b>Accès complet</b>.",
+  ].filter(function (x) { return !defiLocked() || x.k !== "🔥 Chaque jour"; }).concat(PAY && nbLocked() ? [{ k: "🔓 Accès complet", t: "Les chapitres avec un cadenas", d: "Le premier chapitre de chaque matière est ouvert à tous. Les autres, le <b>défi du jour</b>, le <b>brevet blanc</b> et les <b>automatismes</b>, marqués 🔒, s’ouvrent avec l’accès complet, payé une seule fois par un adulte. Tout est expliqué dans ton menu → <b>Accès complet</b>.",
       v: '<div class="tv-go">🔓</div>' }] : [], [tutoEnd()]);
 }
 /* dernière étape du tutoriel : mot de bienvenue signé, avec les confettis du défi du jour */
@@ -13121,10 +13346,76 @@ function mountDictee(root, d) {
   va("choix");
 }
 
+/* ---------- automatismes de maths (#automatismes) : 7 calculs en 4 min, sans calculatrice ----------
+   Calculs tirés au hasard par src/data/automatismes.js. Le temps s'arrête pendant les corrections. Meilleur résultat : data.autoBest. */
+var AUTO = window.BREVET_AUTO, AU_N = 7, AU_MIN = 4, auT = null;
+function autoCard() {
+  if (PARENT) return "";
+  var inn = function (s, d) { return '<span><b>Automatismes</b><small>' + s + '</small></span><i>' + d + '</i>'; }, st = '<section class="wrap" style="--sub:' + col("ma") + ';--ink:' + ink("ma") + '">', best = +store.get("autoBest", 0);
+  return st + (defiLocked() ? '<button type="button" class="dic-card" data-pay>' + inn("Avec l’accès complet", "🔒") + '</button>' : '<a class="dic-card" href="#automatismes">' + inn(AU_N + " calculs en " + AU_MIN + " min, sans calculatrice", best ? best + "<small>/" + AU_N + "</small>" : "→") + '</a>') + '</section>';
+}
+function viewAutoLocked() {
+  return '<section class="wrap pay-ch"><nav class="crumb"><a href="#examen">← Examen</a></nav><h2>🔒 Les automatismes font partie de l’accès complet</h2>' +
+    '<ul class="pay-l"><li>' + AU_N + ' calculs rapides en ' + AU_MIN + ' minutes, sans calculatrice</li><li>Des calculs différents à chaque série</li><li>Chaque réponse est expliquée</li></ul>' +
+    '<div class="pay-btns"><button type="button" class="btn btn-fill" data-pay>Voir l’accès complet</button><a class="btn" href="#quiz-ma">Faire un quiz gratuit</a></div></section>';
+}
+function mountAuto(root) {
+  var Q = [], R = [], i = 0, t = "", fait = false, reste = 0, avant = 0;
+  function colle(t) { return t.replace(/ ([?:;=€%÷×])/g, "\u00a0$1"); } /* jamais de signe seul en début de ligne */
+  function mmss() { var s = Math.max(0, Math.ceil(reste / 1000)); return Math.floor(s / 60) + ":" + pad(s % 60); }
+  function nue(on) { root.className = "wrap dic-p" + (on ? " dic-plein dic-run" : ""); document.body.classList.toggle("defi-mode", on); window.scrollTo(0, 0); }
+  function depart() {
+    var best = +store.get("autoBest", 0); clearInterval(auT); keyFn = null; nue(false);
+    root.innerHTML = '<nav class="crumb"><a href="#examen">← Examen</a></nav><h1 class="bb-h au-h">Automatismes</h1>' +
+      '<p class="dic-lead"><b>C’est quoi ?</b> Des petits calculs à savoir faire vite, sans calculatrice et sans rédiger.</p>' +
+      '<p class="dic-lead"><b>Et au brevet ?</b> L’épreuve de maths commence par 20 minutes d’automatismes, sans calculatrice. Ils comptent pour <b>6 points sur 20</b>.</p>' +
+      '<ul class="bb-regles"><li><b>' + AU_N + ' calculs en ' + AU_MIN + ' minutes</b></li><li>Tu tapes la réponse, la <b>correction</b> s’affiche tout de suite</li><li>Le temps s’arrête pendant que tu la lis</li></ul>' +
+      (best ? '<p class="dic-lead">Ton meilleur résultat : <b>' + best + ' / ' + AU_N + '</b></p>' : "") + '<button type="button" class="btn btn-fill au-go" data-au="go">Commencer</button>';
+  }
+  function go() { Q = AUTO.serie().map(function (x) { x.q = colle(x.q); x.e = colle(x.e); return x; }); R = []; i = 0; t = ""; fait = false; reste = AU_MIN * 6e4; avant = performance.now(); nue(true); draw(); clearInterval(auT); auT = setInterval(tick, 250); keyFn = touche; }
+  function tick() {
+    var el = document.getElementById("au-t"), n = performance.now(); if (!el) { clearInterval(auT); return; }
+    if (!fait) reste -= Math.min(n - avant, 1500); avant = n; el.textContent = mmss(); el.classList.toggle("is-low", reste <= 30000);
+    if (reste <= 0 && !fait) { while (R.length < AU_N) R.push(null); fin(true); }
+  }
+  function draw() {
+    var x = Q[i], bon = fait && R[i].ok;
+    root.innerHTML = '<div class="bb-top"><button type="button" class="df-x au-x" data-au="stop" aria-label="Quitter">✕</button><b>Calcul ' + (i + 1) + ' / ' + AU_N + '</b><span id="au-t" class="bb-t" role="timer">' + mmss() + '</span></div><div class="qz-bar"><i style="width:' + ((i + (fait ? 1 : 0)) / AU_N * 100) + '%"></i></div>' +
+      '<h2 class="au-q">' + x.q + '</h2><div class="au-rep' + (fait ? bon ? " ok" : " ko" : "") + '" id="au-rep" role="status">' + rep() + '</div>' +
+      (fait ? '<div class="au-ex"><b>' + (bon ? "Bonne réponse" : "Réponse : " + AUTO.f(x.r) + (x.u ? " " + x.u : "")) + '</b><p>' + x.e + '</p>' + (bon ? "" : repBtn("auto", "Automatismes : " + x.q +" (réponse : " + AUTO.f(x.r) + ")")) + '</div><div class="dic-bas"><button type="button" class="btn btn-fill" data-au="suiv">' + (i + 1 < AU_N ? "Suivant" : "Voir mon résultat") + '</button></div>'
+        : '<div class="dic-bas"><div class="au-pav">' + ["1", "2", "3", "4", "5", "6", "7", "8", "9", "−", "0", ","].map(function (n) { return '<button type="button" data-n="' + n + '"' + (n === "−" ? ' aria-label="moins"' : n === "," ? ' aria-label="virgule"' : "") + '>' + n + '</button>'; }).join("") + '</div><div class="au-duo"><button type="button" class="btn" data-au="eff">Effacer</button><button type="button" class="btn btn-fill" data-au="ok">Valider</button></div></div>');
+  }
+  function rep() { return (t || "&nbsp;") + (Q[i].u ? ' <small>' + Q[i].u + '</small>' : ""); }
+  function maj() { document.getElementById("au-rep").innerHTML = rep(); }
+  function tape(n) { if (fait || t.length > 7) return; if (n === "−") t = t.charAt(0) === "−" ? t.slice(1) : "−" + t; else if (n !== "," || t.indexOf(",") < 0) t += n; maj(); }
+  function efface() { t = t.slice(0, -1); maj(); }
+  function valide() { var v = AUTO.lit(t); if (fait || v === null) return; R.push({ t: t, ok: Math.abs(v - Q[i].r) < 1e-6 }); fait = true; softTap(); draw(); window.scrollTo(0, 0); }
+  function suite() { i++; t = ""; fait = false; avant = performance.now(); if (i < AU_N) draw(); else fin(false); }
+  function fin(temps) {
+    clearInterval(auT); keyFn = null; nue(false);
+    var n = R.filter(function (x) { return x && x.ok; }).length; if (n > +store.get("autoBest", 0)) store.set("autoBest", n);
+    root.innerHTML = '<nav class="crumb"><a href="#examen">← Examen</a></nav><h1 class="bb-h au-h">Automatismes</h1><p class="dic-nb">' + n + '<small>/ ' + AU_N + '</small></p><p class="dic-lead" style="margin-top:12px">' + (temps ? "Le temps est écoulé. " : "") + (n === AU_N ? "Sans faute, bravo !" : n >= 5 ? "Bien joué ! Encore une série pour que ça devienne un réflexe." : "Lis les explications, puis refais une série. Les calculs changent à chaque fois.") + '</p>' +
+      '<div class="dic-l"><button type="button" class="btn btn-fill" data-au="go">Une autre série</button></div><ul class="au-l">' + Q.map(function (x, k) { var r = R[k]; return '<li class="' + (r && r.ok ? "ok" : "ko") + '"><i aria-hidden="true">' + (r && r.ok ? "✓" : "✕") + '</i><div><b>' + x.q + '</b><span>' + (r && r.ok ? "Juste : " + r.t : (r ? "Ta réponse : " + r.t + ". " : "Pas de réponse. ") + x.e) + '</span></div></li>'; }).join("") + '</ul>';
+    if (n === AU_N) { jingle(); confetti(document.body); }
+  }
+  function touche(e) {
+    var k = e.key === "." ? "," : e.key === "-" ? "−" : e.key;
+    if (k === "Enter") { if (document.activeElement && document.activeElement.tagName === "BUTTON" && root.contains(document.activeElement)) return; e.preventDefault(); if (fait) suite(); else valide(); }
+    else if (k === "Backspace" && !fait) efface(); else if (/^[\d,−]$/.test(k)) tape(k);
+  }
+  root.onclick = function (e) {
+    var b = e.target.closest("[data-n],[data-au]"); if (!b) return; var a = b.dataset.au;
+    if (b.dataset.n) tape(b.dataset.n); else if (a === "go") go(); else if (a === "stop") depart(); else if (a === "eff") efface(); else if (a === "ok") valide(); else if (a === "suiv") suite();
+  };
+  depart();
+}
+
 /* ---------- compte à rebours ---------- */
 /* le même nombre partout (accueil des deux designs, page Examen) : pas d'heures ni de secondes, pour ne pas stresser */
 function jMoins() { var j = daysLeft(), t = new Date(); return j ? "J-" + j : t.getFullYear() === EXAM.getFullYear() && t.getMonth() === EXAM.getMonth() && t.getDate() === EXAM.getDate() ? "Jour J" : "Terminé"; }
 function countHtml() {
+  var k = contBtn();
+  if (k) return '<div class="duo"><a class="count count-j" href="#examen" aria-label="Voir la page Examen"><span><b>' + jMoins() + '</b><span class="count-s">Écrits du brevet, 24 juin</span></span></a>' + k + '</div>';
   return '<a class="count count-j" href="#examen" aria-label="Voir la page Examen"><b>' + jMoins() + '</b><span><span class="count-l">Avant les écrits du brevet</span><span class="count-s">Jeudi 24 juin 2027 · 8 h · Épreuve de français</span></span></a>';
 }
 
@@ -13135,12 +13426,12 @@ function setNav(k) {
   Array.prototype.forEach.call(document.querySelectorAll(".nav a, .tabbar a"), function (a) { a.classList.toggle("on", a.dataset.nav === k); });
 }
 function route() {
-  keyFn = null; clearInterval(bbT); dicStop(); document.body.classList.remove("defi-mode");
+  keyFn = null; clearInterval(bbT); clearInterval(auT); dicStop(); document.body.classList.remove("defi-mode"); app.classList.remove("pq-on");
   var h = location.hash.slice(1); try { h = decodeURIComponent(h); } catch (e) { h = ""; } /* adresse abîmée : accueil */
   var parts = h.split("-");
   if (PARENT) {
     app.style.setProperty("--sub", "var(--fg)"); app.style.removeProperty("--ink");
-    if (/^(flashcards|quiz|defi|carnet|brevet-blanc|dictee)/.test(h)) { location.replace("#suivi"); return; }
+    if (/^(flashcards|quiz|defi|carnet|brevet-blanc|dictee|automatismes)/.test(h)) { location.replace("#suivi"); return; }
     if (h === "recap") { history.replaceState(null, "", location.pathname + "#suivi"); h = "suivi"; setTimeout(function () { showRecap(true); }, 600); }
     if (h === "" || h === "suivi") { app.innerHTML = '<section class="wrap suivi" id="suivi"><p class="mute sv-load">Chargement du suivi…</p></section>'; setNav("suivi"); document.title = "Suivi · GWENA"; window.scrollTo(0, 0); mountSuivi(); return; }
     if (h === "cours") { app.innerHTML = viewCours(); setNav("cours"); document.title = "Cours · GWENA"; window.scrollTo(0, 0); return; }
@@ -13158,10 +13449,13 @@ function route() {
     app.style.setProperty("--sub", col(c.sub)); app.style.setProperty("--ink", ink(c.sub)); app.innerHTML = viewChapter(c); setNav("home");
     document.title = c.title + " · GWENA";
     var go = window.__goto; window.__goto = null;
-    var cur = go ? go.tab : "resume";
-    app.querySelector(".tabs").onclick = function (e) { var b = e.target.closest("[data-tab]"); if (b) { cur = b.dataset.tab; drawPanel(c, cur); } };
+    var pas = ETAPES && !PARENT, cur = go ? go.tab : pas ? "" : "resume", aller = function (t) {
+      if (pas && cur === "resume" && (t === "flashcards" || t === "quiz")) { noteChap("lu", c.id); noteChap("trav", c.id); }
+      cur = t; drawPanel(c, cur);
+    }, zone = document.getElementById("ets") || app.querySelector(".tabs"), haut = function (b) { var t = document.getElementById("ets") || document.querySelector(".tabs-wrap"); if (t) window.scrollTo({ top: pas ? 0 : t.offsetTop - 70, behavior: b }); };
+    zone.onclick = function (e) { var b = e.target.closest("[data-tab]"); if (b) { aller(b.dataset.tab); if (pas) haut("auto"); } };
     document.getElementById("panel").addEventListener("click", function (e) {
-      var g = e.target.closest("[data-goto]"); if (g) { cur = g.dataset.goto; drawPanel(c, cur); var t = document.querySelector(".tabs-wrap"); if (t) window.scrollTo({ top: t.offsetTop - 70, behavior: "smooth" }); return; }
+      var g = e.target.closest("[data-goto]"); if (g) { aller(g.dataset.goto); haut(pas ? "auto" : "smooth"); return; }
       var sc = e.target.closest("[data-scroll]"); if (sc) { e.preventDefault(); var el = document.getElementById(sc.dataset.scroll); if (el) el.scrollIntoView({ behavior: "smooth" }); }
     });
     drawPanel(c, cur);
@@ -13173,9 +13467,11 @@ function route() {
     if (f !== "all") { app.style.setProperty("--sub", col(f)); app.style.setProperty("--ink", ink(f)); }
     app.innerHTML = viewDeck(f, fch && fch.id); setNav("flashcards"); document.title = "Flashcards · GWENA";
     var pool = fch ? cardsOf(fch) : flat(f === "all" ? CH : B[f], cardsOf);
-    var box = document.getElementById("only-review");
-    var start = function () { var R = store.get("rev", {}), l = box.checked ? pool.filter(function (x) { return known[x.id] !== 1 || aRevoir(R, x.id); }) : pool; mountDeck(document.getElementById("deck"), trieCartes(shuffle(l)), { empty: "Bravo, toutes les cartes de cette sélection sont sues." }); };
-    box.onchange = start; start();
+    if (PAQUETS) mountPaquets(document.getElementById("deck"), pool, { titre: fch ? fch.title : f === "all" ? "Toutes les matières" : S[f].name, change: fch ? function () { noteChap("trav", fch.id); } : null,
+      joue: function (on) { app.classList.toggle("pq-on", on); document.body.classList.toggle("defi-mode", on); window.scrollTo(0, 0); } });
+    var box = document.getElementById("only-review") || {};
+    var start =function () { var R = store.get("rev", {}), l = box.checked ? pool.filter(function (x) { return known[x.id] !== 1 || aRevoir(R, x.id); }) : pool; mountDeck(document.getElementById("deck"), trieCartes(shuffle(l)), { empty: "Bravo, toutes les cartes de cette sélection sont sues." }); };
+    if (!PAQUETS) { box.onchange = start; start(); }
   } else if (parts[0] === "quiz") {
     if (parts[1] === "erreurs") { qmode = "err"; store.set("qmode", qmode); }
     var qch = CHI[parts.slice(1).join("-")] || null;
@@ -13221,6 +13517,9 @@ function route() {
       if (bbFresh === ep.id) { bbFresh = ""; jingle(); if (copie.n >= 12) confetti(document.body); }
     } else if (ep) { app.innerHTML = '<section class="wrap bb-p" id="bb"></section>'; mountBB(document.getElementById("bb"), ep); }
     else app.innerHTML = viewBB();
+  } else if (h === "automatismes") {
+    app.style.setProperty("--sub", col("ma")); app.style.setProperty("--ink", ink("ma")); setNav("examen"); document.title = "Automatismes · GWENA";
+    if (defiLocked()) app.innerHTML = viewAutoLocked(); else { app.innerHTML = '<section class="wrap dic-p" id="auto"></section>'; mountAuto(document.getElementById("auto")); }
   } else if (/^dictee(-|$)/.test(h)) {
     var dd = DIC.filter(function (x) { return x.id === parts[1] && !x.locked; })[0];
     app.style.setProperty("--sub", col("fr")); app.style.setProperty("--ink", ink("fr")); setNav("examen"); document.title = "Dictées · GWENA";
