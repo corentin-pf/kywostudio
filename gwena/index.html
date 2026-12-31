@@ -8417,7 +8417,7 @@ M["fr-redaction"] = {
     ["Dans un dialogue, un tiret indique…", ["un changement d’interlocuteur", "la fin de la conversation", "une pensée du personnage", "un changement de lieu"], "Chaque nouvelle réplique."],
     ["« Ainsi » introduit souvent…", ["une conséquence ou une conclusion", "une opposition ou une objection", "une concession à l’adversaire", "une question posée au lecteur"], "Connecteur de conclusion."],
     ["Écrire tout son texte au brouillon puis le recopier est la meilleure méthode.", ["Faux", "Vrai"], "On manque de temps : brouillon = plan et idées."],
-    ["La conclusion doit…", ["répondre clairement à la question", "poser une nouvelle question sans répondre", "répéter l’introduction", "ajouter un argument"], "Bilan puis ouverture."],
+    ["Après le bilan, on peut terminer la conclusion par…", ["une ouverture du sujet", "un argument nouveau", "l’annonce du plan", "une copie de l’introduction"], "L’ouverture élargit le sujet : une question proche, un autre exemple, l’actualité."],
     ["Le registre d’un récit d’aventure plein d’exploits est…", ["épique", "lyrique", "tragique", "satirique"], "Exploits héroïques."],
     ["Pour enrichir « il y a une maison », on peut écrire…", ["« une maison se dresse »", "« il y a une maison qui est »", "« y a une maison »", "« une maison il y a »"], "Verbe plus précis."],
     ["Un sujet impose « à la première personne » : on écrit avec…", ["je", "il", "on", "vous"], "Contrainte de personne."],
@@ -10099,7 +10099,10 @@ function sbReq(path, opt) {
   var h = { apikey: SB_KEY, "Content-Type": "application/json" };
   if (opt.token) h.Authorization = "Bearer " + opt.token;
   if (opt.prefer) h.Prefer = opt.prefer;
-  return fetch(SB_URL + path, { method: opt.method || "GET", headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined, keepalive: !!opt.keepalive })
+  var corps = opt.body ? JSON.stringify(opt.body) : undefined;
+  /* « keepalive » (l'envoi continue quand l'appli se ferme) est refusé par les navigateurs au-delà de 64 Ko : un gros compte part alors en envoi normal */
+  var garde = !!opt.keepalive && (!corps || new Blob([corps]).size < 60000);
+  return fetch(SB_URL + path, { method: opt.method || "GET", headers: h, body: corps, keepalive: garde })
     .then(function (r) { return r.text().then(function (t) { var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {} if (!r.ok) { var err = new Error((j && (j.msg || j.message || j.error_description || j.error)) || ("HTTP " + r.status)); err.status = r.status; err.code = j && (j.error_code || j.code); throw err; } return j; }); });
 }
 /* ---------- mot de passe : bouton œil (et « Mot de passe oublié ? » plus bas, validé par l'admin) ---------- */
@@ -10183,6 +10186,9 @@ function mergeData(cloud, local, localFirst) {
   return applyLogs(out);
 }
 function writeLocal(prefix, data) { Object.keys(data).forEach(function (k) { rawSet(prefix + k, data[k]); }); }
+/* même contenu, quel que soit l'ordre des clés : la base les range autrement que l'appareil, un simple JSON.stringify les croirait toujours différents */
+function trie(o) { if (Array.isArray(o)) return o.map(trie); if (!isObj(o)) return o; var r = {}; Object.keys(o).sort().forEach(function (k) { r[k] = trie(o[k]); }); return r; }
+function pareil(a, b) { return JSON.stringify(trie(a)) === JSON.stringify(trie(b)); }
 var pushT = null, lastPull = 0;
 function schedulePush() { clearTimeout(pushT); pushT = setTimeout(pushNow, 1500); }
 function pushNow(keepalive) {
@@ -10195,7 +10201,7 @@ function pushNow(keepalive) {
   return getToken().then(function (t) { tok = t; return sbReq("/rest/v1/progress?select=data&user_id=eq." + USER.id, { token: t }); }).then(function (rows) {
     mark = rawGet(PREFIX + "__dirty", 0);
     var cloud = rows && rows[0] ? rows[0].data : null, local = localData(PREFIX), data = cloud ? mergeData(cloud, local, true) : local;
-    if (JSON.stringify(data) !== JSON.stringify(local)) { writeLocal(PREFIX, data); if (data.avatar !== local.avatar) paintAvatars(); }
+    if (!pareil(data, local)) { writeLocal(PREFIX, data); if (data.avatar !== local.avatar) paintAvatars(); }
     return sbReq("/rest/v1/progress", { method: "POST", token: tok, prefer: "resolution=merge-duplicates,return=minimal", keepalive: keepalive, body: { user_id: USER.id, data: data, updated_at: new Date().toISOString() } });
   }).then(function () { if (rawGet(PREFIX + "__dirty", 0) === mark) rawSet(PREFIX + "__dirty", 0); else schedulePush(); rawSet(PREFIX + "__synced", Date.now()); syncBadge(); }).catch(function () { syncBadge(); });
 }
@@ -10206,12 +10212,12 @@ function pullNow(force) {
   return getToken().then(function (t) { return sbReq("/rest/v1/progress?select=data,updated_at&user_id=eq." + USER.id, { token: t }); })
     .then(function (rows) {
       var cloud = rows && rows[0] ? rows[0].data : null, local = localData(PREFIX), dirty = !!rawGet(PREFIX + "__dirty", 0);
-      var merged = mergeData(cloud || {}, local, dirty), before = JSON.stringify(local);
-      writeLocal(PREFIX, merged);
-      if (!cloud || JSON.stringify(merged) !== JSON.stringify(cloud)) { rawSet(PREFIX + "__dirty", 1); pushNow(); }
+      var merged = mergeData(cloud || {}, local, dirty), change = !pareil(merged, local);
+      if (change) writeLocal(PREFIX, merged);
+      if (!cloud || !pareil(merged, cloud)) { rawSet(PREFIX + "__dirty", 1); pushNow(); }
       else { rawSet(PREFIX + "__dirty", 0); rawSet(PREFIX + "__synced", Date.now()); }
       syncBadge();
-      return JSON.stringify(merged) !== before;
+      return change;
     }).catch(function () { syncBadge(); return false; });
 }
 function syncBadge() {
@@ -10982,6 +10988,7 @@ function viewExam() {
 /* ---------- connexion ---------- */
 function startSession(j, name, keep) {
   var s = tokenFrom(j, name, keep, null), uid = s.id, prefix = "brevet:u:" + uid + ":";
+  if (!savedAccs()[uid]) oublieComptes();
   sessClear(); sessPut(s);
   /* reprise d’un ancien compte enregistré sur cet appareil (même prénom) */
   var old = rawGet("brevet:users", []).filter(function (u) { return norm(u.name) === norm(s.name) && !u.moved; })[0];
@@ -10997,11 +11004,13 @@ function startSession(j, name, keep) {
   }).then(function () { rawSet(prefix + "__dirty", 0); rawSet(prefix + "__synced", Date.now()); }, function () { writeLocal(prefix, local); rawSet(prefix + "__dirty", 1); })
     .then(function () { location.reload(); });
 }
+/* « Se déconnecter », ou connexion d'un compte inconnu sur cet appareil : la liste de « Changer de compte » (dont le compte admin) est effacée */
+function oublieComptes() { rawSet("brevet:accs", {}); rawSet("brevet:switcher", 0); }
 function logout() {
   var done = function () {
     /* appareil partagé : la copie locale est effacée, seulement si tout est bien enregistré en ligne (elle revient à la connexion) */
     if (LS && USER && rawGet(PREFIX + "__synced", 0) && !rawGet(PREFIX + "__dirty", 0)) Object.keys(LS).forEach(function (k) { if (k.indexOf(PREFIX) === 0) LS.removeItem(k); });
-    sessClear(); location.hash = ""; location.reload(); };
+    oublieComptes(); sessClear(); location.hash = ""; location.reload(); };
   pushNow().then(function () { return rawGet("brevet:push", null) ? disablePush() : null; }).then(done, done);
 }
 /* ---------- contrôle d'accès : chaque nouveau compte doit être validé ---------- */
@@ -12334,7 +12343,10 @@ srch.addEventListener("click", function (e) {
 document.addEventListener("keydown", function (e) {
   if (!USER) return;
   if (e.key === "Escape" && !srch.hidden) { closeSearch(); return; }
-  if (e.key === "/" && srch.hidden && !(e.target.closest && e.target.closest("input,textarea"))) { e.preventDefault(); openSearch(); }
+  /* Échap ferme la fenêtre du dessus, si elle a une croix (les fenêtres obligatoires n'en ont pas) */
+  var fen = document.querySelectorAll(".rc-ov"), croix = fen.length && fen[fen.length - 1].querySelector(".rc-x");
+  if (e.key === "Escape" && croix && sheet.hidden) { croix.click(); return; }
+  if (e.key === "/" && srch.hidden && !fen.length && !document.querySelector(".tuto") && !(e.target.closest && e.target.closest("input,textarea"))) { e.preventDefault(); openSearch(); }
 });
 document.getElementById("btn-search").onclick = openSearch;
 document.getElementById("btn-user").onclick = function () { if (USER) openAccount(); };
@@ -12739,7 +12751,7 @@ function dayKey(d) { d = d || new Date(); return d.getFullYear() + "-" + pad(d.g
 function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
 function defiDays() { return store.get("defiDays", {}); }
 function streakInfo() {
-  var days = defiDays(), t = new Date(), today = !!days[dayKey(t)], n = 0, d = today ? t : addDays(t, -1);
+  var days = defiDays(), t = new Date(), today = days[dayKey(t)] != null, n = 0, d = today ? t : addDays(t, -1);
   while (days[dayKey(d)] != null) { n++; d = addDays(d, -1); }
   return { n: n, today: today, best: Math.max(n, store.get("defiBest", 0)), total: Object.keys(days).length };
 }
@@ -12835,25 +12847,58 @@ function buildDefi(seed) {
   return out;
 }
 
-/* vérification d’une réponse écrite, avec un peu de tolérance */
-var STOP = { le: 1, la: 1, les: 1, l: 1, un: 1, une: 1, des: 1, du: 1, de: 1, d: 1, au: 1, aux: 1, en: 1, et: 1, a: 1 };
-function words(t) { return norm(t).replace(/[’'`]/g, " ").replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(function (w) { return w && !STOP[w]; }); }
+/* vérification d’une réponse écrite : tolérante sur l’orthographe, les articles et les mots en plus, stricte sur les nombres et sur le mot important.
+   « autres » : les réponses des autres cartes du même chapitre. Un mot qu’elles contiennent aussi (« mouvement », « énergie »…) ne suffit pas,
+   et un mot qui n’appartient qu’à elles (« faible » au lieu de « élevée ») rend la réponse fausse. Essai : payant/test/reponses.py */
+var STOP = { le: 1, la: 1, les: 1, l: 1, un: 1, une: 1, des: 1, du: 1, de: 1, d: 1, au: 1, aux: 1, en: 1, et: 1, a: 1, ou: 1, c: 1, est: 1, ce: 1, sont: 1, environ: 1, toujours: 1, sur: 1, vers: 1, dela: 1 };
+var ECR_MOIS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
+var ECR_CHIF = { zero: 0, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8, neuf: 9, dix: 10, onze: 11, douze: 12, treize: 13, quatorze: 14, quinze: 15, seize: 16 };
+var ECR_UNITE = { ans: "an", an: "an", annees: "an", annee: "an", mois: "mois", semaines: "sem", semaine: "sem", jours: "j", jour: "j", j: "j", heures: "h", heure: "h", h: "h", minutes: "min", minute: "min", min: "min", secondes: "s", seconde: "s", s: "s", km: "km", kilometres: "km", m: "m", metres: "m", cm: "cm", mm: "mm", v: "v", volts: "v", db: "db", decibels: "db", n: "n", kg: "kg", g: "g" };
+/* minuscules sans accents, indices en chiffres (CO₂ → co2), chiffres en lettres, « 1 500 » → 1500, « 1,30 » → 1.3, « 6 millions » → 6000000 */
+function ecrPlat(t) {
+  return norm(String(t).replace(/[₀-₉]/g, function (c) { return String(c.charCodeAt(0) - 8320); }).replace(/[−–]/g, "-").replace(/[\u00a0\u202f]/g, " ").replace(/⁺/g, "+"))
+    .replace(/[a-z]+/g, function (w) { return ECR_CHIF.hasOwnProperty(w) ? ECR_CHIF[w] : w; }).replace(/\bmoins (?=\d)/g, "-").replace(/(\d)[ .](?=\d{3}(?!\d))/g, "$1").replace(/(\d),(?=\d)/g, "$1.")
+    .replace(/(\d+(?:\.\d+)?) ?(milliards?|millions?|mille)\b/g, function (m, n, k) { return String(Math.round(+n * (k.charAt(3) === "l" && k.charAt(4) === "i" ? k.indexOf("milliard") === 0 ? 1e9 : 1e6 : 1e3))); });
+}
+function ecrNb(p) { var l = [], r = /(^|[^a-z0-9.])(-?)(\d+(?:\.\d+)?)/g, m; while ((m = r.exec(p))) { l.push((m[2] && !/\d/.test(p.charAt(m.index)) ? -1 : 1) * m[3]); r.lastIndex = m.index + m[0].length; } p.replace(/\d-(\d+(?:\.\d+)?)/g, function (x, n) { if (l.indexOf(+n) < 0) l.push(+n); }); return l; }
+function ecrMots(p, gardeA) { return p.replace(/(^|[^a-z0-9])-?\d+(?:\.\d+)?/g, "$1 ").replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(function (w) { return w && (!STOP[w] || (gardeA && w === "a")); }); }
 function lev(a, b) { var m = a.length, n = b.length, d = []; for (var i = 0; i <= m; i++) { d[i] = [i]; } for (var j = 1; j <= n; j++) d[0][j] = j; for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[m][n]; }
-function wordTol(w) { return /^\d+$/.test(w) ? 0 : w.length <= 3 ? 0 : w.length <= 6 ? 1 : w.length <= 10 ? 2 : 3; }
+function ecrRac(w) { return w.length > 3 ? w.replace(/(es|s|e|x)$/, "") : w; }
+function wordTol(w) { return w.length <= 3 ? 0 : w.length <= 6 ? 1 : w.length <= 10 ? 2 : 3; }
 function wordMatch(a, b) { return a === b || (!/\d/.test(a + b) && lev(a, b) <= wordTol(a)) || (a.length >= 5 && b.length >= 4 && (a.indexOf(b) === 0 || b.indexOf(a) === 0)); }
-function answerOk(user, ans, question) {
-  var u = words(user).join(" "), a = words(ans).join(" ");
-  if (!u) return false;
+function answerOk(user, ans, question, autres) {
+  var gA = /(^|[^A-Za-zÀ-ÿ’'])A(?=,|$)/.test(ans), pu = ecrPlat(user), pa = ecrPlat(ans), pq = ecrPlat(question || ""), uw = ecrMots(pu, gA), aw = ecrMots(pa, gA), un = ecrNb(pu), an = ecrNb(pa);
+  if (pu.replace(/[^a-z0-9+-]/g, "") === pa.replace(/[^a-z0-9+-]/g, "")) return true;
+  /* symbole ou formule chimique : exactement */
+  if (/^[A-Z][A-Za-z]?([₀-₉⁺]|[A-Z][₀-₉⁺])*$/.test(ans) && ans.length <= 5) return pu.split(/[^a-z0-9+]+/).indexOf(pa) > -1;
+  /* réponse faite seulement de petits mots (« de ») */
+  if (!aw.length && !an.length) { var ut = pu.match(/[a-z]+/g) || [], at = pa.match(/[a-z]+/g) || []; return ut.length > 0 && ut.length <= at.length + 2 && at.every(function (w) { return ut.indexOf(w) > -1; }) && !ut.some(function (w) { return at.indexOf(w) < 0 && !/^(la|le|preposition|c|est)$/.test(w); }); }
+  if (!uw.length && !un.length) return false;
+  if (an.length) {
+    var mo = ECR_MOIS.filter(function (m) { return aw.indexOf(m) > -1; }), ok = an.concat(mo.map(function (m) { return ECR_MOIS.indexOf(m) + 1; }));
+    if (un.some(function (n) { return ok.indexOf(n) < 0 && !(n >= 10 && n < 100 && ok.indexOf(1900 + n) > -1); })) return false;
+    if (uw.some(function (w) { return ECR_MOIS.indexOf(w) > -1 && mo.indexOf(w) < 0; })) return false;
+    /* « Mussolini, en 1922 » : c'est le nom qui compte, l'année est en plus */
+    var seg = ans.match(/^([^\d,]{3,}),.*\d/);
+    if (seg) return answerOk(user.replace(/\d+/g, " "), seg[1], question, autres);
+    var ua = aw.map(function (w) { return ECR_UNITE[w]; }).filter(Boolean);
+    if (ua.length && uw.some(function (w) { return ECR_UNITE[w] && ua.indexOf(ECR_UNITE[w]) < 0; })) return false;
+    return an.every(function (n) { return un.indexOf(n) > -1 || (n >= 1910 && n < 2000 && un.indexOf(n - 1900) > -1); });
+  }
+  if (!uw.length) return false;
+  var qw = {}, choix = / ou /i.test(question || ""), liste = /,| et | ou /.test(ans); ecrMots(pq, gA).forEach(function (w) { qw[w] = 1; });
+  var ra = {}; aw.forEach(function (w) { ra[ecrRac(w)] = 1; });
+  var aut = (autres || []).map(function (t) { return ecrMots(ecrPlat(t), gA); }).filter(function (l) { return l.length && !(l.every(function (w) { return ra[ecrRac(w)]; }) && (!liste || l.length >= aw.length)); });
+  function chezAutres(w) { return aut.some(function (l) { return l.some(function (x) { return ecrRac(x) === ecrRac(w); }); }); }
+  if (uw.some(function (w) { return !ra[ecrRac(w)] && (choix || !qw[w]) && chezAutres(w); })) return false; /* un mot qui n'appartient qu'à une autre réponse */
+  var u = uw.join(" "), a = aw.join(" ");
   if (u === a) return true;
-  var num = /\d/.test(u + a);
-  if (!num && lev(u, a) <= Math.max(1, Math.floor(a.length * 0.3))) return true;
-  var qw = {}, choice = / ou /i.test(question || ""); words(question || "").forEach(function (w) { qw[w] = 1; });
-  var aw = words(ans), uw = words(user);
-  if (!num && u.length >= 3 && (a.indexOf(u) > -1 || u.indexOf(a) > -1) && (choice || !uw.every(function (w) { return qw[w]; }))) return true;
   var hits = aw.filter(function (w) { return uw.some(function (x) { return wordMatch(w, x); }); });
-  if (!hits.length) return false;
-  if (!choice && hits.every(function (w) { return qw[w]; })) return false;
-  return hits.length >= Math.max(1, Math.floor(aw.length / 2));
+  if (!hits.length) return lev(u, a) <= Math.max(1, Math.floor(a.length * 0.3)) || (u.length >= 5 && a.indexOf(u) > -1);
+  var util = aw.filter(function (w) { return choix || !qw[w]; }); if (!util.length) util = aw;
+  var propres = util.filter(function (w) { return !chezAutres(w); });
+  if (!(propres.length ? propres.some(function (w) { return hits.indexOf(w) > -1; }) : util.every(function (w) { return hits.indexOf(w) > -1; }))) return false;
+  return hits.length >= (aw.every(function (w) { return w.length < 3; }) ? aw.length : Math.max(1, Math.floor(aw.length / 2)));
 }
 
 /* petits sons (Web Audio) */
@@ -12977,7 +13022,7 @@ function mountDefi(root, bonus) {
     if (checked) return;
     var x = Q[run.i], btns = root.querySelectorAll("[data-o],[data-m]");
     if (x.k === "write") {
-      var v = root.querySelector("#dw-in").value, ok = answerOk(v, x.a, x.q) || answerOk(v, x.full, x.q);
+      var v = root.querySelector("#dw-in").value, aut = defiPools().write.filter(function (y) { return y.chap === x.chap; }).map(function (y) { return y.a; }), ok = answerOk(v, x.a, x.q, aut) || answerOk(v, x.full, x.q, aut);
       root.querySelector("#dw-in").disabled = true; root.querySelector(".dwrite").classList.add(ok ? "is-right" : "is-wrong");
       return feedback(ok, (ok && norm(v.trim()) !== norm(x.a) ? "Réponse attendue : <b>" + esc(x.a) + "</b>" : ok ? "" : "Réponse : <b>" + esc(x.a) + "</b>") + (x.full && x.full.replace(/[.\s]+$/, "") !== x.a ? '<span class="df-more">' + esc(x.full) + '</span>' : ""), ok ? "" : '<button type="button" class="df-override">En fait, j’avais juste</button>');
     }
@@ -13385,7 +13430,7 @@ function mountAuto(root) {
   function maj() { document.getElementById("au-rep").innerHTML = rep(); }
   function tape(n) { if (fait || t.length > 7) return; if (n === "−") t = t.charAt(0) === "−" ? t.slice(1) : "−" + t; else if (n !== "," || t.indexOf(",") < 0) t += n; maj(); }
   function efface() { t = t.slice(0, -1); maj(); }
-  function valide() { var v = AUTO.lit(t); if (fait || v === null) return; R.push({ t: t, ok: Math.abs(v - Q[i].r) < 1e-6 }); fait = true; softTap(); draw(); window.scrollTo(0, 0); }
+  function valide() { var v = AUTO.lit(t); if (fait) return; if (v === null) { t = ""; document.getElementById("au-rep").innerHTML = "<small>Tape d’abord ta réponse</small>"; return; } R.push({ t: t, ok: Math.abs(v - Q[i].r) < 1e-6 }); fait = true; softTap(); draw(); window.scrollTo(0, 0); }
   function suite() { i++; t = ""; fait = false; avant = performance.now(); if (i < AU_N) draw(); else fin(false); }
   function fin(temps) {
     clearInterval(auT); keyFn = null; nue(false);
@@ -13466,7 +13511,7 @@ function route() {
     if (PAQUETS) mountPaquets(document.getElementById("deck"), pool, { titre: fch ? fch.title : f === "all" ? "Toutes les matières" : S[f].name, change: fch ? function () { noteChap("trav", fch.id); } : null,
       joue: function (on) { app.classList.toggle("pq-on", on); document.body.classList.toggle("defi-mode", on); window.scrollTo(0, 0); } });
     var box = document.getElementById("only-review") || {};
-    var start =function () { var R = store.get("rev", {}), l = box.checked ? pool.filter(function (x) { return known[x.id] !== 1 || aRevoir(R, x.id); }) : pool; mountDeck(document.getElementById("deck"), trieCartes(shuffle(l)), { empty: "Bravo, toutes les cartes de cette sélection sont sues." }); };
+    var start =function () { var R = store.get("rev", {}), l = box.checked ? pool.filter(function (x) { return known[x.id] !== 1 || aRevoir(R, x.id); }) : pool; mountDeck(document.getElementById("deck"), trieCartes(shuffle(l)), { empty: "Bravo, toutes les cartes de cette sélection sont sues.", onChange: fch ? function () { noteChap("trav", fch.id); } : null }); };
     if (!PAQUETS) { box.onchange = start; start(); }
   } else if (parts[0] === "quiz") {
     if (parts[1] === "erreurs") { qmode = "err"; store.set("qmode", qmode); }
@@ -13551,13 +13596,26 @@ window.addEventListener("load", function () {
   top(); setTimeout(top, 0); setTimeout(top, 250);
 });
 function reloadState() { applyColors(); paintAvatars(); known = store.get("known", {}); scores = store.get("scores", {}); missed = store.get("missed", {}); qmode = store.get("qmode", "10"); }
+/* des données sont arrivées d'un autre appareil : on redessine les pages d'accueil et de suivi, jamais un chapitre ou un exercice en cours (on perdrait sa place) */
+function rafraichit() {
+  reloadState();
+  var h = location.hash.slice(1), b = document.getElementById("best");
+  if (CHI[h]) { if (b && scores[h] != null) b.textContent = scores[h] + " %"; return; }
+  if (/^(quiz|flashcards|defi|automatismes|brevet-blanc-|dictee-|carnet-revision)/.test(h) && app.innerHTML) return;
+  var y = window.scrollY; route(); window.scrollTo(0, y);
+}
 function startApp() {
   if (window.GWENA_DA !== 2) { var dp = designPref() || 1; if ((dp === 2) !== DA2) { rawSet("brevet:da", dp); location.reload(); return; } }
   document.body.classList.add("app-on"); applyColors();
   if (DA2) setupDA2();
   if (PARENT) { setupParent(); refreshKidCols(); setTimeout(function () { if (!document.querySelector(".tuto")) showRecap(false); }, 1500); document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") showRecap(false); }); }
-  pullNow(true).then(function (r) { if (window.GWENA_DA !== 2 && designPref() && (designPref() === 2) !== DA2) { rawSet("brevet:da", designPref()); location.reload(); } setTimeout(ensureSetup, 800); return r; }, function () { setTimeout(ensureSetup, 800); }).then(function (changed) { if (changed) { reloadState(); var h = location.hash; if (!/^#?(quiz|flashcards|defi)/.test(h) || !document.querySelector(".df-body, .opt, .fc")) if (!document.querySelector(".dic-run")) route(); } });
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") pushNow(true); else pullNow().then(function (ch) { if (ch) { reloadState(); if (!document.querySelector(".df-body, .opt.is-right, .fc, .dic-run")) route(); } }); });
+  pullNow(true).then(function (r) { if (window.GWENA_DA !== 2 && designPref() && (designPref() === 2) !== DA2) { rawSet("brevet:da", designPref()); location.reload(); } setTimeout(ensureSetup, 800); return r; }, function () { setTimeout(ensureSetup, 800); }).then(function (changed) { if (changed) rafraichit(); });
+  var parti = Date.now(); /* après une vraie absence, l'accueil et le suivi parent sont redessinés même sans nouvelle donnée : le jour a pu changer, l'enfant a pu avancer */
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") { parti = Date.now(); pushNow(true); return; }
+    var longue = Date.now() - parti > 30000;
+    pullNow().then(function (ch) { if (ch || longue) rafraichit(); });
+  });
   window.addEventListener("online", function () { pushNow(); });
   setTimeout(refreshPush, 2500);
   if (PAY) startPay();
